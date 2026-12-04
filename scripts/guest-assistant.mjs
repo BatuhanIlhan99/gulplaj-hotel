@@ -20,15 +20,15 @@ export function renderGuestAssistant(data, phoneHref, escapeHtml) {
   return `<div class="guest-assistant">
   <button class="guest-assistant-launch" id="guest-assistant-launch" type="button" aria-haspopup="dialog" aria-controls="guest-assistant-panel" hidden>
     <span class="guest-assistant-icon" aria-hidden="true"></span>
-    <span>Misafir asistanı<small>7/24 hazır bilgiler</small></span>
+    <span>Otel bilgileri</span>
   </button>
   <dialog class="guest-assistant-panel" id="guest-assistant-panel" aria-labelledby="guest-assistant-title">
     <div class="guest-assistant-header">
-      <div><p>Gülplaj Hotel</p><h2 id="guest-assistant-title">Misafir asistanı</h2></div>
-      <button class="guest-assistant-close" type="button" aria-label="Asistanı kapat" autofocus>×</button>
+      <div><p>Gülplaj Hotel</p><h2 id="guest-assistant-title">Otel bilgileri</h2></div>
+      <button class="guest-assistant-close" type="button" aria-label="Otel bilgilerini kapat" autofocus>×</button>
     </div>
     <div class="guest-assistant-body">
-      <p>Hazır bilgileri inceleyin. Resepsiyona ulaşmak için WhatsApp veya telefonu kullanın.</p>
+      <p>Sık sorulan dört konu. Başka bir sorunuz varsa resepsiyona ulaşın.</p>
       ${topics.map(([title, answer]) => `<details class="guest-assistant-topic" name="guest-assistant-topics"><summary>${title}</summary><p>${answer}</p></details>`).join('\n      ')}
     </div>
     <div class="guest-assistant-contact">

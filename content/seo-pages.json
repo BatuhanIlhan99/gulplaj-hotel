@@ -4,31 +4,28 @@
     "label": "Odalar",
     "title": "Erdek Deniz Manzaralı Odalar | Gülplaj Hotel",
     "description": "Erdek Gülplaj Hotel’in standart deniz manzaralı çift kişilik odalarını ve gerçek fotoğraflarını inceleyin. Üçüncü misafir için ek yatakla konaklama mümkündür.",
-    "heading": "Erdek’te deniz manzaralı odalar.",
+    "heading": "Erdek’te deniz manzaralı odalar",
     "eyebrow": "GÜLPLAJ HOTEL · KONAKLAMA",
-    "intro": "Gülplaj Hotel’in standart odaları deniz manzaralı ve iki kişiliktir. Üç kişi konaklayacaksanız rezervasyonda ek yatak isteyebilirsiniz.",
+    "intro": "Standart odalarımız iki kişilik ve deniz manzaralı. Üç kişi gelecekseniz ek yatak için bize yazın.",
     "photoKey": "roomPhoto",
     "sections": [
       {
-        "heading": "Oda rezervasyonu yaparken",
+        "heading": "Fiyat ve müsaitlik",
         "paragraphs": [
-          "Standart odalarımızın deniz manzarasını ve oda içini galeride görebilirsiniz. Üç kişi konaklayacaksanız ek yatak talebinizi rezervasyon sırasında belirtin.",
-          "Giriş ve çıkış tarihlerinizi, yetişkin sayısını ve varsa çocukların yaşlarını telefon veya WhatsApp üzerinden paylaşın. Otel ekibi müsaitlik ve fiyatı iletir."
+          "Tarihlerinizi, oda sayısını ve varsa çocukların yaşlarını WhatsApp’tan iletin. Uygun odaları ve toplam fiyatı paylaşalım."
         ],
         "id": "oda-secimi",
         "links": [
           {
-            "label": "Rezervasyon ve iletişim",
-            "target": "/#rezervasyon"
+            "label": "Fiyat ve müsaitlik sorun",
+            "target": "/rezervasyon/"
           }
         ]
       },
       {
-        "heading": "Oda ve banyo olanakları",
+        "heading": "Wi-Fi ve oda tercihleri",
         "paragraphs": [
-          "Otelin oda donanımında klima, televizyon, eşya dolabı ve özel banyo bulunur. Banyo olanakları arasında havlu ve saç kurutma makinesi yer alır. Belirli bir oda düzeni veya özel bir ihtiyacınız varsa rezervasyon öncesinde otelle görüşün.",
-          "Balkon, yatak düzeni veya belirli bir katta konaklama gibi tercihlerinizin karşılanıp karşılanamayacağını ayrıca sorun. Tercihlerinizi önceden paylaşmanız, size uygun odayı birlikte değerlendirmenizi kolaylaştırır.",
-          "Oda içinde internet erişimi, net metrekare, yatak ölçüsü ve balkon sizin için belirleyiciyse, rezervasyon onayından önce ilgili odaya özel bilgi isteyin. Ortak alanlarda Wi-Fi bulunur."
+          "Ortak alanlarda Wi-Fi var. Oda içi Wi-Fi veya belirli bir yatak düzeni sizin için önemliyse rezervasyon öncesinde sorun."
         ],
         "id": "oda-olanaklari",
         "links": [
@@ -39,11 +36,9 @@
         ]
       },
       {
-        "heading": "Konaklama paketini birlikte değerlendirin",
+        "heading": "Kahvaltı ve akşam yemeği",
         "paragraphs": [
-          "Oda Kahvaltı paketine kahvaltı dahildir. Yarım Pansiyon paketine kahvaltı ve akşam yemeği dahildir. Teklif alırken seçtiğiniz paketin toplam bedelini sorun.",
-          "Ödeme koşulları, iptal veya değişiklik hakkı ve varsa ek hizmet ücretleri seçilen rezervasyon seçeneğinde belirtilir. Güncel fiyat ve müsaitlik için oteli arayın.",
-          "Konaklamadan önce yemek saatlerini, sunum şeklini, içecek kapsamını ve alerjen taleplerinin nasıl karşılandığını resepsiyonla netleştirin."
+          "Oda kahvaltıya kahvaltı, yarım pansiyona kahvaltı ve akşam yemeği dahildir. Yemek saatleri ve alerjenlerle ilgili sorularınızı resepsiyona iletebilirsiniz."
         ],
         "id": "konaklama-paketi",
         "links": [
@@ -55,11 +50,9 @@
       },
       {
         "id": "cocukla-konaklama",
-        "heading": "Çocukla veya birden fazla kişiyle konaklama",
+        "heading": "Çocukla konaklama",
         "paragraphs": [
-          "0–6 yaş ücretsizdir (6 yaş dahil). 7–12 yaş için yetişkin ücretinin %50’si uygulanır. 13 yaş ve üzeri yetişkin kategorisindedir. Ek yatak veya bebek yatağı için otel ekibine danışın.",
-          "Birden fazla oda arıyorsanız her oda için kalacak kişi sayısını kontrol edin. Yan yana oda veya belirli bir yatak düzeni ihtiyacınızı otele önceden iletin ve rezervasyon öncesinde teyit alın.",
-          "Örneğin 2 yetişkin ve 1 çocuk için üçüncü misafir ek yatakla konaklayabilir; ek yatağı ve toplam ücreti yazılı teklifte teyit edin. 2 yetişkin ve 2 çocuk için bir standart odaya yerleşim vaat edilmez; oda sayısını ve uygun düzeni otelden sorun."
+          "0–6 yaş ücretsiz; 7–12 yaş yetişkin ücretinin %50’si; 13 yaş ve üzeri yetişkin tarifesi. Bebek yatağı veya birden fazla oda gerekiyorsa teklif alırken belirtin."
         ],
         "links": [
           {
@@ -75,17 +68,16 @@
     "label": "Fotoğraflar",
     "title": "Gülplaj Otel Fotoğrafları | Erdek Oda, Avlu ve Sahil",
     "description": "Gülplaj Hotel’in Erdek’teki oda, balkon, banyo, avlu ve sahil fotoğraflarını inceleyin. Görselleri tam boy açın, konaklamanızı gerçek otel görüntüleriyle planlayın.",
-    "heading": "Gülplaj’ı fotoğraflarla keşfedin.",
+    "heading": "Gülplaj Hotel fotoğrafları",
     "eyebrow": "GÜLPLAJ HOTEL · FOTOĞRAFLAR",
-    "intro": "Odaları, balkonları, banyoları ve otelin sahille buluştuğu alanları bir arada görün. İlgilendiğiniz bölüme geçin. Bir fotoğrafa dokunarak büyütün ve aynı kategorideki diğer karelere göz atın.",
+    "intro": "Odalar, banyolar, avlu ve plaj. Ayrıntıları görmek için bir fotoğrafa dokunun.",
     "photoKey": "heroPhoto",
     "sections": [
       {
         "id": "fotograftan-oda-secimine",
-        "heading": "Fotoğraflardan oda seçimine",
+        "heading": "Oda seçimi",
         "paragraphs": [
-          "Oda fotoğrafları standart deniz manzaralı çift kişilik odalarımızı farklı açılardan gösterir. Her fotoğrafın kısa açıklaması, görüntüdeki alanı tanımanıza yardımcı olur.",
-          "Üçüncü misafir için ek yatak isteyebilirsiniz. Belirli bir kat veya yatak düzeni tercihiniz varsa rezervasyon öncesinde otelle görüşün."
+          "Oda ve balkon fotoğraflarını beğendiyseniz, tarihlerinize uygun odayı ve ek yatak seçeneğini sorun."
         ],
         "links": [
           {
@@ -93,17 +85,16 @@
             "target": "/odalar/"
           },
           {
-            "label": "Rezervasyon ve iletişim",
-            "target": "/#rezervasyon"
+            "label": "Fiyat ve müsaitlik sorun",
+            "target": "/rezervasyon/"
           }
         ]
       },
       {
         "id": "sahil-ve-konum",
-        "heading": "Sahil, avlu ve Erdek’te konum",
+        "heading": "Plaj ve ulaşım",
         "paragraphs": [
-          "Sahil ve dış cephe görselleri otelin çevresini, avlu ve ortak alan fotoğrafları ise konaklamanız sırasında karşılaşacağınız farklı alanları gösterir. Fotoğrafı tam boy açarak ayrıntıları daha yakından inceleyebilirsiniz.",
-          "Varışınızı planlamak için güncel adresi ve yol tarifi bağlantısını konum sayfasından açın. Konaklama kapsamındaki hizmetleri ve yemek paketini seçtiğiniz rezervasyon planıyla birlikte değerlendirin."
+          "Otelimiz Çuğra sahilinde. Şezlong ve şemsiye, konaklayan misafirlerimiz için ücretsiz."
         ],
         "links": [
           {
@@ -123,16 +114,15 @@
     "label": "Konaklama rehberi",
     "title": "Erdek’te Konaklama: Çuğra Sahili ve Yarım Pansiyon | Gülplaj",
     "description": "Erdek Çuğra sahilinde konaklama planlayın. Çocukla oda seçimi, oda kahvaltı ile yarım pansiyon farkı ve Gülplaj Hotel’den teklif alma adımları.",
-    "heading": "Erdek’te size uygun bir konaklama.",
+    "heading": "Erdek Çuğra sahilinde konaklama",
     "eyebrow": "ERDEK KONAKLAMA REHBERİ",
-    "intro": "Erdek’te konaklama planlarken otelin sahildeki konumu, odanın özellikleri ve seçtiğiniz paketin kapsamı birlikte önem kazanır. Bu rehber, otel seçeneklerini değerlendirirken soracağınız soruları ve Gülplaj Hotel’de neleri inceleyebileceğinizi bir araya getiriyor.",
+    "intro": "Gülplaj Hotel, Erdek’in Çuğra sahilinde denize sıfır bir aile oteli. Odalar denize bakar; kahvaltı veya yarım pansiyonla konaklayabilirsiniz.",
     "photoKey": "storyPhoto",
     "sections": [
       {
-        "heading": "Erdek otelleri arasında seçim yaparken nereden başlamalı?",
+        "heading": "Erdek otelleri arasında seçim yaparken",
         "paragraphs": [
-          "Önce konaklama tarihlerinizi, gece sayısını ve tüm misafirlerin sayısını belirleyin. Aynı otelin farklı tarih ve oda seçenekleri için koşulları değişebilir. Otelleri karşılaştırırken aramayı aynı tarihler ve aynı misafir bilgileriyle yapmak, seçenekleri daha anlaşılır hale getirir.",
-          "Ardından sizin için öncelikli üç özelliği seçin: sahile yakın olmak, belirli bir oda düzeninde kalmak veya yemek hizmetlerini konaklama paketiyle birlikte almak gibi. Bu öncelikleri baştan belirlemek, yalnızca fotoğraf ya da ilk görünen fiyat üzerinden karar vermenizi önler."
+          "Gülplaj’dan denize ulaşmak için sahile inmeniz yeterli. Konaklayan misafirlerimize şezlong ve şemsiye ücretsiz."
         ],
         "id": "otel-secimi",
         "links": [
@@ -143,10 +133,9 @@
         ]
       },
       {
-        "heading": "Sahil konumu ve oda manzarasını birlikte değerlendirin",
+        "heading": "Oda ve balkon manzarası",
         "paragraphs": [
-          "Denize ulaşımı otelin harita konumundan ve sahil fotoğraflarından inceleyebilirsiniz. Oda manzarasını ise seçtiğiniz oda tipinin açıklamasından kontrol edin. Otelin denize sıfır konumu, farklı odaların yerleşimini ve manzara özelliklerini tek başına açıklamaz.",
-          "Gülplaj Hotel, Erdek sahilinde denize sıfır konumdaki bir aile işletmesidir. Otelin gerçek sahil, balkon, oda ve ortak alan fotoğrafları galeride bulunur. Manzara veya balkon tercihinizi, müsait olan oda seçeneğiyle birlikte değerlendirebilirsiniz."
+          "Deniz manzarasını, oda düzenini ve banyoları otel fotoğraflarımızdan inceleyin. Balkon istiyorsanız teklif alırken belirtin."
         ],
         "id": "sahil-ve-manzara",
         "links": [
@@ -157,10 +146,9 @@
         ]
       },
       {
-        "heading": "Gülplaj Otel’de konaklamayı nasıl planlayabilirsiniz?",
+        "heading": "Gülplaj Otel’de konaklamayı planlayın",
         "paragraphs": [
-          "Gülplaj’da oda olanakları arasında klima, televizyon, eşya dolabı ve özel banyo yer alır. Ortak alanlarda Wi-Fi, restoran ve avlu bulunur. Deniz manzaralı çift kişilik oda tanıtımını ve farklı oda fotoğraflarını odalar sayfasında inceleyebilirsiniz.",
-          "Geliş planınızı yaparken güncel giriş ve çıkış saatlerini kontrol edin. Telefon ve adres bilgileri konum sayfasında, konaklama öncesi temel sorular ise sık sorulan sorular bölümünde yer alır. Belirli bir yatak düzeni, oda konumu veya özel ihtiyacınız varsa rezervasyon öncesinde otelle görüşün."
+          "Odalarda klima ve özel banyo, ortak alanlarda Wi-Fi var. Giriş 14.00’ten itibaren, çıkış en geç 11.00."
         ],
         "id": "gulplajda-konaklama",
         "links": [
@@ -171,10 +159,9 @@
         ]
       },
       {
-        "heading": "Birlikte seyahat ettiğiniz kişilere uygun oda seçin",
+        "heading": "Aileler ve birden fazla oda",
         "paragraphs": [
-          "Rezervasyon için aradığınızda yetişkin sayısını, çocukların yaşlarını ve ihtiyaç duyduğunuz oda sayısını paylaşın.",
-          "Gülplaj Hotel’de standart oda iki kişiliktir. Üçüncü misafir ek yatakla konaklayabilir. Birden fazla oda istiyorsanız yan yana oda tercihinizi önceden otel ekibiyle paylaşın."
+          "Standart oda iki kişilik. Üçüncü misafir için ek yatak isteyebilirsiniz. Birden fazla oda için yan yana oda tercihinizi paylaşın."
         ],
         "id": "misafirler-ve-oda",
         "links": [
@@ -185,32 +172,29 @@
         ]
       },
       {
-        "heading": "Konaklama paketinin toplam kapsamına bakın",
+        "heading": "Oda kahvaltı ve yarım pansiyon",
         "paragraphs": [
-          "Oda Kahvaltı paketine kahvaltı dahildir. Yarım Pansiyon paketine kahvaltı ve akşam yemeği dahildir. Teklif alırken toplam konaklama bedelini ve seçtiğiniz paketi kontrol edin.",
-          "Gülplaj Hotel’de rezervasyon öncesinde toplam tutarı, yemek kapsamını ve iptal koşullarını otel ekibinden öğrenebilirsiniz."
+          "Oda kahvaltıya kahvaltı, yarım pansiyona kahvaltı ve akşam yemeği dahildir."
         ],
         "id": "paket-kapsami"
       },
       {
-        "heading": "Rezervasyon için oteli arayın",
+        "heading": "Tarihiniz için fiyat alın",
         "paragraphs": [
-          "Rezervasyon bölümündeki telefon numaralarından otel ekibine ulaşabilirsiniz. Giriş ve çıkış tarihlerinizi ve misafir sayınızı paylaşarak müsait oda seçeneklerini öğrenin.",
-          "Rezervasyonu kesinleştirmeden önce toplam fiyatı, ödeme ve iptal koşullarını otelle teyit edin."
+          "Tarihlerinizi ve misafir sayısını WhatsApp’tan gönderin veya bizi arayın. Uygun odaları, toplam fiyatı ve koşulları paylaşalım."
         ],
         "id": "siteden-rezervasyon",
         "links": [
           {
-            "label": "Rezervasyon ve iletişim",
-            "target": "/#rezervasyon"
+            "label": "Fiyat ve müsaitlik sorun",
+            "target": "/rezervasyon/"
           }
         ]
       },
       {
-        "heading": "Konaklamanızı Erdek gezinizle birleştirin",
+        "heading": "Erdek ve Kapıdağ gezisi",
         "paragraphs": [
-          "Sahil dinlenmesini çevre gezileriyle birleştirmek istiyorsanız günlerinizi buna göre paylaşabilirsiniz. Erdek ve Kapıdağ gezi rehberinde sahil, doğa ve tarih odaklı planlama notları bulunur.",
-          "Yolculuk gününüzde varış ve dönüş saatlerini, gezilerinizde ise güncel hava ve ulaşım koşullarını kontrol edin. Böylece konaklama sürenizi kendi temponuza uygun biçimde değerlendirebilirsiniz."
+          "Çuğra’da bir sahil gününün yanına Erdek Limanı veya Kapıdağ’da kısa bir gezi ekleyebilirsiniz."
         ],
         "id": "gezi-plani",
         "links": [
@@ -227,17 +211,16 @@
     "label": "Balıkesir deniz tatili",
     "title": "Balıkesir’de Deniz Tatili: Erdek, Çuğra ve Kapıdağ | Gülplaj",
     "description": "Balıkesir’in Marmara kıyısında deniz tatili planlayın. Erdek Çuğra sahili, Kapıdağ çevresi, Bandırma üzerinden ulaşım ve denize sıfır Gülplaj Hotel.",
-    "heading": "Balıkesir’de deniz tatili: Erdek ve Kapıdağ.",
+    "heading": "Balıkesir’de deniz tatili: Erdek ve Kapıdağ",
     "eyebrow": "BALIKESİR · MARMARA KIYISI",
-    "intro": "Balıkesir’de deniz tatili planlarken önce hangi kıyıya gitmek istediğinize karar verin. Bu rehber Marmara tarafına odaklanıyor: Erdek’in Çuğra sahilinde konaklama, Kapıdağ’da gezilecek yerler ve Bandırma üzerinden varış.",
+    "intro": "Marmara kıyısında deniz tatili arıyorsanız Çuğra sahili, Erdek Limanı ve Kapıdağ aynı geziye sığar.",
     "photoKey": "heroPhoto",
     "sections": [
       {
         "id": "marmara-kiyisi",
-        "heading": "Marmara kıyısında konaklamak isteyenler için",
+        "heading": "Balıkesir’in Marmara kıyısı",
         "paragraphs": [
-          "Balıkesir hem Marmara’ya hem Ege’ye kıyısı olan bir il. Erdek ve Kapıdağ, Marmara tarafında. Gülplaj Hotel Balıkesir şehir merkezinde değil, Erdek ilçesinin Çuğra sahilinde yer alır.",
-          "Tatilinizin ağırlığı deniz ve sahil yürüyüşüyse konaklamayı kıyıya yakın seçin. Günü çevre gezilerine ayıracaksanız ulaşım biçimini ve dönüş planını önceden düşünün."
+          "Erdek ve Kapıdağ, Balıkesir’in Marmara Denizi kıyısında. Gülplaj Hotel, Erdek’in Çuğra sahilinde yer alır."
         ],
         "links": [
           {
@@ -248,10 +231,9 @@
       },
       {
         "id": "cugra-sahil-plani",
-        "heading": "Çuğra sahilinde bir deniz günü",
+        "heading": "Çuğra sahili",
         "paragraphs": [
-          "İl Kültür ve Turizm Müdürlüğü, Erdek kıyısındaki kum şeridinin Çuğra’ya kadar uzandığını belirtiyor. Çuğra’da konaklarsanız günü sahil yürüyüşüyle başlatıp denize ayırabilir; sonrasında otelin avlusunda dinlenebilirsiniz.",
-          "Gülplaj’da konaklayan misafirler için şezlong ve şemsiye ücretsizdir. Standart deniz manzaralı odalar iki kişiliktir; üçüncü kişi için ek yatağı, birden fazla çocukla geliyorsanız oda düzenini yazılı teklifte teyit edin."
+          "Erdek’in kum sahili Çuğra’ya kadar uzanır. Gülplaj misafirleri otelin önündeki şezlong ve şemsiyeleri ücretsiz kullanabilir."
         ],
         "links": [
           {
@@ -266,10 +248,9 @@
       },
       {
         "id": "kapidag-gezisi",
-        "heading": "Sahilden sonra Kapıdağ’ı keşfedin",
+        "heading": "Kapıdağ’da kısa gezi",
         "paragraphs": [
-          "Bir günü sahile, diğerini Kapıdağ’a ayırabilirsiniz. Tarih meraklıları için Kyzikos antik kenti; yürüyüş ve doğa için çevredeki rotalar Erdek rehberimizde yer alıyor.",
-          "Gezi gününde yol, ziyaret ve hava koşullarını önceden kontrol edin. Bu rehber herhangi bir tesise giriş veya ulaşım hizmeti taahhüt etmez."
+          "Tarih için Kyzikos’u, doğa için Kapıdağ’ın ormanlık rotalarını düşünebilirsiniz. Kırsal duraklara gitmeden yol durumuna bakın."
         ],
         "links": [
           {
@@ -280,10 +261,9 @@
       },
       {
         "id": "bandirma-erdek-varis",
-        "heading": "Bandırma üzerinden Erdek ve Çuğra’ya varış",
+        "heading": "Bandırma’dan Erdek’e",
         "paragraphs": [
-          "Güzergâhınız Bandırma üzerinden geçiyorsa varıştan sonra Erdek yönüne devam edin. Toplu ulaşım veya deniz ulaşımı kullanacaksanız seferleri ve bağlantıları yolculuk tarihine göre işletmesinden kontrol edin.",
-          "Otelin güncel konum bağlantısı ile giriş ve çıkış saatleri ulaşım sayfasında. Geç varacaksanız veya özel erişim gereksiniminiz varsa yola çıkmadan önce resepsiyondan teyit alın."
+          "Bandırma’dan Erdek yönüne devam edin. Feribot ya da otobüsle geliyorsanız seferleri seyahat tarihiniz için kontrol edin."
         ],
         "links": [
           {
@@ -294,10 +274,9 @@
       },
       {
         "id": "erdek-otel-teklif",
-        "heading": "Gülplaj’da tarih ve paket seçimi",
+        "heading": "Gülplaj’da konaklama",
         "paragraphs": [
-          "Oda kahvaltıda kahvaltı, yarım pansiyonda kahvaltı ve akşam yemeği dahildir. Çocuk yaşlarını, oda sayısını ve tercih ettiğiniz paketi paylaşırsanız otel ekibi uygun seçenekleri yazılı olarak iletebilir.",
-          "Tarih seçimi tek başına rezervasyon değildir. Vergiler dahil toplam tutarı, yemek kapsamını ve iptal koşullarını yazılı teklifte kontrol edin."
+          "Kahvaltı veya yarım pansiyon seçin. Tarih ve kişi sayısını ilettiğinizde otel, uygun odaları ve toplam fiyatı paylaşır."
         ],
         "links": [
           {
@@ -327,34 +306,29 @@
     "label": "Konum & ulaşım",
     "title": "Gülplaj Hotel Nerede? Erdek Konum ve Ulaşım",
     "description": "Gülplaj Otel Erdek adresi, telefonu ve yol tarifi. Bandırma üzerinden ulaşımınızı, aktarmalarınızı ve otele varışınızı planlamak için pratik bilgiler.",
-    "heading": "Yolunuz Erdek sahiline çıksın.",
+    "heading": "Gülplaj Hotel’e nasıl gelinir?",
     "eyebrow": "GÜLPLAJ HOTEL · KONUM & ULAŞIM",
-    "intro": "Gülplaj Hotel, Balıkesir’in Erdek ilçesinde sahilde yer alır. Yola çıkmadan önce adresi haritada açabilir, varış saatinizi ve konaklamayla ilgili ihtiyaçlarınızı otelle görüşebilirsiniz.",
+    "intro": "Erdek’in Çuğra sahilindeyiz. Adres, yol tarifi ve telefon numaralarımız aşağıda.",
     "photoKey": "storyPhoto",
     "sections": [
       {
-        "heading": "Haritayla yol tarifi alın",
+        "heading": "Araçla gelenler",
         "paragraphs": [
-          "Bu sayfadaki harita bağlantısı Gülplaj Hotel için yol tarifi aramasını açar. Başlangıç noktanızı ve ulaşım tercihinizi harita uygulamasında seçerek yolculuğunuzu planlayın. Aynı veya benzer isimli işletmelerle karıştırmamak için Erdek, Balıkesir konumunu kontrol edin.",
-          "Yolculuk süresi başlangıç noktanıza, güzergâha ve trafik durumuna göre değişir. Güncel yol ve hava koşullarını çıkıştan önce kontrol etmeniz, özellikle yoğun dönemlerde varışınızı daha rahat planlamanıza yardımcı olur."
+          "Yol tarifi bağlantısı sizi otelin harita konumuna götürür. Konaklayan misafirlerimiz için otopark ücretsiz."
         ],
         "id": "haritayla-ulasim"
       },
       {
-        "heading": "Bandırma üzerinden Erdek’e ulaşımı planlayın",
+        "heading": "Bandırma üzerinden toplu ulaşım",
         "paragraphs": [
-          "Yolculuğunuz Bandırma üzerinden geçiyorsa, Bandırma’ya varışınız ile Erdek’e devam edeceğiniz ulaşımı iki ayrı adım olarak planlayın. Deniz yoluyla geliyorsanız seyahat gününüze uygun seferin açık olup olmadığını ilgili işletmeden kontrol edin; varış saatiyle sonraki aktarma arasında pay bırakın.",
-          "Balıkesir Toplu Taşıma’nın resmî sitesinde ulaşım ve ilçeler arası ulaşım bağlantıları bulunur. Güncel hat, kalkış noktası ve dönüş seçeneklerini seyahatinizden önce resmî kaynaktan inceleyin. Bu sayfada değişebilen sefer saati veya bilet ücreti yayımlamıyoruz.",
-          "Erdek’e ulaştığınızda otelin tam adresini haritada açarak son bölümü planlayın. Terminal veya iskeleden otele transfer beklentiniz varsa hizmetin sağlanıp sağlanamadığını ve varsa ücretini önceden otelle görüşün."
+          "Bandırma’ya feribotla geliyorsanız, Erdek’e aktarma için sefer saatlerini yolculuğunuzdan önce kontrol edin. Güncel ilçe hatlarına Balıkesir Toplu Taşıma’dan bakabilirsiniz."
         ],
         "id": "toplu-tasima"
       },
       {
-        "heading": "Varıştan önce otelle görüşün",
+        "heading": "Erken varış ve özel ihtiyaçlar",
         "paragraphs": [
-          "Planlanan varış saatiniz oda giriş saatinden erkense, erken giriş veya bagaj muhafazası seçeneklerini otelle görüşün. Erken giriş ve geç çıkış, ilgili günün koşullarına ve müsaitliğe bağlıdır.",
-          "Otopark misafirlerimiz için ücretsizdir. Hareket kısıtlılığı, merdiven kullanımı veya özel oda ihtiyacı gibi konuları rezervasyon öncesinde otel ekibiyle görüşün. Böylece yolculuğunuzu tesisin sağlayabildiği hizmetlere göre planlayabilirsiniz.",
-          "Otopark araç girişi, doluysa seçenekler, evcil hayvan kabulü veya odadan plaja basamaksız güzergâh sizin için önemliyse, yola çıkmadan önce resepsiyondan yazılı teyit isteyin."
+          "Odaya giriş 14.00’ten itibaren. Daha erken gelecekseniz veya basamaksız giriş gibi bir ihtiyacınız varsa yola çıkmadan resepsiyonu arayın."
         ],
         "id": "varis-plani",
         "links": [
@@ -377,16 +351,15 @@
     "label": "Erdek rehberi",
     "title": "Erdek Gezi Rehberi: Sahil ve Kapıdağ | Gülplaj Hotel",
     "description": "Erdek tatiliniz için sahil, Kapıdağ ve Kirazlı Manastırı gezi fikirleri. Gülplaj Hotel’den konaklama ve günübirlik planınızı birlikte değerlendirin.",
-    "heading": "Erdek’te gününüzü kendiniz seçin.",
+    "heading": "Erdek ve Kapıdağ gezi rehberi",
     "eyebrow": "ERDEK & KAPIDAĞ · GEZİ NOTLARI",
-    "intro": "Bir gün denizin yanında dinlenmek, başka bir gün Kapıdağ’ın çevresini keşfetmek isteyebilirsiniz. Erdek tatilinizi tek bir rotaya sıkıştırmadan planlamak için sahil, doğa ve tarih odaklı gezi fikirlerini bir araya getirdik.",
+    "intro": "Sahilde yürüyüş, limanda mola, Kapıdağ’da doğa ve tarih. Otelden çıkıp değerlendirebileceğiniz birkaç durak.",
     "photoKey": "experiencePhoto",
     "sections": [
       {
-        "heading": "Erdek sahilinde sakin bir başlangıç",
+        "heading": "Çuğra sahili ve Erdek Limanı",
         "paragraphs": [
-          "Tatilin ilk gününü ayrıntılı bir programa ayırmak zorunda değilsiniz. Sahilde bir yürüyüş, deniz kenarında bir mola ve çevreyi tanımaya ayırdığınız zaman, Erdek’teki günlerinize rahat bir başlangıç olabilir.",
-          "Gününüzü hava durumuna ve kendi temponuza göre düzenleyin. Deniz için ayırdığınız zamanı güncel hava koşullarına göre esnek tutabilirsiniz."
+          "Sabah Çuğra sahilinde yürüyüşe çıkın. İlçe merkezine uğramak isterseniz liman çevresi sahilde mola vermek için iyi bir durak."
         ],
         "id": "erdek-sahili",
         "links": [
@@ -397,10 +370,9 @@
         ]
       },
       {
-        "heading": "Kapıdağ için zaman ayırın",
+        "heading": "Kapıdağ Yarımadası",
         "paragraphs": [
-          "Erdek tatilini çevre gezileriyle birleştirmek isteyenler için Kapıdağ Yarımadası ayrı bir keşif alanıdır. Kıyı ve iç kesimlerde farklı duraklar seçerek tek bir uzun tur yerine daha kısa günlük planlar oluşturabilirsiniz.",
-          "Bir günde çok sayıda noktaya yetişmeye çalışmak yerine ulaşım biçiminize uygun birkaç durak belirleyin. Güzergâhı, dönüş saatini ve mevsim koşullarını önceden kontrol edin. Kırsal yollarda ulaşım koşulları değişebileceği için yalnızca haritadaki süreye güvenmeyin."
+          "Ocaklar’da başka bir sahil günü geçirebilir, Kapıdağ’ın iç kesimlerinde orman ve zeytinlik manzaraları görebilirsiniz. Kırsal yollara çıkmadan yol durumunu kontrol edin."
         ],
         "id": "kapidag-plani",
         "links": [
@@ -411,18 +383,16 @@
         ]
       },
       {
-        "heading": "Kirazlı Manastırı: tarih odaklı bir durak",
+        "heading": "Kirazlı Manastırı",
         "paragraphs": [
-          "Kültür Portalı, Kirazlı Manastırı’nı Yukarıyapıcı ile Ballıpınar arasındaki tarihî yapı kalıntıları olarak tanıtır. Tarihî alanları gezmekten hoşlanıyorsanız bu durağı Kapıdağ planınıza eklemeyi değerlendirebilirsiniz.",
-          "Ziyaret öncesinde güncel yol ve erişim durumunu araştırın. Uygun ayakkabı, su ve dönüş için yeterli zaman ayırın. Tarihî kalıntıların korunmasına özen gösterin ve dönüş yolculuğunuzu gün ışığından yararlanacak şekilde planlayın."
+          "Yukarıyapıcı ile Ballıpınar arasındaki tarihî kalıntılar, Kapıdağ’da doğayla tarihi birleştiren bir durak. Yola çıkmadan erişim durumunu kontrol edin."
         ],
         "id": "kirazli-manastiri"
       },
       {
-        "heading": "Gezi ile konaklamayı birlikte planlayın",
+        "heading": "Otele dönüş",
         "paragraphs": [
-          "Kısa bir konaklamada bir sahil günü ve bir çevre gezisi arasında seçim yapmak gerekebilir. Daha uzun bir tatilde ise dinlenme günlerini gezi günlerinin arasına koymak, programınızı daha esnek tutar.",
-          "Oda seçiminizi ve konaklama tarihlerinizi netleştirirken dönüş yolculuğunuzu da düşünün. Otelden çıkış sonrası planınız varsa bagaj ve diğer ihtiyaçlarınızı önceden sorun. Gezi için güncel resmî bilgileri aşağıdaki kaynaklardan kontrol edebilirsiniz."
+          "Akşam yemeğinizi otelde planlıyorsanız yarım pansiyon seçeneğini inceleyin."
         ],
         "id": "gezi-ve-konaklama",
         "links": [
@@ -453,30 +423,28 @@
     "label": "Sık sorulan sorular",
     "title": "Gülplaj Hotel Sık Sorulan Sorular | Erdek Konaklama",
     "description": "Gülplaj Hotel için giriş-çıkış, yemek paketleri, oda fotoğrafları ve rezervasyon soruları. Erdek tatilinizi planlamadan önce temel bilgileri inceleyin.",
-    "heading": "Tatil öncesi, aklınızdaki sorular.",
+    "heading": "Sık sorulan sorular",
     "eyebrow": "GÜLPLAJ HOTEL · KONAKLAMADAN ÖNCE",
-    "intro": "Konaklamanıza karar vermeden önce temel bilgileri bir arada bulabilirsiniz. Tarihinize özel fiyat, oda müsaitliği, iptal koşulu ve özel talepler için otel ekibini arayın.",
+    "intro": "Oda, yemek, çocuk tarifesi ve rezervasyonla ilgili en sık aldığımız sorular.",
     "photoKey": "bookingPhoto",
     "sections": [
       {
-        "heading": "Rezervasyon öncesi neleri kontrol etmeliyim?",
+        "heading": "Rezervasyon öncesi",
         "paragraphs": [
-          "Giriş ve çıkış tarihlerinizi, gece sayısını ve birlikte konaklayacak misafirleri telefon görüşmesinden önce belirleyin. Çocukla seyahat ediyorsanız yaş bilgilerini de paylaşın.",
-          "Toplam bedeli, para birimini, yemek kapsamını, ödeme ve iptal koşullarını son adımdan önce okuyun. Tanıtım sayfaları belirli bir tarihte fiyat veya müsaitlik garantisi vermez. Rezervasyonunuzun kesinleştiğini ilgili onay üzerinden kontrol edin."
+          "Yazılı teklifte toplam tutar, yemek paketi, varsa kapora ve iptal koşullarına bakın."
         ],
         "id": "rezervasyon-kontrolu",
         "links": [
           {
-            "label": "Rezervasyon ve iletişim",
-            "target": "/#rezervasyon"
+            "label": "Fiyat ve müsaitlik sorun",
+            "target": "/rezervasyon/"
           }
         ]
       },
       {
-        "heading": "Özel taleplerimi nasıl iletebilirim?",
+        "heading": "Özel talepler",
         "paragraphs": [
-          "Erken giriş, geç çıkış, oda konumu, yatak düzeni veya diğer özel ihtiyaçlarınızı konaklama öncesinde otelle görüşün. İletilmiş bir talep, otelden teyit alınmadıkça sağlanacağına ilişkin kesin onay sayılmaz.",
-          "Güncel telefon ve adres bilgileri konum sayfasında yer alır. Yolculuk gününüzü ve oda ihtiyacınızı konuşurken rezervasyonunuzun tarihlerini hazır bulundurmanız yardımcı olur."
+          "Erken giriş, ek yatak veya erişim ihtiyacınız varsa rezervasyon öncesinde bize bildirin."
         ],
         "id": "ozel-talepler",
         "links": [
@@ -488,9 +456,9 @@
       },
       {
         "id": "fiyat-musatlik",
-        "heading": "Oda müsaitliğini ve fiyatı nasıl öğrenebilirim?",
+        "heading": "Tarihiniz için fiyat alın",
         "paragraphs": [
-          "Giriş ve çıkış tarihlerinizi ve kaç kişi konaklayacağınızı otel ekibine telefonla iletin. Size uygun odaları ve güncel fiyatı paylaşalım."
+          "Giriş ve çıkış tarihlerinizi ve misafir sayısını WhatsApp’tan gönderin veya bizi arayın."
         ],
         "links": [
           {

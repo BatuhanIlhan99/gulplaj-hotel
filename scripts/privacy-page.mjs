@@ -8,10 +8,10 @@ export function renderPrivacyPage() {
 <title>Gizlilik ve ziyaretçi ölçümü | Gülplaj Hotel</title>
 <meta name="description" content="Gülplaj Hotel web sitesinin ziyaretçi ölçümü ve ölçüm tercihlerinizi yönetme yolları.">
 <link rel="canonical" href="${origin}/gizlilik/"><link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../styles.css?v=seo-1"><link rel="stylesheet" href="../booking-section.css?v=phone-5">${metricsHead('../')}</head>
+<link rel="stylesheet" href="../styles.css?v=brand-1"><link rel="stylesheet" href="../booking-section.css?v=phone-5">${metricsHead('../')}</head>
 <body class="privacy-page"><a class="skip-link" href="#icerik">İçeriğe geç</a>
 <main id="icerik" class="booking-contact-page section-pad">
-  <a class="wordmark" href="../" aria-label="Gülplaj Hotel ana sayfa"><span>GÜLPLAJ</span><small>HOTEL · ERDEK</small></a>
+  <a class="wordmark" href="../" aria-label="Gülplaj Hotel ana sayfa"><img class="brand-logo" src="../assets/gulplaj-logo.svg" width="367" height="354" alt="Gülplaj Hotel" decoding="async"></a>
   <header class="booking-contact-card">
     <h1>Gizlilik ve ziyaretçi ölçümü</h1>
     <p>Web sitesinin ziyaretleri nasıl ölçtüğünü ve tercihinizi nasıl değiştirebileceğinizi bu sayfadan öğrenebilirsiniz.</p>

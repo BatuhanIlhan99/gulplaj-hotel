@@ -18,7 +18,7 @@ const panels=Object.keys(model.categories).map(category=>{
 // Re-find the start after count replacements, which may change string length.
 const updatedStart=html.indexOf('<div id="rooms-gallery"'),updatedEnd=html.indexOf('\n    </section>',updatedStart);
 html=html.slice(0,updatedStart)+panels+'<a class="gallery-index-link" href="./fotograflar/">Tüm fotoğrafları gör</a>'+html.slice(updatedEnd);
-html=html.replace(/(<p class="gallery-note">)[\s\S]*?<\/p>/,`$1Her kategoriden en fazla 3 fotoğraf burada. Tüm ${content.gallery.length} fotoğraf galeride.</p>`);
+html=html.replace(/(<p class="gallery-note">)[\s\S]*?<\/p>/,`$1Odaları, plajı ve otelin ortak alanlarını görün.</p>`);
 const selectors={roomPhoto:'room-photo',bookingPhoto:'reservation-photo',storyPhoto:'story-photo',experiencePhoto:'experience-photo'};
 for(const [key,figure] of Object.entries(selectors)){const photo=content.gallery.find(p=>p.src===content[key]);html=html.replace(new RegExp(`(<figure class="${figure}">)<img[^>]*>`),(_all,prefix)=>prefix+image(photo,true,key==='storyPhoto'?'(max-width: 800px) 90vw, 86vw':key==='bookingPhoto'?'(max-width: 760px) 90vw, 35vw':'(max-width: 800px) 90vw, 50vw'));}
 const hero=content.gallery.find(p=>p.src===content.heroPhoto);html=html.replace(/<img class="hero-image"[^>]*>/,()=>image(hero,true,'100vw').replace('<img ','<img class="hero-image" ').replace('loading="lazy"','fetchpriority="high"'));

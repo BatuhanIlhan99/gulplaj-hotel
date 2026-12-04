@@ -33,3 +33,14 @@ section[tabindex="-1"]:focus,main[tabindex="-1"]:focus{outline:none}
   .site-header .header-book { display: none; }
   .site-header .menu-toggle { flex: 0 0 44px; }
 }
+
+/* Hotel-supplied logo. Preserve aspect ratio and leave tap space around the mark. */
+.wordmark .brand-logo{display:block;width:82px;height:auto;flex:none}
+.site-header .wordmark .brand-logo{width:88px}
+.site-footer .wordmark .brand-logo,.guide-footer .wordmark .brand-logo{width:88px}
+.guide-footer .wordmark .brand-logo{filter:brightness(0) invert(1)}
+@media(max-width:560px){
+  .site-header .wordmark .brand-logo,.guide-header .wordmark .brand-logo{width:65px}
+  .booking-contact-page .wordmark .brand-logo{width:70px}
+  .site-footer .wordmark .brand-logo,.guide-footer .wordmark .brand-logo{width:74px}
+}

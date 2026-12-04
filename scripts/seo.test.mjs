@@ -133,7 +133,7 @@ test('Photo page renders every managed image with caption, original link and mat
   for(const photo of data.gallery){
     const figure=figures.find(m=>m[1]==='../'+photo.original)?.[0];assert(figure);
     assert(figure.includes('<h3>'+escapeHtml(photo.title)+'</h3>'));
-    assert(figure.includes('<p>'+escapeHtml(photo.alt)+'</p>'));
+    assert(figure.includes('alt="'+escapeHtml(photo.alt)+'"'));
     assert(figure.includes('loading="lazy"'));assert(!figure.includes(' hidden'));
     assert.equal(byUrl.get(origin+'/'+photo.original).caption,photo.alt);
   }
@@ -237,7 +237,7 @@ test('Direct stay planning is visibly separate from booking and preserves real n
   const home=fs.readFileSync('dist/index.html','utf8');
   const frags=['id="tarih-planla"','id="odalar"','id="gulplaj-day-title"','id="olanaklar"'].map(k=>home.indexOf(k));
   assert(frags.every((index,i)=>index>=0&&(!i||index>frags[i-1])));
-  assert(home.includes('Tarihlerle devam et')&&home.includes('Bu adımda rezervasyon yapılmaz.'));
+  assert(home.includes('Tarihlerle devam et')&&home.includes('Tarih seçimi rezervasyon değildir.'));
   assert(home.includes('href="./rezervasyon/?paket=bb"')&&home.includes('href="./rezervasyon/?paket=hb"'));
   assert(home.includes('./stay-planning.js?v=1'));
   for(const page of ['dist/en/index.html','dist/rezervasyon/index.html'])assert(fs.readFileSync(page,'utf8').includes('data-stay-prefill hidden'));
@@ -246,7 +246,7 @@ test('Direct stay planning is visibly separate from booking and preserves real n
 test('Balıkesir provincial guide links to Erdek without changing quote indexing policy',()=>{
   const guide=fs.readFileSync('dist/balikesir-deniz-tatili/index.html','utf8');
   const home=fs.readFileSync('dist/index.html','utf8');
-  assert(guide.includes('Balıkesir şehir merkezinde değil, Erdek ilçesinin Çuğra sahilinde'));
+  assert(guide.includes('Gülplaj Hotel, Erdek’in Çuğra sahilinde yer alır.'));
   assert(guide.includes('https://balikesir.ktb.gov.tr/TR-90608/kiyi-turizmi.html'));
   assert(home.includes('href="./balikesir-deniz-tatili/"'));
   assert(fs.readFileSync('dist/sitemap.xml','utf8').includes('<loc>'+origin+'/balikesir-deniz-tatili/</loc>'));

@@ -2,7 +2,7 @@ import {escapeHtml as e,imageHtml} from './seo-core.mjs';
 
 export function dateStrip(){
  return `<section class="date-strip" id="tarih-planla" aria-labelledby="date-strip-title" hidden>
-  <div class="date-strip-copy"><p class="eyebrow">DOĞRUDAN OTELE SORUN</p><h2 id="date-strip-title">Hangi tarihlerde geliyorsunuz?</h2><p>Tarihleri seçin, fiyat talebine aktaralım. Bu adımda rezervasyon yapılmaz.</p></div>
+  <div class="date-strip-copy"><p class="eyebrow">DOĞRUDAN OTELE SORUN</p><h2 id="date-strip-title">Hangi tarihlerde geliyorsunuz?</h2><p>Tarih seçimi rezervasyon değildir.</p></div>
   <form class="date-strip-form">
    <label>Giriş tarihi<input name="arrival" type="date" required></label>
    <label>Çıkış tarihi<input name="departure" type="date" required></label>
@@ -13,9 +13,9 @@ export function dateStrip(){
 
 export function dayAtGulplaj(data,renditions){
  const cards=[
-   ['SABAH','Çuğra’da güne başlayın','Otelin önündeki sahilde dolaşın ya da güne deniz kenarında başlayın.','heroPhoto','./konum-ulasim/','Sahile nasıl gelinir?'],
-   ['GÜN İÇİNDE','Avluda mola verin','Denizden döndüğünüzde otelin yeşil avlusunda biraz soluklanın.','storyPhoto','./fotograflar/#photos-general','Avluyu fotoğraflarda görün'],
-   ['AKŞAM','Denize bakan bir masa','Akşam yemeğini de otelde planlıyorsanız, tarihlerinize yarım pansiyon teklifi isteyin.','experiencePhoto','./rezervasyon/?paket=hb','Yarım pansiyon fiyatı iste']
+   ['SABAH','Çuğra’da güne başlayın','Otelin önündeki Çuğra sahilinde yürüyüşe çıkın.','heroPhoto','./konum-ulasim/','Sahile nasıl gelinir?'],
+   ['GÜN İÇİNDE','Avluda mola verin','Denizden sonra gölgeli avluda dinlenin.','storyPhoto','./fotograflar/#photos-general','Avluyu fotoğraflarda görün'],
+   ['AKŞAM','Denize bakan bir masa','Yarım pansiyonda kahvaltı ve akşam yemeği konaklamanıza dahil.','experiencePhoto','./rezervasyon/?paket=hb','Yarım pansiyon fiyatı iste']
  ];
  return `<section class="gulplaj-day section-pad" aria-labelledby="gulplaj-day-title">
   <div class="gulplaj-day-intro"><p class="eyebrow">ÇUĞRA SAHİLİNDE</p><h2 id="gulplaj-day-title">Gülplaj’da bir gün</h2><p>Deniz, gölgeli bir avlu ve akşam denize bakan bir sofra.</p></div>
