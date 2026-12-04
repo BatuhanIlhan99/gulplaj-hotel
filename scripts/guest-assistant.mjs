@@ -20,7 +20,7 @@ export function renderGuestAssistant(data, phoneHref, escapeHtml) {
   return `<div class="guest-assistant">
   <button class="guest-assistant-launch" id="guest-assistant-launch" type="button" aria-haspopup="dialog" aria-controls="guest-assistant-panel" hidden>
     <span class="guest-assistant-icon" aria-hidden="true"></span>
-    <span>Misafir asistanı<small>${whatsApp ? 'WhatsApp · ' : ''}7/24 yanıt</small></span>
+    <span>Misafir asistanı<small>7/24 hazır bilgiler</small></span>
   </button>
   <dialog class="guest-assistant-panel" id="guest-assistant-panel" aria-labelledby="guest-assistant-title">
     <div class="guest-assistant-header">
@@ -28,7 +28,7 @@ export function renderGuestAssistant(data, phoneHref, escapeHtml) {
       <button class="guest-assistant-close" type="button" aria-label="Asistanı kapat" autofocus>×</button>
     </div>
     <div class="guest-assistant-body">
-      <p>Otomatik yanıt için bir konu seçin.</p>
+      <p>Hazır bilgileri inceleyin. Resepsiyona ulaşmak için WhatsApp veya telefonu kullanın.</p>
       ${topics.map(([title, answer]) => `<details class="guest-assistant-topic" name="guest-assistant-topics"><summary>${title}</summary><p>${answer}</p></details>`).join('\n      ')}
     </div>
     <div class="guest-assistant-contact">

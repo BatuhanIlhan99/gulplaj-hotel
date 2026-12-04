@@ -1,5 +1,5 @@
 export const musicHead = prefix =>
-  `<link rel="stylesheet" href="${prefix}site-music.css?v=3"><script src="${prefix}site-music.js?v=3" defer></script>`;
+  `<link rel="stylesheet" href="${prefix}site-music.css?v=3"><script src="${prefix}site-music.js?v=4" defer></script>`;
 
 export const musicCredit = '<span class="music-credit">Müzik: <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100181">Laid Back Guitars – Kevin MacLeod</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Web için sıkıştırıldı</span>';
 

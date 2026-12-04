@@ -35,7 +35,7 @@ test('All public pages have unique titles, canonicals, descriptions, H1s and con
 test('Sitemap includes exactly the canonical public routes and only existing images',()=>{
   const xml=fs.readFileSync('dist/sitemap.xml','utf8');
   const locations=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>decode(m[1]));
-  assert.deepEqual(locations,documents.map(d=>d.url));assert.equal(new Set(locations).size,documents.length);
+  assert.deepEqual(locations,[documents[0].url,origin+'/en/',...documents.slice(1).map(d=>d.url)]);assert.equal(new Set(locations).size,documents.length+1);
   assert(!xml.includes('<lastmod>'),'Do not manufacture freshness timestamps');
   for(const [,src] of xml.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)){
     const url=new URL(decode(src));assert.equal(url.origin,origin);assert(fs.statSync(path.join('dist',decodeURIComponent(url.pathname))).isFile());

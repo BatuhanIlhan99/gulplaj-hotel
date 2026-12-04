@@ -4,91 +4,103 @@
 
   const button = document.getElementById('music-toggle');
   const track = document.getElementById('hotel-music');
-  const label = button.querySelector('span');
+  const label = button?.querySelector('span');
   const status = document.getElementById('music-status');
-  const storageKey = 'gulplaj-music-playback';
-  let stopped = false;
+  if (!button || !track || !label || !status) return;
+
+  // Older releases wrote storage without consent, so never restore the old key.
+  const storageKey = 'gulplaj-music-playback-v2';
+  let optedIn = false;
   let resumeAt = 0;
+  let pending = false;
+  let attempt = 0;
 
   function rememberPlayback() {
     const position = track.ended ? 0 : (track.currentTime || resumeAt);
-    try {
-      sessionStorage.setItem(storageKey, JSON.stringify({ position, stopped }));
-    } catch { /* Playback also works without browser storage. */ }
+    try { sessionStorage.setItem(storageKey, JSON.stringify({ position, optedIn })); }
+    catch { /* Playback works without browser storage. */ }
   }
 
   function restorePlayback() {
     try {
       const saved = JSON.parse(sessionStorage.getItem(storageKey) || 'null');
-      stopped = saved?.stopped === true;
-      resumeAt = Number.isFinite(saved?.position) && saved.position > 0 ? saved.position : 0;
-    } catch { /* Start at the beginning if browser storage is unavailable. */ }
+      if (!saved) return;
+      optedIn = saved.optedIn === true;
+      resumeAt = Number.isFinite(saved.position) && saved.position > 0 ? saved.position : 0;
+    } catch { /* Keep the local preference if storage is unavailable. */ }
   }
 
   function updateButton() {
-    label.textContent = track.paused ? 'Müziği aç' : 'Müziği durdur';
+    label.textContent = track.paused ? 'M\u00fczi\u011fi a\u00e7' : 'M\u00fczi\u011fi durdur';
   }
 
-  async function start({ automatic = false } = {}) {
+  async function start({ explicit = false } = {}) {
+    if (pending || (!explicit && !optedIn)) return;
+    const current = ++attempt;
+    pending = true;
     status.textContent = '';
-    if (!track.hasAttribute('src')) track.src = track.dataset.src;
-    if (resumeAt > 0) {
-      track.currentTime = resumeAt;
-    }
     try {
+      if (!track.hasAttribute('src')) track.src = track.dataset.src;
+      if (resumeAt > 0) track.currentTime = resumeAt;
       await track.play();
+      if (attempt !== current) return;
+      if (explicit) optedIn = true;
       resumeAt = 0;
+      rememberPlayback();
     } catch (error) {
-      if (automatic && error.name === 'NotAllowedError') {
-        document.addEventListener('click', startAfterInteraction, true);
-      } else if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') {
-        status.textContent = 'Müzik yüklenemedi. Tekrar deneyebilirsiniz.';
+      if (attempt !== current) return;
+      // When automatic resumption is blocked, only the music button may retry.
+      if (error?.name !== 'NotAllowedError' && error?.name !== 'AbortError') {
+        status.textContent = 'M\u00fczik y\u00fcklenemedi. Tekrar deneyebilirsiniz.';
         track.removeAttribute('src');
         track.load();
       }
+    } finally {
+      if (attempt === current) {
+        pending = false;
+        updateButton();
+      }
     }
-    updateButton();
-  }
-
-  function startAfterInteraction(event) {
-    if (!event.isTrusted) return;
-    document.removeEventListener('click', startAfterInteraction, true);
-    if (!button.contains(event.target)) void start();
   }
 
   track.volume = 0.25;
-  for (const event of ['play', 'pause', 'ended']) {
-    track.addEventListener(event, updateButton);
-  }
+  for (const event of ['play', 'pause']) track.addEventListener(event, updateButton);
+  track.addEventListener('ended', () => {
+    optedIn = false;
+    resumeAt = 0;
+    rememberPlayback();
+    updateButton();
+  });
 
-  button.addEventListener('click', () => {
-    document.removeEventListener('click', startAfterInteraction, true);
-    if (track.paused) {
-      stopped = false;
-      void start();
-    } else {
-      stopped = true;
+  button.addEventListener('click', event => {
+    if (!event.isTrusted) return;
+    if (!track.paused || pending) {
+      ++attempt;
+      pending = false;
+      optedIn = false;
       track.pause();
       rememberPlayback();
       updateButton();
+    } else {
+      void start({ explicit: true });
     }
   });
 
   button.hidden = false;
   restorePlayback();
-  if (!stopped) void start({ automatic: true });
+  if (optedIn) void start();
 
   window.addEventListener('pagehide', () => {
+    ++attempt;
+    pending = false;
     rememberPlayback();
-    document.removeEventListener('click', startAfterInteraction, true);
     track.pause();
   });
 
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return;
     restorePlayback();
-    if (track.hasAttribute('src')) track.currentTime = resumeAt;
-    if (!stopped) void start({ automatic: true });
+    if (optedIn) void start();
     else updateButton();
   });
 })();

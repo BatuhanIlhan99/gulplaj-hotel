@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {englishPage} from './english-page.mjs';
 import {renderBookingPage} from './booking-page.mjs';
 import {photoViewerMarkup} from './photo-viewer.mjs';
 import {musicHead,musicPlayer,musicCredit} from './site-music.mjs';
@@ -17,6 +18,7 @@ prepareReportConfig();
 validateSeoPages(pages,model.photoKeys);
 let html=renderStaticContent(fs.readFileSync('dist/index.html','utf8'),data);
 html=applyMetadata(html,data,mapsUrl);
+if(!html.includes('hreflang="en"'))html=html.replace('</head>','<link rel="alternate" hreflang="tr" href="'+origin+'/"><link rel="alternate" hreflang="en" href="'+origin+'/en/"></head>');
 html=html.replace(/(<a[^>]*data-hotel-directions href=")[^"]*"/,(_all,start)=>start+e(directionsUrl(data,mapsUrl))+'"');
 html=html.replace(/<a class="hotel-email"[^>]*>[^<]*<\/a>/g,hotelEmailLink);
 html=html.replace(/\s*<!-- METRICS:START -->[\s\S]*?<!-- METRICS:END -->/g,'');
@@ -38,7 +40,8 @@ fs.writeFileSync('dist/index.html',html);
 for(const page of pages){fs.mkdirSync(path.join('dist',page.slug),{recursive:true});fs.writeFileSync(path.join('dist',page.slug,'index.html'),renderDetailPage(data,page,pages,mapsUrl,renditions));}
 fs.mkdirSync('dist/rezervasyon',{recursive:true});fs.writeFileSync('dist/rezervasyon/index.html',renderBookingPage(data));
 fs.mkdirSync('dist/gizlilik',{recursive:true});fs.writeFileSync('dist/gizlilik/index.html',renderPrivacyPage());
-const locations=[{url:origin+'/',images:data.gallery.map(p=>p.original)},...pages.map(page=>({url:absolute(page.slug+'/'),images:page.slug==='fotograflar'?data.gallery.map(p=>p.original):page.slug==='odalar'?roomPhotos(data).map(p=>p.original):[data.gallery.find(p=>p.src===data[page.photoKey]).original]}))];
+fs.mkdirSync('dist/en',{recursive:true});fs.writeFileSync('dist/en/index.html',englishPage(data,mapsUrl));
+const locations=[{url:origin+'/',images:data.gallery.map(p=>p.original)},{url:absolute('en/'),images:[data.gallery.find(p=>p.src===data.heroPhoto).original]},...pages.map(page=>({url:absolute(page.slug+'/'),images:page.slug==='fotograflar'?data.gallery.map(p=>p.original):page.slug==='odalar'?roomPhotos(data).map(p=>p.original):[data.gallery.find(p=>p.src===data[page.photoKey]).original]}))];
 fs.writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'+locations.map(({url,images})=>`  <url><loc>${e(url)}</loc>${[...new Set(images)].map(src=>`<image:image><image:loc>${e(absolute(src))}</image:loc></image:image>`).join('')}</url>`).join('\n')+'\n</urlset>\n');
 fs.writeFileSync('dist/robots.txt',`User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
 fs.writeFileSync('dist/404.html',`<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="${policy}"><meta name="robots" content="noindex,follow"><title>Sayfa bulunamadı | Gülplaj Hotel</title><link rel="stylesheet" href="${origin}/styles.css"><link rel="stylesheet" href="${origin}/seo-pages.css"></head><body class="guide-body"><main class="not-found"><p class="eyebrow">GÜLPLAJ HOTEL · ERDEK</p><h1>Bu sayfayı bulamadık.</h1><p>Bağlantı değişmiş olabilir. Otelimizi keşfetmek veya konaklamanızı planlamak için aşağıdaki bağlantılardan devam edebilirsiniz.</p><a class="button" href="${origin}/">Ana sayfaya dön</a><nav aria-label="Yardımcı bağlantılar">${pages.map(p=>`<a href="${absolute(p.slug+'/')}">${e(p.label)}</a>`).join('')}</nav></main></body></html>\n`);

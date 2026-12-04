@@ -116,3 +116,21 @@
     min-height: clamp(12rem, 57vw, 17rem);
   }
 }
+
+
+.stay-request { display:grid;gap:.85rem;min-width:0; }
+.stay-request[hidden],.stay-request [hidden],[data-ages]:empty { display:none; }
+.stay-fields { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem; }
+.stay-request label { display:grid;gap:.3rem;min-width:0;font-weight:600; }
+.stay-request :is(input,select) { width:100%;min-width:0;min-height:44px;border:1px solid #76918a;border-radius:4px;padding:.45rem;background:#fff;color:#16343b;font:inherit;font-size:1rem; }
+.stay-request :is(input,select,button,a):focus-visible { outline:2px solid #1d6159;outline-offset:3px; }
+.stay-request .stay-note { font-size:.88rem;max-width:67ch; }
+.stay-request button { justify-self:start; }
+.stay-send { display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;font-weight:650;justify-self:start; }
+.hero-benefits { display:flex;flex-wrap:wrap;gap:.4rem .95rem;margin:1rem 0;padding:0;list-style:none;font-size:.9rem; }
+.hero-benefits li::before { content:"✓ ";font-weight:700; }
+@media(max-width:380px){.stay-fields {grid-template-columns:minmax(0,1fr);}}
+
+@media(max-width:560px){
+ body:has(.metrics-consent:not([hidden])) :is(.guest-assistant-launch,.site-music){visibility:hidden;}
+}
