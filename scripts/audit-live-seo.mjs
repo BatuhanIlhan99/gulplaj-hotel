@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {origin,phoneHref} from './seo-core.mjs';
 
 const pages=JSON.parse(fs.readFileSync('content/seo-pages.json','utf8'));
-const paths=['/',...pages.map(p=>'/'+p.slug+'/')];
+const paths=['/','/en/',...pages.map(p=>'/'+p.slug+'/')];
 const checks=[];
 const check=(scope,name,passed,detail='')=>checks.push({scope,name,passed:Boolean(passed),...(detail?{detail}: {})});
 const decode=s=>s.replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>');
@@ -55,6 +55,7 @@ await batch(paths,async route=>{
     check(route,'Check-in and check-out match published content',hotel.checkinTime===data.checkIn+':00'&&hotel.checkoutTime===data.checkOut+':00');
   }
   if(route==='/')check(route,'Google ownership verification preserved',/name="google-site-verification" content="[^\"]+"/.test(html));
+  else if(route==='/en/')check(route,'English page links back to Turkish and quotes',html.includes('hreflang="tr"')&&html.includes('id="quote"'));
   else check(route,'Information navigation rendered in HTML',html.includes('id="page-contents"'));
   if(route==='/fotograflar/'&&data){
     const list=graph?.find(item=>item['@type']==='WebPage')?.mainEntity;

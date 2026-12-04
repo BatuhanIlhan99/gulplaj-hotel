@@ -5,7 +5,8 @@
  const en=document.documentElement.lang==='en';
  const L=(tr,eng)=>en?eng:tr;
  const e=n=>f.elements.namedItem(n), a=e('arrival'), d=e('departure'), k=e('children');
- const ages=f.querySelector('[data-ages]'), out=f.querySelector('a'), button=f.querySelector('button');
+ const ages=f.querySelector('[data-ages]'), out=f.querySelector('.stay-send');
+ const review=f.querySelector('.stay-review'), summary=f.querySelector('[data-stay-summary]');
  const iso=t=>[t.getFullYear(),String(t.getMonth()+1).padStart(2,'0'),String(t.getDate()).padStart(2,'0')].join('-');
  const today=iso(new Date());
  a.min=today;
@@ -24,21 +25,27 @@
    label.append(input);ages.append(label);
   }
  };
- const reset=()=>{out.hidden=true;out.removeAttribute('href');};
+ const reset=()=>{review.hidden=true;summary.textContent='';out.removeAttribute('href');};
  a.addEventListener('change',constraints);d.addEventListener('change',constraints);k.addEventListener('change',childRows);
  f.addEventListener('input',reset);f.addEventListener('change',reset);
  f.addEventListener('submit',ev=>{
   ev.preventDefault();constraints();if(!f.reportValidity())return;
   const child=[...ages.querySelectorAll('input')].map(x=>x.value);
   const date=s=>en?s:s.split('-').reverse().join('.');
+  const nights=Math.round((Date.parse(d.value)-Date.parse(a.value))/86400000);
+  const meal=e('meal').selectedOptions[0].textContent;
+  const rooms=e('rooms').value;
   const m=[
    L('Merhaba, Gülplaj Hotel için fiyat ve müsaitlik öğrenmek istiyorum.','Hello, I’d like a quote from Gülplaj Hotel.'),
    L('Giriş: ','Check-in: ')+date(a.value),L('Çıkış: ','Check-out: ')+date(d.value),
+   L('Gece: ','Nights: ')+nights,
+   L('Oda: ','Rooms: ')+rooms,
    L('Yetişkin: ','Adults: ')+e('adults').value,
    L('Çocuk: ','Children: ')+k.value+(child.length?L(' | Yaşlar: ',' | Ages: ')+child.join(', '):''),
-   L('Paket: ','Meal plan: ')+e('meal').selectedOptions[0].textContent
+   L('Paket: ','Meal plan: ')+meal
   ].join('\n');
-  out.href='https://wa.me/'+mobile+'?text='+encodeURIComponent(m);out.hidden=false;out.focus();
+  summary.textContent=m.split('\n').slice(1).join('\n');
+  out.href='https://wa.me/'+mobile+'?text='+encodeURIComponent(m);review.hidden=false;out.focus();
  });
  constraints();childRows();f.hidden=false;
 })();

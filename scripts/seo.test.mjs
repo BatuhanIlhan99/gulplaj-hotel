@@ -195,3 +195,16 @@ test('Admin, embedded search and real 404 stay out of indexing',()=>{
   const html=fs.readFileSync('dist/404.html','utf8');assert(!/http-equiv="refresh"|location\./.test(html));
   assert(main.includes(homeTitle));
 });
+
+test('Turkish and English quote forms have room count and an unsent review',()=>{
+  for(const [file,label,notice] of [
+    ['dist/rezervasyon/index.html','Talebinizi kontrol edin','Mesaj henüz gönderilmedi.'],
+    ['dist/en/index.html','Review your enquiry','Nothing has been sent yet.']
+  ]){
+    const html=fs.readFileSync(file,'utf8');
+    assert.match(html,/<select name="rooms">/);
+    assert.match(html,/<section class="stay-review" aria-labelledby="stay-review-title" hidden>/);
+    assert(html.includes(label)&&html.includes(notice));
+    assert.match(html,/<a class="button stay-send" target="_blank" rel="noopener noreferrer">/);
+  }
+});

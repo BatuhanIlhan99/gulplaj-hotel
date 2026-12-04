@@ -8,13 +8,13 @@ export function renderBookingPage(data){
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="${policy}"><meta name="robots" content="noindex,follow"><meta name="theme-color" content="#143b4a">
 <title>Rezervasyon | Gülplaj Hotel</title><meta name="description" content="Gülplaj Hotel rezervasyon koşullarını, çocuk tarifesini ve giriş-çıkış saatlerini inceleyin. Fiyat ve oda müsaitliği için otelle iletişime geçin."><link rel="canonical" href="${origin}/rezervasyon/">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../styles.css?v=hotelrunner-1"><link rel="stylesheet" href="../booking-section.css?v=stay-1">${metricsHead('../')}${guestAssistantHead('../')}<script src="../stay-request.js?v=1" defer></script></head>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../styles.css?v=hotelrunner-1"><link rel="stylesheet" href="../booking-section.css?v=stay-2">${metricsHead('../')}${guestAssistantHead('../')}<script src="../stay-request.js?v=2" defer></script></head>
 <body><a class="skip-link" href="#booking-content">Rezervasyona geç</a>
 <main id="booking-content" class="booking-contact-page section-pad">
   <a class="wordmark" href="../" aria-label="Gülplaj Hotel ana sayfa"><span>GÜLPLAJ</span><small>HOTEL · ERDEK</small></a>
   <section class="booking-contact-card">
     <h1>Fiyat ve müsaitlik isteyin</h1>
-    <p>Konaklama tarihlerinizi ve misafir sayınızı paylaşın. Müsait odaları, fiyatı ve rezervasyon koşullarını birlikte netleştirelim.</p>
+    <p>Konaklama tarihlerinizi, oda ve misafir sayınızı paylaşın. Müsait odaları, fiyatı ve rezervasyon koşullarını birlikte netleştirelim.</p>
     ${stayRequest(data,phoneHref)}
     <div class="booking-contact-actions">${phoneLinks(data,'button')}${bookingWhatsAppLink(data)}</div>
   </section>

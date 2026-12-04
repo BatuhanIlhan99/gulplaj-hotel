@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import fs from 'node:fs';
-const expectedPages=JSON.parse(fs.readFileSync('content/seo-pages.json','utf8')).length+1;
+const expectedPages=JSON.parse(fs.readFileSync('content/seo-pages.json','utf8')).length+2;
 
 function runAudit(mode){
   const code=`
