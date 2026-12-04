@@ -152,3 +152,5 @@
 .booking-contact-page { padding-block:clamp(1.5rem,4.5vw,4rem) 4.5rem;gap:clamp(1rem,3vw,2rem); }
 .booking-contact-page > .booking-contact-card { width:100%;min-width:0; }
 .booking-contact-page > .booking-contact-card h2:not(.quote-contact-heading) { font-size:clamp(1.65rem,3.5vw,2.35rem); }
+.stay-request .stay-prefill { background:#eef6f3;border-inline-start:3px solid #4c8070;padding:.5rem .7rem;font-size:.86rem; }
+.booking-contact-card .quote-contact-note { font-size:.9rem;max-width:60ch; }

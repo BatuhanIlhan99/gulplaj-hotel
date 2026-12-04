@@ -232,3 +232,13 @@ test('Guest flow puts rooms, packages and a photo selection before practical det
   const en=fs.readFileSync('dist/en/index.html','utf8');
   assert(en.indexOf('id="quote"')<en.indexOf('Rooms, meals and arrival'));
 });
+
+test('Direct stay planning is visibly separate from booking and preserves real navigation',()=>{
+  const home=fs.readFileSync('dist/index.html','utf8');
+  const frags=['id="tarih-planla"','id="odalar"','id="gulplaj-day-title"','id="olanaklar"'].map(k=>home.indexOf(k));
+  assert(frags.every((index,i)=>index>=0&&(!i||index>frags[i-1])));
+  assert(home.includes('Tarihlerle devam et')&&home.includes('Bu adımda rezervasyon yapılmaz.'));
+  assert(home.includes('href="./rezervasyon/?paket=bb"')&&home.includes('href="./rezervasyon/?paket=hb"'));
+  assert(home.includes('./stay-planning.js?v=1'));
+  for(const page of ['dist/en/index.html','dist/rezervasyon/index.html'])assert(fs.readFileSync(page,'utf8').includes('data-stay-prefill hidden'));
+});

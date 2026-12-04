@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {englishPage} from './english-page.mjs';
+import {dateStrip,dayAtGulplaj} from './stay-planning.mjs';
 import {renderBookingPage} from './booking-page.mjs';
 import {photoViewerMarkup} from './photo-viewer.mjs';
 import {musicHead,musicPlayer,musicCredit} from './site-music.mjs';
@@ -18,6 +19,11 @@ prepareReportConfig();
 validateSeoPages(pages,model.photoKeys);
 let html=renderStaticContent(fs.readFileSync('dist/index.html','utf8'),data);
 html=applyMetadata(html,data,mapsUrl);
+for(const [name,markup] of [['DATE-STRIP',dateStrip()],['GULPLAJ-DAY',dayAtGulplaj(data,renditions)]]){
+  const marker=new RegExp('<!-- '+name+':START -->[\\s\\S]*?<!-- '+name+':END -->');
+  if(!marker.test(html))throw Error('Missing guest planning marker: '+name);
+  html=html.replace(marker,()=>'<!-- '+name+':START -->'+markup+'<!-- '+name+':END -->');
+}
 if(!html.includes('hreflang="en"'))html=html.replace('</head>','<link rel="alternate" hreflang="tr" href="'+origin+'/"><link rel="alternate" hreflang="en" href="'+origin+'/en/"></head>');
 html=html.replace(/(<a[^>]*data-hotel-directions href=")[^"]*"/,(_all,start)=>start+e(directionsUrl(data,mapsUrl))+'"');
 html=html.replace(/<a class="hotel-email"[^>]*>[^<]*<\/a>/g,hotelEmailLink);

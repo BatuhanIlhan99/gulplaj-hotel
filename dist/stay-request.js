@@ -47,5 +47,23 @@
   summary.textContent=m.split('\n').slice(1).join('\n');
   out.href='https://wa.me/'+mobile+'?text='+encodeURIComponent(m);review.hidden=false;out.focus();
  });
+ const fragment=new URLSearchParams(location.hash.slice(1));
+ const start=fragment.get('giris')||'',end=fragment.get('cikis')||'';
+ const shape=/^\d{4}-\d{2}-\d{2}$/;
+ let dates=false,mealSet=false;
+ if(shape.test(start)&&shape.test(end)&&start>=today&&end>start){
+  a.value=start;d.value=end;
+  dates=Boolean(a.value&&d.value);
+  if(!dates){a.value='';d.value='';}
+ }
+ const plan=new URLSearchParams(location.search).get('paket');
+ if(plan==='bb'||plan==='hb'){e('meal').selectedIndex=plan==='bb'?1:2;mealSet=true;}
+ if(dates||mealSet){
+  const notice=f.querySelector('[data-stay-prefill]');
+  notice.textContent=dates&&mealSet?L('Tarihler ve yemek paketi aktarıldı.','Dates and meal plan carried over.'):
+    dates?L('Tarihler ana sayfadan aktarıldı.','Dates carried over from the previous page.'):
+    L('Yemek paketi seçiminiz aktarıldı.','Your meal plan has been selected.');
+  notice.hidden=false;
+ }
  constraints();childRows();f.hidden=false;
 })();
