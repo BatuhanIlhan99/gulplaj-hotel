@@ -208,3 +208,27 @@ test('Turkish and English quote forms have room count and an unsent review',()=>
     assert.match(html,/<a class="button stay-send" target="_blank" rel="noopener noreferrer">/);
   }
 });
+
+test('English page exposes the quote action before the responsive hotel photograph',()=>{
+  const html=fs.readFileSync('dist/en/index.html','utf8'),hero=html.match(/<section class="booking-contact-card english-hero">[\s\S]+?<\/section>/)?.[0];
+  assert(hero);
+  assert(hero.indexOf('href="#quote"')>=0&&hero.indexOf('href="#quote"')<hero.indexOf('<img '));
+  assert.match(hero,/<img [^>]+srcset="[^"]+"[^>]+fetchpriority="high"/);
+  assert.match(html,/<a class="button booking-whatsapp" href="https:\/\/wa\.me\/905\d{9}\?/);
+});
+
+test('Guest flow puts rooms, packages and a photo selection before practical details',()=>{
+  const home=fs.readFileSync('dist/index.html','utf8');
+  const expected=['odalar','deneyim','galeri','yorumlar','otel','olanaklar','konum','sorular','rezervasyon','erdek'];
+  const actual=[...home.matchAll(/<section id="([^"]+)"/g)].map(m=>m[1]).filter(id=>expected.includes(id));
+  assert.deepEqual(actual,expected);
+  const gallery=home.slice(home.indexOf('<section id="galeri"'),home.indexOf('</section>',home.indexOf('<section id="galeri"')));
+  assert((gallery.match(/class="photo-open"/g)||[]).length<=12);
+  assert(gallery.includes('href="./fotograflar/"'));
+  const rooms=fs.readFileSync('dist/odalar/index.html','utf8');
+  assert(rooms.indexOf('<section id="konaklama-paketi"')<rooms.indexOf('<section id="room-gallery"'));
+  const quote=fs.readFileSync('dist/rezervasyon/index.html','utf8');
+  assert(quote.indexOf('class="quote-steps"')<quote.indexOf('id="stay-request"'));
+  const en=fs.readFileSync('dist/en/index.html','utf8');
+  assert(en.indexOf('id="quote"')<en.indexOf('Rooms, meals and arrival'));
+});

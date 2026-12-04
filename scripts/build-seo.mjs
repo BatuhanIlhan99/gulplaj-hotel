@@ -40,7 +40,7 @@ fs.writeFileSync('dist/index.html',html);
 for(const page of pages){fs.mkdirSync(path.join('dist',page.slug),{recursive:true});fs.writeFileSync(path.join('dist',page.slug,'index.html'),renderDetailPage(data,page,pages,mapsUrl,renditions));}
 fs.mkdirSync('dist/rezervasyon',{recursive:true});fs.writeFileSync('dist/rezervasyon/index.html',renderBookingPage(data));
 fs.mkdirSync('dist/gizlilik',{recursive:true});fs.writeFileSync('dist/gizlilik/index.html',renderPrivacyPage());
-fs.mkdirSync('dist/en',{recursive:true});fs.writeFileSync('dist/en/index.html',englishPage(data,mapsUrl));
+fs.mkdirSync('dist/en',{recursive:true});fs.writeFileSync('dist/en/index.html',englishPage(data,mapsUrl,renditions));
 const locations=[{url:origin+'/',images:data.gallery.map(p=>p.original)},{url:absolute('en/'),images:[data.gallery.find(p=>p.src===data.heroPhoto).original]},...pages.map(page=>({url:absolute(page.slug+'/'),images:page.slug==='fotograflar'?data.gallery.map(p=>p.original):page.slug==='odalar'?roomPhotos(data).map(p=>p.original):[data.gallery.find(p=>p.src===data[page.photoKey]).original]}))];
 fs.writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'+locations.map(({url,images})=>`  <url><loc>${e(url)}</loc>${[...new Set(images)].map(src=>`<image:image><image:loc>${e(absolute(src))}</image:loc></image:image>`).join('')}</url>`).join('\n')+'\n</urlset>\n');
 fs.writeFileSync('dist/robots.txt',`User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);

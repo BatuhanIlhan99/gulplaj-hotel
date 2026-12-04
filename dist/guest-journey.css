@@ -1,0 +1,32 @@
+/* Keep first-screen actions clear and make the content order easy to scan. */
+.guest-home > :is(.rooms,.experience,.gallery-section,.guest-reviews,.intro,.amenities,.location,.faq,.reservation,.destination,.planning-links) {
+  padding-block: clamp(3.25rem, 6vw, 6rem);
+}
+.guest-home .hero h1 { max-inline-size: 22ch; }
+.guest-home .hero-benefits { list-style: none; padding: 0; }
+.guest-home .hero-content { padding-block: clamp(4.25rem, 7.5vw, 7rem) clamp(4.75rem, 8vw, 8rem); }
+.guest-home .hero-shade { background: linear-gradient(90deg,#071e30c9,#071e3061 74%),linear-gradient(0deg,#071e3040,transparent 55%); }
+.guest-home .experience-details { display: grid;grid-template-columns: repeat(2,minmax(0,1fr));gap:.7rem;border:0;margin-block:1.4rem; }
+.guest-home .experience-details > div { padding: .9rem; background: var(--pale);border-top:2px solid #77949f; }
+.guest-home .experience-details h3 { font-size:1.2rem; margin-bottom:.35rem; }
+.guest-home .experience-details p { line-height:1.45; }
+.guest-home .experience-copy > .beach-note { margin-block: 1rem .45rem; }
+.guest-home .experience-photo { height: clamp(17rem,37vw,31rem); }
+.guest-home .gallery-note { max-width: 39ch; text-wrap: pretty; }
+.guest-home .gallery-index-link { display: inline-flex;min-height:44px;align-items:center;margin-top:1rem; }
+.guest-home .gallery-tabs { overflow: visible; white-space: normal; }
+.guest-home .gallery-tab { min-height:44px; }
+.guest-home .reservation .reservation-heading h2 { max-inline-size: 22ch;margin-inline:auto; }
+@media(max-width:560px) {
+  .guest-home .hero { min-height: 0; }
+  .guest-home .hero-content { padding-block: 3.15rem 3.85rem; }
+  .guest-home .hero-description { margin-block: 1rem; }
+  .guest-home .hero h1 { max-inline-size: none; }
+  .guest-home .hero h1 { font-size: clamp(2.3rem,8.8vw,3.3rem); }
+  .guest-home .hero-actions { gap:.7rem; }
+  .guest-home .hero-bottom { display:none; }
+  .guest-home .gallery-tabs { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.6rem;row-gap:0; }
+  .guest-home .gallery-tab { text-align:start;padding:.55rem .25rem; }
+  .guest-home .experience { gap:1.4rem; }
+  .mobile-menu .mobile-menu-quote { font-weight:650; }
+}

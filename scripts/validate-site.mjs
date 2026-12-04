@@ -65,7 +65,7 @@ assert.equal(booking.parseDate('2026-02-29'), null);
 assert.equal(booking.validateStay('2026-10-05', '2026-10-05', '2026-10-05').ok, false);
 assert.equal(booking.validateStay('2026-10-04', '2026-10-06', '2026-10-05').ok, false);
 assert.equal(booking.validateStay('2026-12-31', '2027-01-02', '2026-10-05').nights, 2);
-assert.equal((html.match(/class="photo-open"/g) || []).length, content.gallery.length);
+assert.equal((html.match(/class="photo-open"/g) || []).length, Object.keys(require('../dist/content-model.js').categories).reduce((count,key)=>count+Math.min(3,content.gallery.filter(p=>p.category===key).length),0));
 const publicPages = fs.readdirSync(root,{recursive:true}).filter(file=>file.endsWith('.html')&&!file.startsWith('admin'));
 for(const file of publicPages){
   const page=fs.readFileSync(path.join(root,file),'utf8');

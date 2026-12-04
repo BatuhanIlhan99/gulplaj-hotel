@@ -2,7 +2,7 @@
   'use strict';
   let catalog,renditions={};
   const $=s=>document.querySelector(s);
-  function heading(selector,first,accent){const el=$(selector),em=document.createElement('em');em.textContent=accent;el.replaceChildren(document.createTextNode(first+' '),em);}
+  function heading(selector,first,accent){const el=$(selector),em=document.createElement('em');em.textContent=accent;el.replaceChildren(document.createTextNode(first),document.createElement('br'),em);}
   function applyResolution(img,photo,sizes,images){
     const pair=renditions[photo.src];
     if(pair&&!images[photo.src]&&photo.src!==photo.original){img.srcset='./'+photo.src+' '+pair.previewWidth+'w, ./'+photo.original+' '+pair.originalWidth+'w';img.sizes=sizes;}
@@ -33,11 +33,11 @@
     }
     for(const [category,label] of Object.entries(window.GulplajContent.categories)){
       const photos=d.gallery.filter(p=>p.category===category),panel=$('#'+category+'-gallery');
-      panel.replaceChildren(...photos.map(photo=>{const figure=document.createElement('figure'),button=document.createElement('button'),img=document.createElement('img'),caption=document.createElement('figcaption');figure.className='photo-card';button.type='button';button.className='photo-open';button.setAttribute('aria-label',photo.title+': tam boy görüntüle');img.src=imageUrl(photo.src);applyResolution(img,photo,'(max-width: 600px) 45vw, (max-width: 1000px) 30vw, 25vw',images);img.dataset.original=imageUrl(photo.original);img.alt=photo.alt;img.width=photo.width;img.height=photo.height;img.loading='lazy';img.decoding='async';caption.textContent=photo.title;button.append(img);figure.append(button,caption);return figure;}));
+      panel.replaceChildren(...photos.slice(0,3).map(photo=>{const figure=document.createElement('figure'),button=document.createElement('button'),img=document.createElement('img'),caption=document.createElement('figcaption');figure.className='photo-card';button.type='button';button.className='photo-open';button.setAttribute('aria-label',photo.title+': tam boy görüntüle');img.src=imageUrl(photo.src);applyResolution(img,photo,'(max-width: 480px) 86vw, (max-width: 800px) 45vw, 28vw',images);img.dataset.original=imageUrl(photo.original);img.alt=photo.alt;img.width=photo.width;img.height=photo.height;img.loading='lazy';img.decoding='async';caption.textContent=photo.title;button.append(img);figure.append(button,caption);return figure;}));
       if(!photos.length){const empty=document.createElement('p');empty.textContent='Bu kategoride henüz fotoğraf yok.';panel.append(empty);}
       $('#'+category+'-tab .gallery-count').textContent='('+photos.length+')';
     }
-    $('.gallery-note').textContent=d.gallery.length+' otel fotoğrafı · tam boy görüntülemek için seçin';
+    $('.gallery-note').textContent='Her kategoriden en fazla 3 fotoğraf burada. Tüm '+d.gallery.length+' fotoğraf galeride.';
     $('.faq-list').replaceChildren(...d.faq.map(item=>{const el=document.createElement('details'),q=document.createElement('summary'),a=document.createElement('p');el.name='guest-faq';q.textContent=item.question;a.textContent=item.answer;el.append(q,a);return el;}));
   }
   Promise.all([fetch('./site-content.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error();return r.json();}),fetch('./photo-catalog.json').then(r=>r.json()),fetch('./photo-renditions.json?v=quality-1').then(r=>r.json())]).then(([data,photos,sizes])=>{
