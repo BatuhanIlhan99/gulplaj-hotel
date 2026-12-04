@@ -42,9 +42,10 @@
    L('Oda: ','Rooms: ')+rooms,
    L('Yetişkin: ','Adults: ')+e('adults').value,
    L('Çocuk: ','Children: ')+k.value+(child.length?L(' | Yaşlar: ',' | Ages: ')+child.join(', '):''),
-   L('Paket: ','Meal plan: ')+meal
+   L('Paket: ','Meal plan: ')+meal,
+   L('Kaynak: Gülplaj Hotel web sitesi','Source: Gülplaj Hotel website')
   ].join('\n');
-  summary.textContent=m.split('\n').slice(1).join('\n');
+  summary.textContent=m.split('\n').slice(1,-1).join('\n');
   out.href='https://wa.me/'+mobile+'?text='+encodeURIComponent(m);review.hidden=false;out.focus();
  });
  const fragment=new URLSearchParams(location.hash.slice(1));

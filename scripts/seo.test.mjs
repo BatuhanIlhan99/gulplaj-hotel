@@ -242,3 +242,15 @@ test('Direct stay planning is visibly separate from booking and preserves real n
   assert(home.includes('./stay-planning.js?v=1'));
   for(const page of ['dist/en/index.html','dist/rezervasyon/index.html'])assert(fs.readFileSync(page,'utf8').includes('data-stay-prefill hidden'));
 });
+
+test('Balıkesir provincial guide links to Erdek without changing quote indexing policy',()=>{
+  const guide=fs.readFileSync('dist/balikesir-deniz-tatili/index.html','utf8');
+  const home=fs.readFileSync('dist/index.html','utf8');
+  assert(guide.includes('Balıkesir şehir merkezinde değil, Erdek ilçesinin Çuğra sahilinde'));
+  assert(guide.includes('https://balikesir.ktb.gov.tr/TR-90608/kiyi-turizmi.html'));
+  assert(home.includes('href="./balikesir-deniz-tatili/"'));
+  assert(fs.readFileSync('dist/sitemap.xml','utf8').includes('<loc>'+origin+'/balikesir-deniz-tatili/</loc>'));
+  assert(fs.readFileSync('dist/rezervasyon/index.html','utf8').includes('content="noindex,follow"'));
+  const js=fs.readFileSync('dist/stay-request.js','utf8');
+  assert(js.includes('Kaynak: Gülplaj Hotel web sitesi')&&js.includes('Source: Gülplaj Hotel website'));
+});

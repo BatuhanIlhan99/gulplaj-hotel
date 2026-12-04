@@ -121,8 +121,8 @@
   {
     "slug": "erdek-konaklama",
     "label": "Konaklama rehberi",
-    "title": "Erdek’te Konaklama ve Otel Seçimi | Gülplaj Hotel",
-    "description": "Erdek otelleri arasında seçim yaparken konum, oda, yemek paketi ve rezervasyon koşullarını değerlendirin. Gülplaj Otel’de konaklamayı gerçek bilgilerle planlayın.",
+    "title": "Erdek’te Konaklama: Çuğra Sahili ve Yarım Pansiyon | Gülplaj",
+    "description": "Erdek Çuğra sahilinde konaklama planlayın. Çocukla oda seçimi, oda kahvaltı ile yarım pansiyon farkı ve Gülplaj Hotel’den teklif alma adımları.",
     "heading": "Erdek’te size uygun bir konaklama.",
     "eyebrow": "ERDEK KONAKLAMA REHBERİ",
     "intro": "Erdek’te konaklama planlarken otelin sahildeki konumu, odanın özellikleri ve seçtiğiniz paketin kapsamı birlikte önem kazanır. Bu rehber, otel seçeneklerini değerlendirirken soracağınız soruları ve Gülplaj Hotel’de neleri inceleyebileceğinizi bir araya getiriyor.",
@@ -134,7 +134,13 @@
           "Önce konaklama tarihlerinizi, gece sayısını ve tüm misafirlerin sayısını belirleyin. Aynı otelin farklı tarih ve oda seçenekleri için koşulları değişebilir. Otelleri karşılaştırırken aramayı aynı tarihler ve aynı misafir bilgileriyle yapmak, seçenekleri daha anlaşılır hale getirir.",
           "Ardından sizin için öncelikli üç özelliği seçin: sahile yakın olmak, belirli bir oda düzeninde kalmak veya yemek hizmetlerini konaklama paketiyle birlikte almak gibi. Bu öncelikleri baştan belirlemek, yalnızca fotoğraf ya da ilk görünen fiyat üzerinden karar vermenizi önler."
         ],
-        "id": "otel-secimi"
+        "id": "otel-secimi",
+        "links": [
+          {
+            "label": "Balıkesir sahil tatili: Erdek ve Kapıdağ",
+            "target": "/balikesir-deniz-tatili/"
+          }
+        ]
       },
       {
         "heading": "Sahil konumu ve oda manzarasını birlikte değerlendirin",
@@ -217,6 +223,106 @@
     ]
   },
   {
+    "slug": "balikesir-deniz-tatili",
+    "label": "Balıkesir deniz tatili",
+    "title": "Balıkesir’de Deniz Tatili: Erdek, Çuğra ve Kapıdağ | Gülplaj",
+    "description": "Balıkesir’in Marmara kıyısında deniz tatili planlayın. Erdek Çuğra sahili, Kapıdağ çevresi, Bandırma üzerinden ulaşım ve denize sıfır Gülplaj Hotel.",
+    "heading": "Balıkesir’de deniz tatili: Erdek ve Kapıdağ.",
+    "eyebrow": "BALIKESİR · MARMARA KIYISI",
+    "intro": "Balıkesir’de deniz tatili planlarken önce hangi kıyıya gitmek istediğinize karar verin. Bu rehber Marmara tarafına odaklanıyor: Erdek’in Çuğra sahilinde konaklama, Kapıdağ’da gezilecek yerler ve Bandırma üzerinden varış.",
+    "photoKey": "heroPhoto",
+    "sections": [
+      {
+        "id": "marmara-kiyisi",
+        "heading": "Marmara kıyısında konaklamak isteyenler için",
+        "paragraphs": [
+          "Balıkesir hem Marmara’ya hem Ege’ye kıyısı olan bir il. Erdek ve Kapıdağ, Marmara tarafında. Gülplaj Hotel Balıkesir şehir merkezinde değil, Erdek ilçesinin Çuğra sahilinde yer alır.",
+          "Tatilinizin ağırlığı deniz ve sahil yürüyüşüyse konaklamayı kıyıya yakın seçin. Günü çevre gezilerine ayıracaksanız ulaşım biçimini ve dönüş planını önceden düşünün."
+        ],
+        "links": [
+          {
+            "label": "Erdek’te konaklama ve paket seçimi",
+            "target": "/erdek-konaklama/"
+          }
+        ]
+      },
+      {
+        "id": "cugra-sahil-plani",
+        "heading": "Çuğra sahilinde bir deniz günü",
+        "paragraphs": [
+          "İl Kültür ve Turizm Müdürlüğü, Erdek kıyısındaki kum şeridinin Çuğra’ya kadar uzandığını belirtiyor. Çuğra’da konaklarsanız günü sahil yürüyüşüyle başlatıp denize ayırabilir; sonrasında otelin avlusunda dinlenebilirsiniz.",
+          "Gülplaj’da konaklayan misafirler için şezlong ve şemsiye ücretsizdir. Standart deniz manzaralı odalar iki kişiliktir; üçüncü kişi için ek yatağı, birden fazla çocukla geliyorsanız oda düzenini yazılı teklifte teyit edin."
+        ],
+        "links": [
+          {
+            "label": "Deniz manzaralı odalar ve kapasite",
+            "target": "/odalar/"
+          },
+          {
+            "label": "Sahil ve otel fotoğrafları",
+            "target": "/fotograflar/"
+          }
+        ]
+      },
+      {
+        "id": "kapidag-gezisi",
+        "heading": "Sahilden sonra Kapıdağ’ı keşfedin",
+        "paragraphs": [
+          "Bir günü sahile, diğerini Kapıdağ’a ayırabilirsiniz. Tarih meraklıları için Kyzikos antik kenti; yürüyüş ve doğa için çevredeki rotalar Erdek rehberimizde yer alıyor.",
+          "Gezi gününde yol, ziyaret ve hava koşullarını önceden kontrol edin. Bu rehber herhangi bir tesise giriş veya ulaşım hizmeti taahhüt etmez."
+        ],
+        "links": [
+          {
+            "label": "Erdek ve Kapıdağ gezi rehberi",
+            "target": "/erdek-gezi-rehberi/"
+          }
+        ]
+      },
+      {
+        "id": "bandirma-erdek-varis",
+        "heading": "Bandırma üzerinden Erdek ve Çuğra’ya varış",
+        "paragraphs": [
+          "Güzergâhınız Bandırma üzerinden geçiyorsa varıştan sonra Erdek yönüne devam edin. Toplu ulaşım veya deniz ulaşımı kullanacaksanız seferleri ve bağlantıları yolculuk tarihine göre işletmesinden kontrol edin.",
+          "Otelin güncel konum bağlantısı ile giriş ve çıkış saatleri ulaşım sayfasında. Geç varacaksanız veya özel erişim gereksiniminiz varsa yola çıkmadan önce resepsiyondan teyit alın."
+        ],
+        "links": [
+          {
+            "label": "Konum, adres ve yol tarifi",
+            "target": "/konum-ulasim/"
+          }
+        ]
+      },
+      {
+        "id": "erdek-otel-teklif",
+        "heading": "Gülplaj’da tarih ve paket seçimi",
+        "paragraphs": [
+          "Oda kahvaltıda kahvaltı, yarım pansiyonda kahvaltı ve akşam yemeği dahildir. Çocuk yaşlarını, oda sayısını ve tercih ettiğiniz paketi paylaşırsanız otel ekibi uygun seçenekleri yazılı olarak iletebilir.",
+          "Tarih seçimi tek başına rezervasyon değildir. Vergiler dahil toplam tutarı, yemek kapsamını ve iptal koşullarını yazılı teklifte kontrol edin."
+        ],
+        "links": [
+          {
+            "label": "Seçtiğiniz tarihler için teklif isteyin",
+            "target": "/rezervasyon/"
+          },
+          {
+            "label": "Rezervasyonla ilgili sık sorulanlar",
+            "target": "/sik-sorulan-sorular/"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Balıkesir İl Kültür ve Turizm Müdürlüğü: Kıyı turizmi",
+        "url": "https://balikesir.ktb.gov.tr/TR-90608/kiyi-turizmi.html"
+      },
+      {
+        "label": "Balıkesir İl Kültür ve Turizm Müdürlüğü: Gezi önerileri",
+        "url": "https://balikesir.ktb.gov.tr/TR-90621/gezi-onerileri.html"
+      }
+    ]
+  },
+  {
     "slug": "konum-ulasim",
     "label": "Konum & ulaşım",
     "title": "Gülplaj Hotel Nerede? Erdek Konum ve Ulaşım",
@@ -282,7 +388,13 @@
           "Tatilin ilk gününü ayrıntılı bir programa ayırmak zorunda değilsiniz. Sahilde bir yürüyüş, deniz kenarında bir mola ve çevreyi tanımaya ayırdığınız zaman, Erdek’teki günlerinize rahat bir başlangıç olabilir.",
           "Gününüzü hava durumuna ve kendi temponuza göre düzenleyin. Deniz için ayırdığınız zamanı güncel hava koşullarına göre esnek tutabilirsiniz."
         ],
-        "id": "erdek-sahili"
+        "id": "erdek-sahili",
+        "links": [
+          {
+            "label": "Balıkesir’de deniz tatili planı",
+            "target": "/balikesir-deniz-tatili/"
+          }
+        ]
       },
       {
         "heading": "Kapıdağ için zaman ayırın",
