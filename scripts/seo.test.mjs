@@ -239,7 +239,7 @@ test('Direct stay planning is visibly separate from booking and preserves real n
   assert(frags.every((index,i)=>index>=0&&(!i||index>frags[i-1])));
   assert(home.includes('Tarihlerle devam et')&&home.includes('Tarih seçimi rezervasyon değildir.'));
   assert(home.includes('href="./rezervasyon/?paket=bb"')&&home.includes('href="./rezervasyon/?paket=hb"'));
-  assert(home.includes('./stay-planning.js?v=1'));
+  assert(home.includes('./stay-planning.js?v=2'));
   for(const page of ['dist/en/index.html','dist/rezervasyon/index.html'])assert(fs.readFileSync(page,'utf8').includes('data-stay-prefill hidden'));
 });
 
@@ -253,4 +253,19 @@ test('Balıkesir provincial guide links to Erdek without changing quote indexing
   assert(fs.readFileSync('dist/rezervasyon/index.html','utf8').includes('content="noindex,follow"'));
   const js=fs.readFileSync('dist/stay-request.js','utf8');
   assert(js.includes('Kaynak: Gülplaj Hotel web sitesi')&&js.includes('Source: Gülplaj Hotel website'));
+});
+
+
+test('Homepage has a real photo story between packages and the gallery, with progressive controls',()=>{
+  const home=fs.readFileSync('dist/index.html','utf8');
+  assert(home.indexOf('id="deneyim"')<home.indexOf('id="gulplajda-bir-gun"'));
+  assert(home.indexOf('id="gulplajda-bir-gun"')<home.indexOf('id="galeri"'));
+  const day=home.split('<!-- GULPLAJ-DAY:START -->')[1].split('<!-- GULPLAJ-DAY:END -->')[0];
+  assert.equal((day.match(/<article>/g)||[]).length,3);
+  assert.match(day,/general-beach-jolly-11\.jpg/);
+  assert.match(day,/class="gulplaj-day-controls" hidden/);
+  assert.equal((day.match(/aria-controls="gulplaj-day-track"/g)||[]).length,2);
+  assert.match(day,/href="\.\/rezervasyon\/\?paket=hb"/);
+  assert.doesNotMatch(day,/<video|autoplay/);
+  assert.match(home,/class="room-quick-facts"/);
 });
