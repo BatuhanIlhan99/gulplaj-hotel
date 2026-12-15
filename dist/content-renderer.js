@@ -37,7 +37,7 @@
       if(!photos.length){const empty=document.createElement('p');empty.textContent='Bu kategoride henüz fotoğraf yok.';panel.append(empty);}
       $('#'+category+'-tab .gallery-count').textContent='('+photos.length+')';
     }
-    $('.gallery-note').textContent='Her kategoriden en fazla 3 fotoğraf burada. Tüm '+d.gallery.length+' fotoğraf galeride.';
+    $('.gallery-note').textContent='Balkondan manzarayı seyredin, avluya uğrayın, sahilde yerinizi seçin.';
     $('.faq-list').replaceChildren(...d.faq.map(item=>{const el=document.createElement('details'),q=document.createElement('summary'),a=document.createElement('p');el.name='guest-faq';q.textContent=item.question;a.textContent=item.answer;el.append(q,a);return el;}));
   }
   Promise.all([fetch('./site-content.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error();return r.json();}),fetch('./photo-catalog.json').then(r=>r.json()),fetch('./photo-renditions.json?v=quality-1').then(r=>r.json())]).then(([data,photos,sizes])=>{

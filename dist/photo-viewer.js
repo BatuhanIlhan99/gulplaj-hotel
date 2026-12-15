@@ -21,7 +21,7 @@
     const original = trigger.getAttribute('href') || image.dataset.original || image.currentSrc || image.src;
     fullImage.src = original;
     fullImage.alt = image.alt;
-    title.textContent = image.alt || 'Otel fotoğrafı';
+    title.textContent = trigger.closest('figure')?.querySelector('figcaption')?.textContent.trim() || image.alt || 'Otel fotoğrafı';
     position.textContent = `${index + 1} / ${photos.length}`;
     originalLink.href = original;
   }

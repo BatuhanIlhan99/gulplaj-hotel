@@ -15,3 +15,11 @@
 .guide-room-confirm { padding:1rem 1.2rem;margin:1rem 0;background:#eef3ef;border-inline-start:3px solid #648777; }
 .guide-room-confirm h3 { font-size:1.35rem;margin-bottom:.5rem; }
 .guide-room-confirm p { font-size:.95rem;margin:.5rem 0; }
+
+/* Gallery stories */
+.guide-body .guide-hero figcaption,.guide-body .guide-gallery figcaption,.english-hero figcaption {
+ font:italic 1.12rem/1.35 var(--serif); text-transform:none; letter-spacing:0; color:#37574f;
+ margin:0; padding:12px 0 0; text-wrap:pretty;
+}
+.guide-body .guide-photo-collection figcaption { padding:14px 16px 18px; }
+.guide-body .guide-photo-collection figcaption h3 { font-size:clamp(1.14rem,1.5vw,1.36rem); line-height:1.26; text-wrap:pretty; margin:0; }

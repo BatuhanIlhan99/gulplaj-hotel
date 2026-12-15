@@ -15,13 +15,13 @@ export function dayAtGulplaj(data,renditions){
  const beach=data.gallery.find(p=>p.src==='assets/previews/exterior/general-beach-jolly-11.jpg');
  const terrace=data.gallery.find(p=>p.src==='assets/previews/general/general-dining-21.jpg');
  const cards=[
-   ['SABAH','Çuğra sahilinde','Güne otelin önündeki sahilde bir yürüyüşle başlayın.',beach||data.gallery.find(p=>p.src===data.heroPhoto),'./konum-ulasim/','Sahile nasıl gelinir?'],
-   ['ÖĞLEN','Gölgeli avluda','Denizden sonra avluda serin bir mola verin.',data.gallery.find(p=>p.src===data.storyPhoto),'./fotograflar/#photos-general','Avluyu fotoğraflarda görün'],
-   ['AKŞAM','Denize bakan sofrada','Yarım pansiyona kahvaltı ve akşam yemeği dahil.',terrace||data.gallery.find(p=>p.src===data.experiencePhoto),'./rezervasyon/?paket=hb','Yarım pansiyon fiyatı iste']
+   ['SABAH','Kahvaltıdan önce bir deniz','Havlunuzu omzunuza atın. Çuğra sahili otelin hemen önünde.',beach||data.gallery.find(p=>p.src===data.heroPhoto),'./konum-ulasim/','Sahile nasıl gelinir?'],
+   ['ÖĞLEN','Kitabınız kaçıncı sayfada kaldı?','Güneş tam tepedeyken avlunun gölgesinde kaldığınız yerden devam edin.',data.gallery.find(p=>p.src===data.storyPhoto),'./fotograflar/#photos-general','Avluyu fotoğraflarda görün'],
+   ['AKŞAM','Sofrada biraz daha kalalım','Palmiyelerin arasından denizi seyrederken günün en güzel anını birbirinize anlatın.',terrace||data.gallery.find(p=>p.src===data.experiencePhoto),'./rezervasyon/?paket=hb','Yarım pansiyon fiyatı iste']
  ];
  return `<section id="gulplajda-bir-gun" class="gulplaj-day section-pad" aria-labelledby="gulplaj-day-title">
   <div class="gulplaj-day-header">
-   <div class="gulplaj-day-intro"><p class="eyebrow">ÇUĞRA SAHİLİNDE</p><h2 id="gulplaj-day-title">Gülplaj’da <em>bir gün.</em></h2><p>Sahilde başlayan, denize bakan sofrada biten bir gün.</p></div>
+   <div class="gulplaj-day-intro"><p class="eyebrow">ÇUĞRA SAHİLİNDE</p><h2 id="gulplaj-day-title">Gülplaj’da <em>bir gün.</em></h2><p>Bizim buralarda yazın en güzel saatleri böyle geçer.</p></div>
    <a class="text-link gulplaj-day-guide" href="./erdek-gezi-rehberi/">Erdek’i keşfedin <span aria-hidden="true">↗</span></a>
   </div>
   <div class="gulplaj-day-grid" id="gulplaj-day-track">${cards.map(([time,title,description,photo,href,label],i)=>`

@@ -6,7 +6,7 @@
     "description": "Erdek Gülplaj Hotel’in standart deniz manzaralı çift kişilik odalarını ve gerçek fotoğraflarını inceleyin. Üçüncü misafir için ek yatakla konaklama mümkündür.",
     "heading": "Erdek’te deniz manzaralı odalar",
     "eyebrow": "GÜLPLAJ HOTEL · KONAKLAMA",
-    "intro": "Standart odalarımız iki kişilik ve deniz manzaralı. Üç kişi gelecekseniz ek yatak için bize yazın.",
+    "intro": "Sabahları perdeyi araladığınızda Marmara’yı göreceksiniz. İki kişilik odalarımızda üçüncü misafir için müsaitliğe göre ek yatak hazırlayabiliriz.",
     "photoKey": "roomPhoto",
     "sections": [
       {
@@ -70,7 +70,7 @@
     "description": "Gülplaj Hotel’in Erdek’teki oda, balkon, banyo, avlu ve sahil fotoğraflarını inceleyin. Görselleri tam boy açın, konaklamanızı gerçek otel görüntüleriyle planlayın.",
     "heading": "Gülplaj Hotel fotoğrafları",
     "eyebrow": "GÜLPLAJ HOTEL · FOTOĞRAFLAR",
-    "intro": "Odalar, banyolar, avlu ve plaj. Ayrıntıları görmek için bir fotoğrafa dokunun.",
+    "intro": "Önce odanıza uğrayın, sonra avludan geçip sahile inin. Yakından görmek istediğiniz fotoğrafa dokunmanız yeterli.",
     "photoKey": "heroPhoto",
     "sections": [
       {
@@ -116,7 +116,7 @@
     "description": "Erdek Çuğra sahilinde konaklama planlayın. Çocukla oda seçimi, oda kahvaltı ile yarım pansiyon farkı ve Gülplaj Hotel’den teklif alma adımları.",
     "heading": "Erdek Çuğra sahilinde konaklama",
     "eyebrow": "ERDEK KONAKLAMA REHBERİ",
-    "intro": "Gülplaj Hotel, Erdek’in Çuğra sahilinde denize sıfır bir aile oteli. Odalar denize bakar; kahvaltı veya yarım pansiyonla konaklayabilirsiniz.",
+    "intro": "Çuğra’da sabah yüzüp kahvaltıya yetişmek mi, terasta uzun uzun oturmak mı? Ailece işlettiğimiz otelimizde güne nasıl başlayacağınız size kalmış.",
     "photoKey": "storyPhoto",
     "sections": [
       {
@@ -213,7 +213,7 @@
     "description": "Balıkesir’in Marmara kıyısında deniz tatili planlayın. Erdek Çuğra sahili, Kapıdağ çevresi, Bandırma üzerinden ulaşım ve denize sıfır Gülplaj Hotel.",
     "heading": "Balıkesir’de deniz tatili: Erdek ve Kapıdağ",
     "eyebrow": "BALIKESİR · MARMARA KIYISI",
-    "intro": "Marmara kıyısında deniz tatili arıyorsanız Çuğra sahili, Erdek Limanı ve Kapıdağ aynı geziye sığar.",
+    "intro": "Bir gününüzü Çuğra’da denize, bir gününüzü Kapıdağ’ın koylarına ayırın. Akşam Erdek Limanı’nda yürüyüşe de vakit kalsın.",
     "photoKey": "heroPhoto",
     "sections": [
       {
@@ -308,7 +308,7 @@
     "description": "Gülplaj Otel Erdek adresi, telefonu ve yol tarifi. Bandırma üzerinden ulaşımınızı, aktarmalarınızı ve otele varışınızı planlamak için pratik bilgiler.",
     "heading": "Gülplaj Hotel’e nasıl gelinir?",
     "eyebrow": "GÜLPLAJ HOTEL · KONUM & ULAŞIM",
-    "intro": "Erdek’in Çuğra sahilindeyiz. Adres, yol tarifi ve telefon numaralarımız aşağıda.",
+    "intro": "Çuğra sahilinde, sarmaşıkların hemen arkasındayız. Yolda aklınıza bir şey takılırsa bizi arayın, tarif edelim.",
     "photoKey": "storyPhoto",
     "sections": [
       {
@@ -353,7 +353,7 @@
     "description": "Erdek tatiliniz için sahil, Kapıdağ ve Kirazlı Manastırı gezi fikirleri. Gülplaj Hotel’den konaklama ve günübirlik planınızı birlikte değerlendirin.",
     "heading": "Erdek ve Kapıdağ gezi rehberi",
     "eyebrow": "ERDEK & KAPIDAĞ · GEZİ NOTLARI",
-    "intro": "Sahilde yürüyüş, limanda mola, Kapıdağ’da doğa ve tarih. Otelden çıkıp değerlendirebileceğiniz birkaç durak.",
+    "intro": "Sabah sahilde kısa bir yürüyüş mü, Kapıdağ’da tam günlük bir gezi mi? Gülplaj’dan yola çıkıp keşfedebileceğiniz birkaç yer seçtik.",
     "photoKey": "experiencePhoto",
     "sections": [
       {
@@ -425,7 +425,7 @@
     "description": "Gülplaj Hotel için giriş-çıkış, yemek paketleri, oda fotoğrafları ve rezervasyon soruları. Erdek tatilinizi planlamadan önce temel bilgileri inceleyin.",
     "heading": "Sık sorulan sorular",
     "eyebrow": "GÜLPLAJ HOTEL · KONAKLAMADAN ÖNCE",
-    "intro": "Oda, yemek, çocuk tarifesi ve rezervasyonla ilgili en sık aldığımız sorular.",
+    "intro": "Çocuğum için ek yatak var mı, plaja ne götürmeliyim, kahvaltı dahil mi? Yola çıkmadan önce en çok merak edilenleri burada yanıtladık.",
     "photoKey": "bookingPhoto",
     "sections": [
       {

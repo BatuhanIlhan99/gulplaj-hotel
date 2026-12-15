@@ -1,5 +1,5 @@
 export const photoViewerScript = prefix =>
-  `<script src="${prefix}photo-viewer.js?v=1" defer></script>`;
+  `<script src="${prefix}photo-viewer.js?v=2" defer></script>`;
 
 export const photoViewerMarkup = `<dialog id="photo-viewer" class="photo-viewer" aria-labelledby="photo-viewer-title">
   <div class="viewer-heading">

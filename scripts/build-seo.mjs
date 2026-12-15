@@ -36,8 +36,8 @@ const links=pages.map(page=>`<a href="./${page.slug}/">${e(page.label)} <span ar
 const planning=`<!-- PLANNING:START --><section class="planning-links section-pad" aria-labelledby="planning-title"><div><p class="eyebrow">KONAKLAMADAN ÖNCE</p><h2 id="planning-title">Tatilinizi planlayın</h2></div><nav aria-label="Konaklama rehberi">${links}</nav></section><!-- PLANNING:END -->`;
 if(html.includes('<!-- PLANNING:START -->'))html=html.replace(/<!-- PLANNING:START -->[\s\S]*?<!-- PLANNING:END -->/,()=>planning);
 else html=html.replace('  </main>',()=> '    '+planning+'\n  </main>');
-html=html.replace(/href="\.\/seo-pages\.css(?:\?[^"]*)?"/, 'href="./seo-pages.css?v=7"');
-if(!html.includes('seo-pages.css'))html=html.replace('</head>','  <link rel="stylesheet" href="./seo-pages.css?v=7">\n</head>');
+html=html.replace(/href="\.\/seo-pages\.css(?:\?[^"]*)?"/, 'href="./seo-pages.css?v=8"');
+if(!html.includes('seo-pages.css'))html=html.replace('</head>','  <link rel="stylesheet" href="./seo-pages.css?v=8">\n</head>');
 html=html.replace('</body>',()=>`<!-- ASSISTANT:BODY -->${guestAssistant(data)}<!-- ASSISTANT:END -->\n</body>`);
 html=html.replace(/<dialog id="photo-viewer"[\s\S]*?<\/dialog>/,()=>photoViewerMarkup);
 html=html.replace(/<div class="site-music">[\s\S]*?<\/div>/,()=>musicPlayer('./'));
