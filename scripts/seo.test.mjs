@@ -269,3 +269,15 @@ test('Homepage has a real photo story between packages and the gallery, with pro
   assert.doesNotMatch(day,/<video|autoplay/);
   assert.match(home,/class="room-quick-facts"/);
 });
+
+
+test('Erdek and Balıkesir search pages help guests compare beach access and meal plans accurately',()=>{
+  const erdek=fs.readFileSync('dist/erdek-konaklama/index.html','utf8');
+  const balikesir=fs.readFileSync('dist/balikesir-deniz-tatili/index.html','utf8');
+  assert(erdek.includes('Erdek Otelleri: Denize Sıfır Konaklama'));
+  assert(erdek.includes('Otelimizde yüzme havuzu bulunmaz'));
+  assert(erdek.includes('vergiler dahil toplam konaklama bedeli'));
+  assert(balikesir.includes('tesiste havuz yoktur'));
+  assert(main.includes('href="./erdek-konaklama/">Erdek otelleri ve konaklama rehberi'));
+  assert(main.includes('Gülplaj Hotel’de havuz var mı?'));
+});

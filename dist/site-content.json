@@ -3,7 +3,7 @@
   "heroTitle": "Gülplaj Hotel",
   "heroAccent": "Erdek’te denize sıfır.",
   "heroDescription": "Sabah perdenizi aralayın. Karşınızda Marmara, hemen aşağıda Çuğra sahili.",
-  "metaDescription": "Erdek Çuğra sahilinde denize sıfır Gülplaj Hotel. Deniz manzaralı odaları, oda kahvaltı ve yarım pansiyon seçeneklerini inceleyin; tarihiniz için teklif alın.",
+  "metaDescription": "Erdek Çuğra sahilinde denize sıfır Gülplaj Hotel. Deniz manzaralı odalar, ücretsiz şezlong ve şemsiye, oda kahvaltı ve yarım pansiyon. Doğrudan fiyat alın.",
   "aboutText": "Çuğra sahilindeki otelimizi ailece işletiyoruz. Bizim için yazın en güzel yanı, avluda yeni yüzlerle tanışmak ve tanıdık bir yüz gördüğümüzde “Yine hoş geldiniz!” diyebilmek.",
   "aboutSecond": "İster sabah ilk iş denize girin, ister güne terasta kahvaltıyla başlayın. Öğle sıcağında soluklanmak isterseniz avluda gölgeli bir köşe sizi bekliyor.",
   "roomTitle": "Deniz manzaralı çift kişilik oda",
@@ -26,6 +26,10 @@
     {
       "question": "Kahvaltı ve yemekler konaklamaya dahil mi?",
       "answer": "Oda Kahvaltı paketine kahvaltı dahildir. Yarım Pansiyon paketine kahvaltı ve akşam yemeği dahildir."
+    },
+    {
+      "question": "Gülplaj Hotel’de havuz var mı?",
+      "answer": "Hayır, otelimizde yüzme havuzu yoktur. Çuğra sahilinde denize sıfır konumdayız; plajdaki şezlong ve şemsiyeler konaklayan misafirlerimiz için ücretsizdir."
     },
     {
       "question": "Rezervasyonumu nasıl kesinleştirebilirim?",

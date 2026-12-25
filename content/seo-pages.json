@@ -111,21 +111,30 @@
   },
   {
     "slug": "erdek-konaklama",
-    "label": "Konaklama rehberi",
-    "title": "Erdek’te Konaklama: Çuğra Sahili ve Yarım Pansiyon | Gülplaj",
-    "description": "Erdek Çuğra sahilinde konaklama planlayın. Çocukla oda seçimi, oda kahvaltı ile yarım pansiyon farkı ve Gülplaj Hotel’den teklif alma adımları.",
-    "heading": "Erdek Çuğra sahilinde konaklama",
+    "label": "Erdek otel rehberi",
+    "title": "Erdek Otelleri: Denize Sıfır Konaklama | Gülplaj Hotel",
+    "description": "Erdek Çuğra sahilinde otel seçimi: deniz manzaralı odalar, ücretsiz şezlong ve şemsiye, kahvaltı ve yarım pansiyon. Tarihiniz için fiyat alın.",
+    "heading": "Erdek’te otel seçimi ve denize sıfır konaklama",
     "eyebrow": "ERDEK KONAKLAMA REHBERİ",
-    "intro": "Çuğra’da sabah yüzüp kahvaltıya yetişmek mi, terasta uzun uzun oturmak mı? Ailece işlettiğimiz otelimizde güne nasıl başlayacağınız size kalmış.",
+    "intro": "Erdek’te denize yakın bir otel arıyorsanız önce plaja erişimi, oda kapasitesini ve yemek paketini karşılaştırın. Çuğra sahilindeki Gülplaj Hotel’i bu rehberde gerçek oda ve sahil fotoğraflarıyla tanıyın.",
     "photoKey": "storyPhoto",
     "sections": [
       {
         "heading": "Erdek otelleri arasında seçim yaparken",
         "paragraphs": [
-          "Gülplaj’dan denize ulaşmak için sahile inmeniz yeterli. Konaklayan misafirlerimize şezlong ve şemsiye ücretsiz."
+          "Erdek otelleri arasında karar verirken denize sıfır konum ile yalnızca denize yakın konumu ayırın. Gülplaj Hotel, Çuğra sahilindedir; plaja ulaşmak için otelin önündeki sahile inmeniz yeterlidir. Konaklayan misafirlerimiz şezlong ve şemsiyeleri ücretsiz kullanabilir.",
+          "Otelimizde yüzme havuzu bulunmaz. Deniz tatili planlıyorsanız plaj ve deniz manzarası fotoğraflarına bakın; özellikle havuz arıyorsanız rezervasyon yapmadan önce bu farkı bilmeniz önemli."
         ],
         "id": "otel-secimi",
         "links": [
+          {
+            "label": "Plaj, balkon ve odaların gerçek fotoğrafları",
+            "target": "/fotograflar/"
+          },
+          {
+            "label": "Gülplaj’ın konumu ve yol tarifi",
+            "target": "/konum-ulasim/"
+          },
           {
             "label": "Balıkesir sahil tatili: Erdek ve Kapıdağ",
             "target": "/balikesir-deniz-tatili/"
@@ -135,7 +144,7 @@
       {
         "heading": "Oda ve balkon manzarası",
         "paragraphs": [
-          "Deniz manzarasını, oda düzenini ve banyoları otel fotoğraflarımızdan inceleyin. Balkon istiyorsanız teklif alırken belirtin."
+          "Standart çift kişilik odalarımız deniz manzaralıdır. Balkon, yatak düzeni veya belirli bir kat sizin için önemliyse rezervasyon öncesinde talebinizi iletin; seçtiğiniz oda için müsaitliği otelle netleştirin. Galeride oda, balkon ve banyo görüntülerini ayrı ayrı görebilirsiniz."
         ],
         "id": "sahil-ve-manzara",
         "links": [
@@ -172,16 +181,18 @@
         ]
       },
       {
-        "heading": "Oda kahvaltı ve yarım pansiyon",
+        "heading": "Erdek’te yarım pansiyon veya oda kahvaltı",
         "paragraphs": [
-          "Oda kahvaltıya kahvaltı, yarım pansiyona kahvaltı ve akşam yemeği dahildir."
+          "Oda kahvaltı konaklama ile sabah kahvaltısını; yarım pansiyon ise kahvaltı ve akşam yemeğini kapsar. Gününüzü koyları gezerek geçirecekseniz oda kahvaltı, akşam deniz manzaralı sofraya dönmek istiyorsanız yarım pansiyon size daha uygun olabilir.",
+          "Paketleri karşılaştırırken yalnız gecelik oda fiyatına değil, misafir sayısı ve dahil olan öğünlerle konaklamanın toplam bedeline bakın."
         ],
         "id": "paket-kapsami"
       },
       {
-        "heading": "Tarihiniz için fiyat alın",
+        "heading": "Erdek otel fiyatı ve müsaitlik nasıl öğrenilir?",
         "paragraphs": [
-          "Tarihlerinizi ve misafir sayısını WhatsApp’tan gönderin veya bizi arayın. Uygun odaları, toplam fiyatı ve koşulları paylaşalım."
+          "Giriş ve çıkış tarihinizi, yetişkin sayısını, varsa çocukların yaşlarını ve tercih ettiğiniz yemek paketini WhatsApp’tan yazın ya da bizi arayın. Oda sayısı, müsaitlik, vergiler dahil toplam konaklama bedeli ve iptal koşulları için yazılı teklif isteyin.",
+          "Web sitesinden fiyat sormak rezervasyon oluşturmaz. Odanız ve koşullar üzerinde anlaştıktan sonra otelin yazılı onayıyla rezervasyonunuz kesinleşir."
         ],
         "id": "siteden-rezervasyon",
         "links": [
@@ -209,11 +220,11 @@
   {
     "slug": "balikesir-deniz-tatili",
     "label": "Balıkesir deniz tatili",
-    "title": "Balıkesir’de Deniz Tatili: Erdek, Çuğra ve Kapıdağ | Gülplaj",
-    "description": "Balıkesir’in Marmara kıyısında deniz tatili planlayın. Erdek Çuğra sahili, Kapıdağ çevresi, Bandırma üzerinden ulaşım ve denize sıfır Gülplaj Hotel.",
+    "title": "Balıkesir Deniz Tatili: Erdek’te Denize Sıfır Otel | Gülplaj",
+    "description": "Balıkesir’de Marmara kıyısında tatil: Erdek Çuğra sahili, Kapıdağ gezisi, Bandırma’dan ulaşım ve Gülplaj Hotel’in konaklama seçenekleri.",
     "heading": "Balıkesir’de deniz tatili: Erdek ve Kapıdağ",
     "eyebrow": "BALIKESİR · MARMARA KIYISI",
-    "intro": "Bir gününüzü Çuğra’da denize, bir gününüzü Kapıdağ’ın koylarına ayırın. Akşam Erdek Limanı’nda yürüyüşe de vakit kalsın.",
+    "intro": "Balıkesir’de deniz tatili düşünüyorsanız Marmara kıyısındaki Erdek ve Kapıdağ’ı birlikte planlayın. Çuğra sahilinden denize girebilir, Kapıdağ’da günübirlik geziye çıkabilir ve akşam Erdek’e dönebilirsiniz.",
     "photoKey": "heroPhoto",
     "sections": [
       {
@@ -276,7 +287,8 @@
         "id": "erdek-otel-teklif",
         "heading": "Gülplaj’da konaklama",
         "paragraphs": [
-          "Kahvaltı veya yarım pansiyon seçin. Tarih ve kişi sayısını ilettiğinizde otel, uygun odaları ve toplam fiyatı paylaşır."
+          "Gülplaj Hotel’de oda kahvaltı veya yarım pansiyon seçenekleri vardır. Deniz manzaralı standart oda iki kişi içindir; üçüncü kişi için müsaitliğe göre ek yatak isteyebilirsiniz.",
+          "Plaja doğrudan erişim ve ücretsiz şezlong ile şemsiye otelin sahil avantajlarıdır; tesiste havuz yoktur. Tarih ve kişi sayısı ile otelden vergiler dahil toplam konaklama teklifini isteyin."
         ],
         "links": [
           {

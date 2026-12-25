@@ -1,6 +1,6 @@
 {
-  "reviewedAt": "2026-11-16",
-  "measurementStatus": "Initial intent mapping; search volumes and rank positions have not been measured.",
+  "reviewedAt": "2026-12-24",
+  "measurementStatus": "Revised intent map; performance is measured in authorized Search Console, not asserted in the public repository.",
   "groups": [
     {
       "id": "brand",
@@ -19,22 +19,34 @@
       "target": "/",
       "intent": "Erdek'te otel ve sahil konaklaması seçme",
       "queries": [
-        "erdek otelleri",
-        "erdek otel",
         "erdek denize sıfır otel",
-        "erdek sahil oteli"
+        "erdek sahil oteli",
+        "erdek yarım pansiyon otel"
       ],
       "priority": "high"
     },
     {
       "id": "accommodation",
       "target": "/erdek-konaklama/",
-      "intent": "Konum, oda ve paket üzerinden konaklama kararı verme",
+      "intent": "Erdek otelleri arasında konum, oda, yemek paketi ve fiyat üzerinden seçim yapma",
       "queries": [
+        "erdek otelleri",
+        "erdek otel",
         "erdek konaklama",
-        "erdek'te nerede kalınır",
-        "erdek oteli seçerken",
+        "erdek otel fiyatları",
+        "erdek’te nerede kalınır",
         "erdek sahilde konaklama"
+      ],
+      "priority": "high"
+    },
+    {
+      "id": "balikesir",
+      "target": "/balikesir-deniz-tatili/",
+      "intent": "Balıkesir Marmara kıyısında deniz tatili ve Erdek konaklaması planlama",
+      "queries": [
+        "balıkesir deniz tatili",
+        "balıkesir denize sıfır otel",
+        "balıkesir erdek otel"
       ],
       "priority": "high"
     },

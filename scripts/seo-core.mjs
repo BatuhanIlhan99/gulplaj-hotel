@@ -6,7 +6,7 @@ export {guestAssistantHead};
 export const guestAssistant = data => renderGuestAssistant(data,phoneHref,escapeHtml);
 export const origin='https://www.gulplajhotel.com';
 export const hotelEmail='gulplajhotel@gmail.com';
-export const homeTitle='Gülplaj Hotel | Erdek’te Denize Sıfır Otel';
+export const homeTitle='Gülplaj Hotel | Erdek’te Denize Sıfır Yarım Pansiyon Otel';
 export const policy="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'"+reportConnect+"; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests";
 export const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 export const jsonForHtml=value=>JSON.stringify(value).replace(/[<>&\u2028\u2029]/g,char=>'\\u'+char.charCodeAt(0).toString(16).padStart(4,'0'));
