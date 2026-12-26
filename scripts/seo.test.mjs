@@ -281,3 +281,16 @@ test('Erdek and Balıkesir search pages help guests compare beach access and mea
   assert(main.includes('href="./erdek-konaklama/">Erdek otelleri ve konaklama rehberi'));
   assert(main.includes('Gülplaj Hotel’de havuz var mı?'));
 });
+
+
+test('Verified tourism certificate number is visible HTML on every hotel promotion and reservation page',()=>{
+  for(const {file} of [...documents,{file:'dist/rezervasyon/index.html'},{file:'dist/hotelrunner-search.html'}]){
+    const html=fs.readFileSync(file,'utf8');
+    const expected=file==='dist/index.html'?2:1;
+    assert.equal([...html.matchAll(/<p class="tourism-certificate">Turizm İşletmesi Belge No: 180<\/p>/g)].length,expected,file);
+  }
+  const en=fs.readFileSync('dist/en/index.html','utf8');
+  assert.equal([...en.matchAll(/<p class="tourism-certificate">Tourism Operation Certificate No: 180<\/p>/g)].length,2);
+  const rebuilt=renderStaticContent(main,data);
+  assert.equal([...rebuilt.matchAll(/<p class="tourism-certificate">Turizm İşletmesi Belge No: 180<\/p>/g)].length,2);
+});

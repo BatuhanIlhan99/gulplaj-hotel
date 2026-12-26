@@ -44,3 +44,9 @@ section[tabindex="-1"]:focus,main[tabindex="-1"]:focus{outline:none}
   .booking-contact-page .wordmark .brand-logo{width:70px}
   .site-footer .wordmark .brand-logo,.guide-footer .wordmark .brand-logo{width:74px}
 }
+
+/* Official tourism operation certificate: readable on the offer surfaces. */
+.tourism-certificate{font-size:.9375rem;line-height:1.5;font-weight:600;color:var(--ink);margin:.5rem 0 0;max-width:100%;overflow-wrap:break-word}
+.hero-content .tourism-certificate{display:table;color:#fff;background:#102f40eb;border:1px solid #ffffffa6;border-radius:3px;padding:.45rem .7rem;margin:0 0 1.15rem}
+.guide-hero .tourism-certificate{margin-top:.85rem}
+.booking-contact-card .tourism-certificate{color:var(--ink);max-width:100%}
