@@ -116,7 +116,7 @@
  .stay-request .stay-review [data-stay-summary]{font-size:.89rem}
  .stay-request .button{white-space:normal;height:auto;line-height:1.35}
  .guest-home .hero-actions .button{padding-inline:.95rem}
- body:has(.stay-request:focus-within) .guest-assistant-launch{visibility:hidden}
+ body.quote-in-view .guest-assistant-launch{visibility:hidden}
 }
 
 #tarih-planla h2{text-wrap:balance}

@@ -166,6 +166,13 @@
     notice.hidden=false;
   }
   refresh();form.hidden=false;
+  // Keep the floating help button clear of the form on narrow screens.
+  if('IntersectionObserver' in window){
+    const visibility=new IntersectionObserver(([entry])=>{
+      document.body.classList.toggle('quote-in-view',entry.isIntersecting);
+    });
+    visibility.observe(form);
+  }
   if(form.closest('.guest-home')){
     form.addEventListener('focusin',()=>window.dispatchEvent(new CustomEvent('gulplaj:booking-open')),{once:true});
     document.querySelectorAll('.guest-home a[href*="?paket="]').forEach(link=>link.addEventListener('click',event=>{
