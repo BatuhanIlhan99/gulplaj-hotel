@@ -169,7 +169,7 @@ export function applyMetadata(html,data,mapsUrl){
 
 export function imageHtml(photo,prefix,renditions,{hero=false,sizes='(max-width:760px) 92vw, 60vw'}={}){
   const e=escapeHtml,pair=renditions[photo.src];
-  return `<img src="${prefix}${e(hero?photo.original:photo.src)}"${pair&&photo.src!==photo.original?` srcset="${prefix}${e(photo.src)} ${pair.previewWidth}w, ${prefix}${e(photo.original)} ${pair.originalWidth}w" sizes="${e(sizes)}"`:''} alt="${e(photo.alt)}" width="${photo.width}" height="${photo.height}" ${hero?'fetchpriority="high"':'loading="lazy"'} decoding="async">`;
+  return `<img src="${prefix}${e(photo.src)}"${pair&&photo.src!==photo.original?` srcset="${prefix}${e(photo.src)} ${pair.previewWidth}w, ${prefix}${e(pair.screen||photo.original)} ${pair.screenWidth||pair.originalWidth}w" sizes="${e(sizes)}"`:''} alt="${e(photo.alt)}" width="${photo.width}" height="${photo.height}" ${hero?'fetchpriority="high"':'loading="lazy"'} decoding="async">`;
 }
 
 export function renderDetailPage(data,page,pages,mapsUrl,renditions){

@@ -18,7 +18,12 @@
   const inlinePreferences=document.getElementById('measurement-preferences');
   const preferences=inlinePreferences||document.createElement('button');
   preferences.className='metrics-preferences';preferences.textContent='Ölçüm tercihleri';preferences.type='button';
-  preferences.addEventListener('click',()=>{banner.hidden=false;});
+  preferences.addEventListener('click',()=>{
+    document.body.append(banner);
+    banner.classList.add('reopened');
+    banner.hidden=false;
+    summary.focus({preventScroll:true});
+  });
   if(inlinePreferences)preferences.hidden=false;
   else document.body.append(preferences);
   window.addEventListener('gulplaj:booking-open',()=>event('booking_open'));
@@ -30,4 +35,19 @@
     else if(/^https:\/\/wa\.me\/\d+(?:\?|$)/i.test(href))event('whatsapp_click');
   });
   read();page();
+  // Keep both choices accessible without covering dates, guests or the submit action.
+  const form=document.getElementById('stay-request');
+  if(form && !banner.hidden){
+    const narrow=window.matchMedia('(max-width:1024px), (max-height:500px)');
+    const home=!!form.closest('.guest-home');
+    function placeConsent(){
+      if(banner.hidden || banner.classList.contains('reopened'))return;
+      const inline=narrow.matches && (!home || form.nextElementSibling===banner || document.body.classList.contains('quote-in-view'));
+      if(inline && form.nextElementSibling!==banner)form.after(banner);
+      else if(!inline && banner.parentNode!==document.body)document.body.append(banner);
+    }
+    placeConsent();
+    narrow.addEventListener('change',placeConsent);
+    if(home)new MutationObserver(placeConsent).observe(document.body,{attributes:true,attributeFilter:['class']});
+  }
 })();

@@ -2,9 +2,10 @@
 const $=s=>document.querySelector(s);
 const menu=$('.menu-toggle'), mobile=$('#mobile-menu');
 const closeMenu=()=>{menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Menüyü aç');mobile.hidden=true;};
-menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Menüyü kapat':'Menüyü aç');mobile.hidden=!open;});
+menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Menüyü kapat':'Menüyü aç');mobile.hidden=!open;if(open)mobile.scrollTop=0;});
 mobile.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
 document.addEventListener('click',e=>{if(!e.target.closest('.site-header'))closeMenu();});
+document.addEventListener('focusin',e=>{if(!mobile.hidden&&!e.target.closest('.site-header'))closeMenu();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!mobile.hidden){closeMenu();menu.focus();}});
 window.matchMedia('(min-width: 901px)').addEventListener('change',e=>{if(e.matches)closeMenu();});
 const tabs=[...document.querySelectorAll('.gallery-tab')];

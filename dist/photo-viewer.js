@@ -19,7 +19,10 @@
     const trigger = photos[index];
     const image = trigger.querySelector('img');
     const original = trigger.getAttribute('href') || image.dataset.original || image.currentSrc || image.src;
-    fullImage.src = original;
+    // The original remains available via its own download link.
+    fullImage.sizes='(max-width:1100px) 96vw, 1100px';
+    fullImage.srcset=image.srcset || '';
+    fullImage.src=image.srcset ? image.src : original;
     fullImage.alt = image.alt;
     title.textContent = trigger.closest('figure')?.querySelector('figcaption')?.textContent.trim() || image.alt || 'Otel fotoğrafı';
     position.textContent = `${index + 1} / ${photos.length}`;
@@ -39,6 +42,21 @@
     showPhoto();
     viewer.showModal();
   });
+
+  // Horizontal one-finger swipes only. Keep pinch zoom and vertical gestures native.
+  let start=null;
+  fullImage.addEventListener('touchstart', event=>{
+    start=event.touches.length===1?event.touches[0]:null;
+  },{passive:true});
+  fullImage.addEventListener('touchcancel',()=>{start=null},{passive:true});
+  fullImage.addEventListener('touchend',event=>{
+    const from=start;
+    start=null;
+    if(!from || event.touches.length || photos.length<2 || window.visualViewport?.scale>1.01)return;
+    const to=event.changedTouches[0];
+    const dx=to.clientX-from.clientX,dy=to.clientY-from.clientY;
+    if(Math.abs(dx)>=50 && Math.abs(dx)>Math.abs(dy)*1.6)step(dx<0?1:-1);
+  },{passive:true});
 
   function step(direction) {
     index = (index + direction + photos.length) % photos.length;

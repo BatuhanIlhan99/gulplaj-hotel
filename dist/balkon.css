@@ -82,7 +82,7 @@
 .balcony-tour.walk .hero { position: sticky; top: 0; }
 .guest-home .hero-image[hidden] { display:none; }
 .tour-image { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; }
-.tour-room { object-position: 58% 45%; transform-origin: 58% 39%; }
+.guest-home .hero-image.tour-room { object-position: 58% 45%; transform-origin: 58% 39%; }
 .tour-balcony { opacity:0; object-position:50% 28%; transform-origin:50% 32%; }
 .guest-home .balcony-tour .hero-shade {
   background: linear-gradient(180deg,#061d2f8c,transparent 30%,transparent 57%,#03182080),
@@ -126,7 +126,7 @@
  .balcony-tour .balcony-prompt { bottom:64px; }
  .balcony-invitation { bottom:16%; left:6%; right:6%; }
  .balcony-invitation p {font-size:clamp(1.7rem,8vw,3rem);}
- .tour-room {object-position:57% center;}
+ .guest-home .hero-image.tour-room {object-position:57% center;}
  .tour-balcony {object-position:51% center;}
  .guest-home .experience-photo figcaption,.guest-home .room-photo figcaption,.guest-home .story-photo figcaption { padding:11px 14px; font-size:1.12rem; }
 }

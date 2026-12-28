@@ -384,3 +384,30 @@ test('Booking information can be read before sending a message',()=>{
   assert.match(note,/Kart bilgilerinizi|Never send card details/);
  }
 });
+
+test('Public pages use screen-sized photographs and defer offscreen gallery photos',()=>{
+  const processed=Object.values(renditions).filter(pair=>pair.screen);
+  assert(processed.length>0);
+  for(const {screen,screenWidth} of processed){
+    assert.match(screen,/^assets\/screen\/[a-z0-9/-]+\.webp$/);
+    assert(screenWidth<=1600);
+    assert(fs.statSync(path.join('dist',screen)).size>0);
+  }
+  for(const {file} of [...documents,{file:'dist/en/index.html'}]){
+    const html=fs.readFileSync(file,'utf8');
+    for(const [tag] of html.matchAll(/<img [^>]*srcset="[^"]+"[^>]*>/g)){
+      assert.match(tag,/loading="lazy"|fetchpriority="high"/);
+      for(const [,width] of tag.matchAll(/ (\d+)w/g))assert(Number(width)<=1600,file+' requests a full-size original');
+    }
+  }
+  assert.equal((main.match(/<img [^>]*fetchpriority="high"/g)||[]).length,1);
+  assert(main.includes('data-original='));
+});
+
+test('Public gallery is static and only the admin preview needs runtime content rendering',()=>{
+  const source=fs.readFileSync('dist/content-renderer.js','utf8');
+  const gate=source.indexOf("get('admin-preview')!=='1'");
+  assert(gate!==-1 && gate<source.indexOf("fetch('./site-content.json'"));
+  assert(source.indexOf("img.loading='lazy'")<source.indexOf("img.src=imageUrl(photo.src)"));
+  assert.match(main,/class="mobile-menu-quote" href="#tarih-planla"/);
+});
