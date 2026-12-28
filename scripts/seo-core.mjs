@@ -108,7 +108,7 @@ export function renderStaticContent(html,data){
   // Rebuild safely: the home page is both a source and generated output.
   html=html.replace(/\s*<p class="tourism-certificate">[^<]*<\/p>/g,'');
   html=replaceOne(html,/(<p class="hero-description">[\s\S]*?<\/p>)/,(_all,description)=>description+'\n        '+tourismCertificateMarkup());
-  html=replaceOne(html,/(<h3>Tarihinizi paylaşın, teklifinizi alın<\/h3>)/,(_all,heading)=>heading+'\n          '+tourismCertificateMarkup());
+  html=replaceOne(html,/(<div class="quote-foot">)/,(_all,heading)=>heading+'\n          '+tourismCertificateMarkup());
 
   return html;
 }
@@ -189,7 +189,7 @@ export function renderDetailPage(data,page,pages,mapsUrl,renditions){
 ${metadata(data,page,mapsUrl)}
 <link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../styles.css?v=brand-2"><link rel="stylesheet" href="../seo-pages.css?v=8"><link rel="stylesheet" href="../booking-section.css?v=phone-5">${metricsHead('../')}${guestAssistantHead('../')}${roomExtras||groups.length?photoViewerScript('../'):''}${hasMusic?musicHead('../'):''}</head>
 <body class="guide-body${groups.length?' guide-photos-page':''}"><a class="skip-link" href="#icerik">İçeriğe geç</a>
-<header class="guide-header"><a class="wordmark" href="../" aria-label="Gülplaj Hotel ana sayfa"><img class="brand-logo" src="../assets/gulplaj-logo.svg" width="367" height="354" alt="Gülplaj Hotel" decoding="async"></a><nav aria-label="Ana menü">${sectionNav}</nav><a class="button" href="../rezervasyon/">Fiyat sor</a></header>
+<header class="guide-header"><a class="wordmark" href="../" aria-label="Gülplaj Hotel ana sayfa"><img class="brand-logo" src="../assets/gulplaj-logo.svg" width="367" height="354" alt="Gülplaj Hotel" decoding="async"></a><nav aria-label="Ana menü">${sectionNav}</nav><a class="button" href="../rezervasyon/">Teklif al</a></header>
 <main id="icerik"><nav class="guide-breadcrumb" aria-label="İçerik yolu"><a href="../">Ana sayfa</a><span aria-hidden="true">/</span><span aria-current="page">${e(page.label)}</span></nav>
 <section class="guide-hero"><div><p class="eyebrow">${e(page.eyebrow)}</p><h1>${e(page.heading)}</h1><p class="guide-intro">${e(page.intro)}</p><a class="button guide-quote" href="../rezervasyon/">Fiyat ve müsaitlik sor</a>${tourismCertificateMarkup()}</div><figure>${imageHtml(photo,'../',renditions,{hero:true})}<figcaption>${e(photo.title)}</figcaption></figure></section>
 <div class="guide-layout"><article>${contentsNav}${contact}${roomSummary}${faq}${photoGallery}${sections}${roomExtras}${sources}</article><aside class="guide-aside"><p class="eyebrow">KONAKLAMANIZI PLANLAYIN</p><h2>Erdek’te görüşmek üzere.</h2><p>Giriş: <strong>${e(data.checkIn)}</strong><br>Çıkış: <strong>${e(data.checkOut)}</strong></p><p>Konaklama tarihlerinize göre fiyat ve müsaitlik sorun.</p><a class="button" href="../rezervasyon/">Fiyat ve müsaitlik sor</a><div class="contact-numbers">${phoneLinks(data)}</div></aside></div>

@@ -29,7 +29,7 @@
     const hours=document.querySelectorAll('.hotel-hours strong');hours[0].textContent=d.checkIn.replace(':','.')+'’ten itibaren';hours[1].textContent='En geç '+d.checkOut.replace(':','.');
     heading('#booking-title',d.bookingTitle,d.bookingAccent);$('.reservation-heading>p:last-child').textContent=d.bookingIntro;
     for(const [key,selector] of [['heroPhoto','.hero-image'],['roomPhoto','.room-photo img'],['bookingPhoto','.reservation-photo img'],['storyPhoto','.story-photo img'],['experiencePhoto','.experience-photo img']]){
-      const photo=d.gallery.find(p=>p.src===d[key]);const img=$(selector);img.src=imageUrl(photo.original);applyResolution(img,photo,key==='heroPhoto'?'100vw':key==='storyPhoto'?'(max-width: 800px) 90vw, 86vw':key==='bookingPhoto'?'(max-width: 760px) 90vw, 35vw':'(max-width: 800px) 90vw, 50vw',images);img.alt=photo.alt;img.width=photo.width;img.height=photo.height;if(img.hasAttribute('data-original'))img.dataset.original=imageUrl(photo.original);
+      const photo=d.gallery.find(p=>p.src===d[key]);const img=$(selector);img.src=imageUrl(photo.original);applyResolution(img,photo,key==='heroPhoto'?'100vw':key==='storyPhoto'?'(max-width: 800px) 90vw, 86vw':key==='bookingPhoto'?'100vw':'(max-width: 800px) 90vw, 50vw',images);img.alt=photo.alt;img.width=photo.width;img.height=photo.height;if(img.hasAttribute('data-original'))img.dataset.original=imageUrl(photo.original);
     }
     for(const [category,label] of Object.entries(window.GulplajContent.categories)){
       const photos=d.gallery.filter(p=>p.category===category),panel=$('#'+category+'-gallery');

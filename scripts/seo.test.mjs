@@ -219,7 +219,7 @@ test('English page exposes the quote action before the responsive hotel photogra
 
 test('Guest flow puts rooms, packages and a photo selection before practical details',()=>{
   const home=fs.readFileSync('dist/index.html','utf8');
-  const expected=['odalar','deneyim','galeri','yorumlar','otel','olanaklar','konum','sorular','rezervasyon','erdek'];
+  const expected=['rezervasyon','odalar','aile','plaj','deneyim','yorumlar','galeri','otel','olanaklar','konum','sorular'];
   const actual=[...home.matchAll(/<section id="([^"]+)"/g)].map(m=>m[1]).filter(id=>expected.includes(id));
   assert.deepEqual(actual,expected);
   const gallery=home.slice(home.indexOf('<section id="galeri"'),home.indexOf('</section>',home.indexOf('<section id="galeri"')));
@@ -237,9 +237,11 @@ test('Direct stay planning is visibly separate from booking and preserves real n
   const home=fs.readFileSync('dist/index.html','utf8');
   const frags=['id="tarih-planla"','id="odalar"','id="gulplaj-day-title"','id="olanaklar"'].map(k=>home.indexOf(k));
   assert(frags.every((index,i)=>index>=0&&(!i||index>frags[i-1])));
-  assert(home.includes('Tarihlerle devam et')&&home.includes('Tarih seçimi rezervasyon değildir.'));
+  assert(home.includes('Konaklama teklifimi al')&&home.includes('Bu bir fiyat talebidir.'));
+  assert.equal(home.split('id="stay-request"').length,2);
+  for(const key of ['arrival','departure','adults','children','rooms','meal'])assert(home.includes('name="'+key+'"'));
   assert(home.includes('href="./rezervasyon/?paket=bb"')&&home.includes('href="./rezervasyon/?paket=hb"'));
-  assert(home.includes('./stay-planning.js?v=2'));
+  assert(home.includes('./stay-planning.js?v=3'));
   for(const page of ['dist/en/index.html','dist/rezervasyon/index.html'])assert(fs.readFileSync(page,'utf8').includes('data-stay-prefill hidden'));
 });
 
@@ -293,4 +295,19 @@ test('Verified tourism certificate number is visible HTML on every hotel promoti
   assert.equal([...en.matchAll(/<p class="tourism-certificate">Tourism Operation Certificate No: 180<\/p>/g)].length,2);
   const rebuilt=renderStaticContent(main,data);
   assert.equal([...rebuilt.matchAll(/<p class="tourism-certificate">Turizm İşletmesi Belge No: 180<\/p>/g)].length,2);
+});
+
+test('Quotes require complete confirmed dates, terms and exact child pricing',async()=>{
+ const {default:quote}=await import('../dist/stay-prices.js');
+ const period={from:'2028-06-01',until:'2028-07-01',meal:'bb',double:120000,extra:30000,payment:'test',cancellation:'test'};
+ const rate=(ages,periods=[period],end='2028-06-03',rooms=1)=>quote(periods,'2028-06-01',end,'bb',2,ages,rooms);
+ for(const [age,expected] of [[0,120000],[6,120000],[7,135000],[12,135000],[13,150000],[17,150000]]){
+  const lines=rate([age]);
+  assert.deepEqual(lines.map(r=>r.price),[expected,expected]);
+ }
+ for(const invalid of [[],[period,period],[{...period,payment:''}],[{...period,cancellation:''}],[{...period,until:'2028-06-02'}],[{...period,meal:'hb'}]])assert.equal(rate([],invalid),null);
+ assert.equal(rate([6,7]),null);
+ assert.equal(rate([],[period],'2028-06-02',2),null);
+ assert.equal(rate([],[period],'2028-06-01'),null);
+ assert.equal(rate([7],[{...period,extra:30001}]),null);
 });

@@ -125,7 +125,7 @@
 .guest-assistant :focus-visible { outline: 2px solid #2462ad; outline-offset: 2px; }
 .guest-assistant-close:focus-visible { outline-color: #fff; }
 
-body:has(.guest-assistant-launch:not([hidden])) .site-music {
+body:has(.guest-assistant-launch:not([hidden])) > .site-music {
   bottom: calc(4.75rem + env(safe-area-inset-bottom));
 }
 
@@ -161,7 +161,7 @@ body:has(.guest-assistant-launch:not([hidden])) .site-music {
   .guest-assistant-icon { width: 30px; height: 30px; }
   .guest-assistant-icon::before { inset: 8px 7px; }
 
-  body:has(.guest-assistant-launch:not([hidden])) .site-music {
+  body:has(.guest-assistant-launch:not([hidden])) > .site-music {
     inset-inline-end: calc(var(--floating-tools-edge) + var(--floating-tools-size) + var(--floating-tools-gap));
     bottom: var(--floating-tools-bottom);
   }
@@ -172,3 +172,8 @@ body:has(.guest-assistant-launch:not([hidden])) .site-music {
     --floating-tools-bottom: calc(76px + env(safe-area-inset-bottom));
   }
 }
+
+.guest-assistant .guest-assistant-launch{width:52px;height:52px;min-height:52px;min-width:0;justify-content:center;gap:0;padding:0;border-radius:50%;background:#12634f}
+.guest-assistant-launch .guest-assistant-icon{display:grid;place-items:center;background:none;color:white}
+.guest-assistant-launch .guest-assistant-icon:before,.guest-assistant-launch span+span{display:none}
+.guest-assistant-launch .guest-assistant-icon svg{width:29px;height:29px}

@@ -1,14 +1,8 @@
+import {stayRequest} from './stay-request.mjs';
 import {escapeHtml as e,imageHtml} from './seo-core.mjs';
 
-export function dateStrip(){
- return `<section class="date-strip" id="tarih-planla" aria-labelledby="date-strip-title" hidden>
-  <div class="date-strip-copy"><p class="eyebrow">DOĞRUDAN OTELE SORUN</p><h2 id="date-strip-title">Hangi tarihlerde geliyorsunuz?</h2><p>Tarih seçimi rezervasyon değildir.</p></div>
-  <form class="date-strip-form">
-   <label>Giriş tarihi<input name="arrival" type="date" required></label>
-   <label>Çıkış tarihi<input name="departure" type="date" required></label>
-   <button class="button" type="submit">Tarihlerle devam et</button>
-  </form>
- </section>`;
+export function dateStrip(data,phoneHref){
+  return stayRequest(data,phoneHref)||'<a class="button" href="./rezervasyon/">Otele ulaşın</a>';
 }
 
 export function dayAtGulplaj(data,renditions){

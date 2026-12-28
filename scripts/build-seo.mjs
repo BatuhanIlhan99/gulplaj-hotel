@@ -8,7 +8,7 @@ import {musicHead,musicPlayer,musicCredit} from './site-music.mjs';
 import {renderPrivacyPage} from './privacy-page.mjs';
 import {prepareReportConfig,reportConnect,metricsHead} from './report-config.mjs';
 import {createRequire} from 'node:module';
-import {origin,policy,escapeHtml as e,absolute,applyMetadata,renderStaticContent,renderDetailPage,roomPhotos,validateSeoPages,guestAssistantHead,guestAssistant,directionsUrl,hotelEmailLink} from './seo-core.mjs';
+import {origin,phoneHref,policy,escapeHtml as e,absolute,applyMetadata,renderStaticContent,renderDetailPage,roomPhotos,validateSeoPages,guestAssistantHead,guestAssistant,directionsUrl,hotelEmailLink} from './seo-core.mjs';
 const require=createRequire(import.meta.url);
 const model=require('../dist/content-model.js');
 const read=file=>JSON.parse(fs.readFileSync(file,'utf8'));
@@ -19,7 +19,7 @@ prepareReportConfig();
 validateSeoPages(pages,model.photoKeys);
 let html=renderStaticContent(fs.readFileSync('dist/index.html','utf8'),data);
 html=applyMetadata(html,data,mapsUrl);
-for(const [name,markup] of [['DATE-STRIP',dateStrip()],['GULPLAJ-DAY',dayAtGulplaj(data,renditions)]]){
+for(const [name,markup] of [['DATE-STRIP',dateStrip(data,phoneHref)],['GULPLAJ-DAY',dayAtGulplaj(data,renditions)]]){
   const marker=new RegExp('<!-- '+name+':START -->[\\s\\S]*?<!-- '+name+':END -->');
   if(!marker.test(html))throw Error('Missing guest planning marker: '+name);
   html=html.replace(marker,()=>'<!-- '+name+':START -->'+markup+'<!-- '+name+':END -->');

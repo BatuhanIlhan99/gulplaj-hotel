@@ -8,6 +8,9 @@
   const status = document.getElementById('music-status');
   if (!button || !track || !label || !status) return;
 
+  const header=document.querySelector('.site-header,.guide-header');
+  if(header)header.insertBefore(button.closest('.site-music'),header.querySelector(':scope > .header-book, :scope > .menu-toggle')||null);
+
   // Older releases wrote storage without consent, so never restore the old key.
   const storageKey = 'gulplaj-music-playback-v2';
   let optedIn = false;
@@ -32,6 +35,8 @@
 
   function updateButton() {
     label.textContent = track.paused ? 'M\u00fczi\u011fi a\u00e7' : 'M\u00fczi\u011fi durdur';
+    button.title=label.textContent;
+    button.dataset.playing=String(!track.paused);
   }
 
   async function start({ explicit = false } = {}) {
@@ -86,6 +91,7 @@
     }
   });
 
+  updateButton();
   button.hidden = false;
   restorePlayback();
   if (optedIn) void start();

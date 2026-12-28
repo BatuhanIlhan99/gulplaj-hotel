@@ -28,7 +28,7 @@
   $('#add-faq').addEventListener('click',()=>{readForm();if(draft.faq.length>=12)return;draft.faq.push({question:'',answer:''});renderFaq();state();$('#faq-fields').lastElementChild.querySelector('input').focus();});
   function photoUrl(photo){return uploads.get(photo.src)?.dataUrl||'../'+photo.src;}
   function renderPhotos(){
-    const slots=[['heroPhoto','Ana sayfa'],['roomPhoto','Oda tanıtımı'],['bookingPhoto','Rezervasyon bölümü'],['storyPhoto','Otel tanıtımı'],['experiencePhoto','Deniz ve lezzet']].map(([key,title])=>{
+    const slots=[['heroPhoto','Ana sayfa'],['roomPhoto','Oda tanıtımı'],['bookingPhoto','Plaj bölümü'],['storyPhoto','Otel tanıtımı'],['experiencePhoto','Restoran bölümü']].map(([key,title])=>{
       const card=document.createElement('div');card.className='photo-slot';const img=document.createElement('img');img.alt=title;const label=document.createElement('label');label.textContent=title;const select=document.createElement('select');select.name=key;select.setAttribute('aria-label',title);
       for(const photo of draft.gallery){const option=document.createElement('option');option.value=photo.src;option.textContent=photo.title;select.append(option);}select.value=draft[key];
       const update=()=>{img.src=photoUrl(draft.gallery.find(p=>p.src===select.value));};select.addEventListener('change',update);update();label.append(select);card.append(img,label);return card;
