@@ -1,6 +1,6 @@
 import {guestWhatsAppHref} from './guest-assistant.mjs';
 
-export function stayRequest(data,phoneHref,lang='tr'){
+export function stayRequest(data,phoneHref,lang='tr',terms='./rezervasyon/#kosullar'){
   const url=data.phone2?guestWhatsAppHref(phoneHref(data.phone2).slice(4)):'';
   if(!url)return '';
   const t=(tr,en)=>lang==='en'?en:tr;
@@ -45,6 +45,15 @@ export function stayRequest(data,phoneHref,lang='tr'){
     </details>
     <div class="stay-info" aria-live="polite"><p data-details></p><p data-quote></p></div>
     <p class="stay-note">${t('Bu bir fiyat talebidir. Rezervasyonunuz otelin yazılı onayıyla kesinleşir. Bilgileriniz sitede saklanmaz.','This is a quote request. Your booking requires written confirmation from the hotel. Your details are not stored on this site.')}</p>
+    <details class="stay-trust">
+      <summary>${t('Tekliften sonra ne olur?','What happens after I request a quote?')}</summary>
+      <ol>
+        <li>${t('Mesajı kontrol edip WhatsApp’ta gönderin. Bu adımda ödeme alınmaz.','Review and send your message in WhatsApp. No payment is taken here.')}</li>
+        <li>${t('Oda müsaitliğini, toplam tutarı ve iptal koşullarını yazılı olarak inceleyin. Varsa kapora tutarını ve son ödeme tarihini teyit edin.','Check availability, total price, cancellation terms and any deposit and due date in writing.')}</li>
+        <li>${t('Otelin yazılı rezervasyon onayını bekleyin. Kart bilgilerinizi WhatsApp üzerinden paylaşmayın.','Wait for the hotel’s written booking confirmation. Never send card details on WhatsApp.')}</li>
+      </ol>
+      <a href="${t(terms,'../rezervasyon/#kosullar')}">${t('Rezervasyon koşullarını inceleyin','View reservation terms in Turkish')} ↗</a>
+    </details>
     <button class="button" type="submit">${t('WhatsApp mesajını hazırla','Prepare WhatsApp message')}</button>
     <section class="stay-review" aria-labelledby="stay-review-title" hidden>
       <h3 id="stay-review-title" tabindex="-1">${t('Talebinizi kontrol edin','Review your enquiry')}</h3>

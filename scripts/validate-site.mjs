@@ -37,8 +37,8 @@ for(const [,set] of html.matchAll(/\bsrcset="([^"]+)"/g)){
 const reviews=JSON.parse(fs.readFileSync(path.join(root,'reviews.json'),'utf8'));
 assert(html.includes('id="yorumlar"'));
 assert.equal((html.match(/class="guest-review"/g)||[]).length,reviews.reviews.length);
-assert(html.includes('Google yorumlarından seçilmiş alıntılar.'),'Review selection disclosure missing');
-assert(html.includes('13 Kasım 2026')||html.includes('tarihinde'),'Review date disclosure missing');
+assert(html.includes('Google yorumlarından seçilmiş alıntılar ve özetler.'),'Review selection disclosure missing');
+assert(html.includes('<time datetime="'+reviews.checkedAt+'">')&&html.includes('tarihinde kontrol edildi'),'Review date disclosure missing');
 const require = createRequire(import.meta.url);
 const contentModel = require('../dist/content-model.js');
 const catalog = JSON.parse(fs.readFileSync(path.join(root,'photo-catalog.json'),'utf8'));

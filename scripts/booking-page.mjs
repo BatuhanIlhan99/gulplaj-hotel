@@ -8,7 +8,7 @@ export function renderBookingPage(data){
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="${policy}"><meta name="robots" content="noindex,follow"><meta name="theme-color" content="#143b4a">
 <title>Rezervasyon | Gülplaj Hotel</title><meta name="description" content="Gülplaj Hotel rezervasyon koşullarını, çocuk tarifesini ve giriş-çıkış saatlerini inceleyin. Fiyat ve oda müsaitliği için otelle iletişime geçin."><link rel="canonical" href="${origin}/rezervasyon/">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../styles.css?v=brand-2"><link rel="stylesheet" href="../booking-section.css?v=guest-journey-2">${metricsHead('../')}${guestAssistantHead('../')}<link rel="stylesheet" href="../tatil.css?v=5"><script src="../stay-prices.js?v=1" defer></script><script src="../stay-request.js?v=10" defer></script></head>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../styles.css?v=brand-2"><link rel="stylesheet" href="../booking-section.css?v=guest-journey-2">${metricsHead('../')}${guestAssistantHead('../')}<link rel="stylesheet" href="../tatil.css?v=6"><script src="../stay-prices.js?v=1" defer></script><script src="../stay-request.js?v=10" defer></script></head>
 <body><a class="skip-link" href="#booking-content">Rezervasyona geç</a>
 <main id="booking-content" class="booking-contact-page section-pad">
   <a class="wordmark" href="../" aria-label="Gülplaj Hotel ana sayfa"><img class="brand-logo" src="../assets/gulplaj-logo.svg" width="367" height="354" alt="Gülplaj Hotel" decoding="async"></a>
@@ -17,8 +17,8 @@ export function renderBookingPage(data){
     ${tourismCertificateMarkup()}
     <p>Tarihlerinizi ve kişi sayısını seçin. Uygun odaları ve toplam konaklama ücretini WhatsApp’tan paylaşalım.</p>
     <ol class="quote-steps" aria-label="Fiyat talebinin adımları"><li>Tarih seçin</li><li>Mesajı kontrol edin</li><li>WhatsApp’ta gönderin</li></ol>
-    <a class="booking-policy-link" href="#kosullar">Rezervasyon koşulları</a>
-    ${stayRequest(data,phoneHref)}
+    <a class="booking-policy-link" href="#kosullar">Rezervasyon koşulları</a> <a class="booking-policy-link" href="../#yorumlar">Misafir yorumları</a>
+    ${stayRequest(data,phoneHref,'tr','#kosullar')}
     <h2 class="quote-contact-heading">Bize ulaşın</h2>
     <div class="booking-contact-actions">${phoneLinks(data,'button')}${bookingWhatsAppLink(data)}</div>
   </section>

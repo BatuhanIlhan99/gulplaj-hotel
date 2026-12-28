@@ -354,3 +354,33 @@ test('Room gallery avoids duplicate hero and prioritises available balcony photo
   const balcony=data.gallery.find(p=>p.category==='rooms'&&p.src!==data.roomPhoto&&p.src.includes('balcony'));
   if(balcony)assert(html.includes(balcony.original));
 });
+
+test('Reviews separate quotations and summaries and show the dated overall score',()=>{
+  const data=read('dist/reviews.json'),home=fs.readFileSync('dist/index.html','utf8');
+  const section=home.split('<!-- guest-reviews:start -->')[1].split('<!-- guest-reviews:end -->')[0];
+  const cards=section.match(/<article class="guest-review"[^]*?<\/article>/g);
+  assert.equal(cards.length,data.reviews.length);
+  cards.forEach((card,i)=>{
+    const review=data.reviews[i];
+    assert(card.includes(escapeHtml(review.author)));
+    assert(card.includes(escapeHtml(review.summary||review.excerpt)));
+    assert.equal(card.includes('<blockquote>'),Boolean(review.excerpt));
+    assert(card.includes(review.summary?'Yorumun özeti':'Yorumdan alıntı'));
+  });
+  assert(section.includes('<time datetime="'+data.checkedAt+'">'));
+  assert(section.includes('href="'+escapeHtml(data.sourceUrl)+'"'));
+  assert(section.includes('href="'+escapeHtml(data.reviewRequestUrl)+'"'));
+  assert(home.includes('Google '+String(data.rating).replace('.',',')+'/5 · '+data.reviewCount+' değerlendirme'));
+  assert(home.includes('https://turkiyeturizmansiklopedisi.com/erdek-gulplaj-otel'));
+  assert(home.includes('https://www.ktb.gov.tr/genel/searchhotelgenel.aspx?lang=tr'));
+});
+test('Booking information can be read before sending a message',()=>{
+ for(const file of ['dist/index.html','dist/rezervasyon/index.html','dist/en/index.html']){
+  const html=fs.readFileSync(file,'utf8');
+  const note=html.split('<details class="stay-trust">')[1].split('</details>')[0];
+  assert(note.includes('WhatsApp'));
+  assert(note.includes('#kosullar'));
+  assert.match(note,/yazılı rezervasyon onayını|written booking confirmation/);
+  assert.match(note,/Kart bilgilerinizi|Never send card details/);
+ }
+});

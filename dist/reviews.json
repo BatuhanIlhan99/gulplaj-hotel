@@ -3,33 +3,33 @@
   "sourceUrl": "https://www.google.com/maps/place/G%C3%BClplaj+Otel/@40.4036239,27.7881534,17z/data=!4m11!3m10!1s0x14b42ee395e39181:0xa2b85e5f35809c47!5m2!4m1!1i2!8m2!3d40.4036239!4d27.7881534!9m1!1b1!16s%2Fg%2F11fy1dcvkp",
   "rating": 4.1,
   "reviewCount": 442,
-  "selection": "Google yorumlarından seçilmiş kısa alıntılar",
+  "selection": "Google yorumlarından seçilmiş alıntılar ve özetler",
   "reviews": [
-    {
-      "author": "Yağmur Torgut",
-      "rating": 5,
-      "topic": "İçten bir teşekkür",
-      "excerpt": "…ne kadar teşekkür etsek az kalır.",
-      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT21STGJuWTVZVTF4YjFscVVVZDRUWFl4UTFkZmEzYxAB"
-    },
-    {
-      "author": "özkan gedikli",
-      "rating": 5,
-      "topic": "Ev sıcaklığında",
-      "excerpt": "…samimi aile evinde gibi hissettiren…",
-      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2pWdFVtNXJhbE5uVFZsU2RDMWxOWGxrTmpkdVYxRRAB"
-    },
     {
       "author": "Furkan Baskinci",
       "rating": 4,
       "topic": "Sahildeki konum",
-      "excerpt": "…sahildeki konumu gerçekten çok güzel.",
+      "excerpt": "Otelin Erdek merkez sahildeki konumu gerçekten çok güzel.",
       "sourceUrl": "https://www.google.com/maps/place/G%C3%BClplaj+Otel/@40.4036239,27.7881534,17z/data=!4m11!3m10!1s0x14b42ee395e39181:0xa2b85e5f35809c47!5m2!4m1!1i2!8m2!3d40.4036239!4d27.7881534!9m1!1b1!16s%2Fg%2F11fy1dcvkp"
+    },
+    {
+      "author": "Yağmur Torgut",
+      "rating": 5,
+      "topic": "Ekibimizin ilgisi",
+      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT21STGJuWTVZVTF4YjFscVVVZDRUWFl4UTFkZmEzYxAB",
+      "summary": "Yağmur, konaklaması boyunca resepsiyon, büfe ve restoran çalışanlarının kendisini rahat ettirmek için gösterdiği özeni anlatıyor."
+    },
+    {
+      "author": "özkan gedikli",
+      "rating": 5,
+      "topic": "Sofra ve misafirlik",
+      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2pWdFVtNXJhbE5uVFZsU2RDMWxOWGxrTmpkdVYxRRAB",
+      "summary": "Özkan, yemekleri lezzetli bulduğunu ve kendini bir aile evinde gibi hissettiğini anlatıyor."
     },
     {
       "author": "Reha Anlar",
       "rating": 4,
-      "topic": "Yıllar sonra",
+      "topic": "Erdek’te nostalji",
       "excerpt": "Bizim için güzel bir nostalji oldu.",
       "sourceUrl": "https://www.google.com/maps/place/G%C3%BClplaj+Otel/@40.4036239,27.7881534,17z/data=!4m11!3m10!1s0x14b42ee395e39181:0xa2b85e5f35809c47!5m2!4m1!1i2!8m2!3d40.4036239!4d27.7881534!9m1!1b1!16s%2Fg%2F11fy1dcvkp"
     }
