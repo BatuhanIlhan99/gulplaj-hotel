@@ -190,3 +190,13 @@
 @media(max-width:560px) and (max-height:790px){
  .guest-home .hero .coast-perks{order:1;margin:1rem 0 0}
 }
+
+/* Family room suggestions */
+.stay-request p.age-note{font-size:.88rem;color:#335460}
+.stay-request .room-plan{border-radius:10px;background:#edf5f2;color:#174f49;padding:.9rem 1rem;text-align:left}
+.stay-request .room-plan strong{font-size:1rem}
+.stay-request .room-plan p{font-size:.9rem;line-height:1.5;color:#254b50;margin:.3rem 0 0}
+.stay-request .room-plan button{display:block;cursor:pointer;background:none;color:#0b554d;font:inherit;font-weight:600;font-size:.9rem;padding:.35rem 0;min-height:44px;border:0;text-decoration:underline;text-underline-offset:.2rem;text-align:left}
+.stay-request .room-plan label{display:flex;min-height:44px;align-items:center;gap:.55rem;cursor:pointer;font-weight:500;line-height:1.4}
+.stay-request .room-plan input[type=checkbox]{width:19px;height:19px;min-height:0;flex:none;accent-color:#165548;margin:0}
+.stay-request [data-ages]:not(:empty){grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr))}

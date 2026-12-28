@@ -14,6 +14,7 @@ export function stayRequest(data,phoneHref,lang='tr'){
       <label>${t('Çocuk','Children')}<select name="children">${opt(0,11,0)}</select></label>
     </div>
     <p class="stay-warning" id="stay-date-error" role="alert" hidden></p>
+    <p class="stay-note age-note" data-age-note hidden>${t('Çocukların giriş günündeki yaşlarını girin. 1 yaşından küçük bebekler için 0 yazın.','Enter each child’s age at check-in. Use 0 for babies under one year old.')}</p>
     <div class="stay-fields" data-ages></div>
     <div class="stay-fields stay-options">
       <label>${t('Oda sayısı','Rooms')}<select name="rooms" aria-describedby="stay-room-error">${opt(1,10,1)}</select></label>
@@ -22,6 +23,12 @@ export function stayRequest(data,phoneHref,lang='tr'){
     <div class="stay-warning" data-capacity hidden>
       <span id="stay-room-error" role="alert"></span>
       <button type="button" data-fix-rooms></button>
+    </div>
+    <div class="room-plan" data-plan hidden>
+      <strong data-plan-title aria-live="polite"></strong>
+      <p data-plan-description></p>
+      <button type="button" data-switch-plan hidden></button>
+      <label data-nearby hidden><input type="checkbox" name="nearby">${t('Mümkünse birbirine yakın odalar istiyorum','I’d prefer rooms close together if available')}</label>
     </div>
     <details class="stay-preferences">
       <summary>${t('Oda tercihlerinizi ekleyin','Add room preferences')} <span data-choice-count></span></summary>

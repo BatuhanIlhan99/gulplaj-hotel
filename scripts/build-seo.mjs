@@ -1,3 +1,4 @@
+import {familyPlans,familyRates} from './family-plans.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {englishPage} from './english-page.mjs';
@@ -19,7 +20,7 @@ prepareReportConfig();
 validateSeoPages(pages,model.photoKeys);
 let html=renderStaticContent(fs.readFileSync('dist/index.html','utf8'),data);
 html=applyMetadata(html,data,mapsUrl);
-for(const [name,markup] of [['DATE-STRIP',dateStrip(data,phoneHref)],['GULPLAJ-DAY',dayAtGulplaj(data,renditions)]]){
+for(const [name,markup] of [['FAMILY',familyRates+familyPlans('./')],['DATE-STRIP',dateStrip(data,phoneHref)],['GULPLAJ-DAY',dayAtGulplaj(data,renditions)]]){
   const marker=new RegExp('<!-- '+name+':START -->[\\s\\S]*?<!-- '+name+':END -->');
   if(!marker.test(html))throw Error('Missing guest planning marker: '+name);
   html=html.replace(marker,()=>'<!-- '+name+':START -->'+markup+'<!-- '+name+':END -->');

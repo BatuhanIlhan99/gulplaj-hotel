@@ -331,3 +331,26 @@ test('Direct contact has an on-page quote, room preferences and a visible availa
   assert.match(form,/müsaitliği size yazılı olarak bildirir|subject to availability/);
  }
 });
+
+test('Family options link to editable quotes without collecting ages in URLs',()=>{
+  for(const page of ['dist/index.html','dist/odalar/index.html']){
+    const html=fs.readFileSync(page,'utf8');
+    for(const [key,layout] of [['2-1','1 oda · 1 ek yatak'],['2-2','2 oda · Ek yataksız'],['2-3','2 oda · 1 ek yatak']]){
+      assert(html.includes('rezervasyon/?aile='+key+'#stay-request"'));
+      assert(html.includes(layout));
+    }
+    assert(html.includes('0–6 yaş')&&html.includes('7–12 yaş')&&html.includes('13 yaş ve üzeri'));
+  }
+  for(const file of ['dist/index.html','dist/en/index.html','dist/rezervasyon/index.html']){
+    const html=fs.readFileSync(file,'utf8');
+    assert(html.includes('data-age-note')&&html.includes('data-switch-plan')&&html.includes('name="nearby"'));
+  }
+});
+test('Room gallery avoids duplicate hero and prioritises available balcony photos',()=>{
+  const room=pages.find(p=>p.slug==='odalar');
+  const html=renderDetailPage(data,room,pages,mapsUrl,renditions).split('id="room-gallery"')[1].split('</section>')[0];
+  const featured=data.gallery.find(p=>p.src===data.roomPhoto);
+  assert(!html.includes(featured.original));
+  const balcony=data.gallery.find(p=>p.category==='rooms'&&p.src!==data.roomPhoto&&p.src.includes('balcony'));
+  if(balcony)assert(html.includes(balcony.original));
+});

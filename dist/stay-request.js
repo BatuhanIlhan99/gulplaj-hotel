@@ -23,6 +23,32 @@
   const extraBeds=()=>Math.max(0,count()-2*Number(rooms.value));
   const childAges=()=>Array.from(ages.querySelectorAll('input'),x=>x.valueAsNumber);
 
+  const planBox=get('[data-plan]'),switchPlan=get('[data-switch-plan]');
+  const nearby=field('nearby');
+  function updateLayout(){
+    const total=count(),n=Number(rooms.value),beds=extraBeds();
+    const standard=Math.ceil(total/2),compact=Math.ceil(total/3);
+    const valid=rooms.validity.valid;
+    planBox.hidden=!valid||(total<=2&&!Number(kids.value)&&n===1);
+    get('[data-nearby]').hidden=n<2;
+    if(n<2)nearby.checked=false;
+    if(planBox.hidden)return;
+    get('[data-plan-title]').textContent=t(total+' kişi · '+n+' oda',total+' guests · '+n+(n===1?' room':' rooms'));
+    const notes=[];
+    if(beds){
+      notes.push(t(beds+' ek yatak gerekir. Müsaitliği otel teyit eder.',beds+(beds===1?' extra bed':' extra beds')+' needed, subject to availability.'));
+    }else notes.push(t('Standart yataklar yeterli.','No extra bed is needed.'));
+    if(n>Number(adults.value))notes.push(t('Çocukların oda dağılımını otelle netleştirin.','Confirm room assignments for children with the hotel.'));
+    get('[data-plan-description]').textContent=notes.join(' ');
+    const target=beds?standard:compact;
+    switchPlan.hidden=target===n||target>rooms.options.length;
+    switchPlan.dataset.rooms=String(target);
+    const alternativeBeds=Math.max(0,total-2*target);
+    switchPlan.textContent=alternativeBeds
+      ?t(target+' oda ve '+alternativeBeds+' ek yatak seç','Use '+target+(target===1?' room':' rooms')+' with '+alternativeBeds+(alternativeBeds===1?' extra bed':' extra beds'))
+      :t('Ek yataksız '+target+' oda seç','Use '+target+(target===1?' room':' rooms')+' without extra beds');
+  }
+
   function validateDates(){
     arrival.min=today();
     const first=arrival.value && arrival.value>=arrival.min ? arrival.value : arrival.min;
@@ -40,6 +66,7 @@
 
   function syncAges(){
     const total=Number(kids.value);
+    get('[data-age-note]').hidden=!total;
     // Removing a focused age input can synchronously trigger its change event.
     if(ages.childElementCount>total && ages.contains(document.activeElement))kids.focus({preventScroll:true});
     while(ages.childElementCount>total)ages.lastElementChild.remove();
@@ -89,14 +116,15 @@
     return [
       bed.value && bed.selectedOptions[0].textContent,
       field('balcony').checked && t('Balkonlu oda','Room with a balcony'),
+      nearby.checked && rooms.validity.valid && Number(rooms.value)>1 && t('Birbirine yakın odalar','Rooms close together'),
       field('cot').checked && t('Bebek yatağı','Baby cot')
     ].filter(Boolean);
   }
 
   function refresh(){
-    const choices=preferences().length;
+    validateDates();syncAges();validateRooms();updateLayout();
+    const choices=[field('bedding').value,field('balcony').checked,field('cot').checked].filter(Boolean).length;
     get('[data-choice-count]').textContent=choices?'('+choices+')':'';
-    validateDates();syncAges();validateRooms();
     const validDates=arrival.validity.valid&&departure.validity.valid;
     const hints=[];
     if(validDates)hints.push(nights()+t(' gece',nights()===1?' night':' nights'));
@@ -108,7 +136,6 @@
       const tariff=age<=6?t('ücretsiz','free'):age<=12?t('%50 indirimli','50% off'):t('yetişkin tarifesi','adult rate');
       hints.push(age+t(' yaş ',' yrs ')+tariff);
     }
-    if(rooms.validity.valid&&extraBeds())hints.push(t(extraBeds()+' ek yatak gerekir. Müsaitliği otel teyit eder.',extraBeds()+' extra bed(s) needed, subject to availability.'));
     get('[data-details]').textContent=hints.join(' · ');
     displayPrice(validDates&&rooms.validity.valid&&[...ages.querySelectorAll('input')].every(x=>x.validity.valid),children);
   }
@@ -137,6 +164,9 @@
     ].join('\n');
   }
 
+  switchPlan.addEventListener('click',()=>{
+    rooms.value=switchPlan.dataset.rooms;reset();rooms.focus();
+  });
   form.addEventListener('input',reset);
   form.addEventListener('change',reset);
   window.addEventListener('pageshow',event=>{if(event.persisted)reset()});
@@ -171,13 +201,35 @@
     arrival.value=start;departure.value=end;
     if(!arrival.value||!departure.value){arrival.value='';departure.value='';}
   }
-  const plan=new URLSearchParams(location.search).get('paket');
+  // Only the selected example is carried between pages. Never put ages or dates in a query.
+  function applyFamily(code){
+    if(!['2-1','2-2','2-3'].includes(code))return false;
+    const [grownups,children]=code.split('-').map(Number);
+    adults.value=String(grownups);kids.value=String(children);
+    rooms.value=String(Math.ceil((grownups+children)/3));
+    reset();
+    notice.textContent=t('Kişi ve oda sayısını ekledik. Çocukların yaşlarını girin.','We filled in guests and rooms. Enter the children’s ages.');
+    notice.hidden=false;
+    return true;
+  }
+  for(const link of document.querySelectorAll('a[data-family]')){
+    link.addEventListener('click',ev=>{
+      if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey||!applyFamily(link.dataset.family))return;
+      ev.preventDefault();
+      form.scrollIntoView({block:'start'});
+      (arrival.value?(departure.value?ages.querySelector('input'):departure):arrival).focus({preventScroll:true});
+    });
+  }
+  const query=new URLSearchParams(location.search);
+  const family=applyFamily(query.get('aile'));
+  const plan=query.get('paket');
   if(plan==='bb'||plan==='hb')meal.selectedIndex=plan==='bb'?1:2;
-  if(arrival.value||meal.selectedIndex){
+  if(!family&&(arrival.value||meal.selectedIndex)){
     notice.textContent=t('Seçimlerinizi aşağıdan değiştirebilirsiniz.','You can adjust your selections below.');
     notice.hidden=false;
   }
   refresh();form.hidden=false;
+  if(family&&location.hash==='#stay-request')requestAnimationFrame(()=>form.scrollIntoView({block:'start'}));
   // Keep the floating help button clear of the form on narrow screens.
   if('IntersectionObserver' in window){
     const visibility=new IntersectionObserver(([entry])=>{

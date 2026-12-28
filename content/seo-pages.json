@@ -3,16 +3,16 @@
     "slug": "odalar",
     "label": "Odalar",
     "title": "Erdek Deniz Manzaralı Odalar | Gülplaj Hotel",
-    "description": "Erdek Gülplaj Hotel’in standart deniz manzaralı çift kişilik odalarını ve gerçek fotoğraflarını inceleyin. Üçüncü misafir için ek yatakla konaklama mümkündür.",
+    "description": "Erdek’te deniz manzaralı iki kişilik standart odaları, balkon ve banyo fotoğraflarını keşfedin. Aileniz için oda sayısını seçin, ek yatak ve fiyat sorun.",
     "heading": "Erdek’te deniz manzaralı odalar",
     "eyebrow": "GÜLPLAJ HOTEL · KONAKLAMA",
-    "intro": "Sabahları perdeyi araladığınızda Marmara’yı göreceksiniz. İki kişilik odalarımızda üçüncü misafir için müsaitliğe göre ek yatak hazırlayabiliriz.",
+    "intro": "Çuğra sahilinde, denizle aranızda yalnızca yürüyüş yolu var. İki kişilik odanızda üçüncü bir misafir için müsaitliğe göre ek yatak hazırlayabiliriz.",
     "photoKey": "roomPhoto",
     "sections": [
       {
-        "heading": "Fiyat ve müsaitlik",
+        "heading": "Tarihiniz için teklif alın",
         "paragraphs": [
-          "Tarihlerinizi, oda sayısını ve varsa çocukların yaşlarını WhatsApp’tan iletin. Uygun odaları ve toplam fiyatı paylaşalım."
+          "Giriş ve çıkış tarihlerinizi seçin. Gecelik fiyatı, ailenizin toplam konaklama ücretini ve iptal koşullarını WhatsApp’tan iletelim."
         ],
         "id": "oda-secimi",
         "links": [
@@ -23,9 +23,9 @@
         ]
       },
       {
-        "heading": "Wi-Fi ve oda tercihleri",
+        "heading": "Balkon ve yatak tercihiniz",
         "paragraphs": [
-          "Ortak alanlarda Wi-Fi var. Oda içi Wi-Fi veya belirli bir yatak düzeni sizin için önemliyse rezervasyon öncesinde sorun."
+          "Sabah kahvenizi denize karşı içmek isterseniz balkonlu oda talep edebilirsiniz. Çift kişilik yatak veya iki ayrı yatak tercihinizi de formda belirtin. Wi-Fi ortak alanlarda kullanılabilir."
         ],
         "id": "oda-olanaklari",
         "links": [
@@ -36,9 +36,9 @@
         ]
       },
       {
-        "heading": "Kahvaltı ve akşam yemeği",
+        "heading": "Hangi öğünler dahil?",
         "paragraphs": [
-          "Oda kahvaltıya kahvaltı, yarım pansiyona kahvaltı ve akşam yemeği dahildir. Yemek saatleri ve alerjenlerle ilgili sorularınızı resepsiyona iletebilirsiniz."
+          "Oda kahvaltı ve yarım pansiyon paketlerinin ikisine de kahvaltı dahil. Akşam yemeğini de otelde yemek isterseniz yarım pansiyonu seçin."
         ],
         "id": "konaklama-paketi",
         "links": [
@@ -50,9 +50,9 @@
       },
       {
         "id": "cocukla-konaklama",
-        "heading": "Çocukla konaklama",
+        "heading": "Aileniz için kaç oda gerekir?",
         "paragraphs": [
-          "0–6 yaş ücretsiz; 7–12 yaş yetişkin ücretinin %50’si; 13 yaş ve üzeri yetişkin tarifesi. Bebek yatağı veya birden fazla oda gerekiyorsa teklif alırken belirtin."
+          "Ücretsiz konaklayan çocuklar da oda kapasitesine dahildir. Örneklerden birini seçin, çocukların giriş günündeki yaşlarını formda ekleyin."
         ],
         "links": [
           {

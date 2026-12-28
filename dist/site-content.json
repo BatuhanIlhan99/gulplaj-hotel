@@ -6,8 +6,8 @@
   "metaDescription": "Erdek Çuğra sahilinde denize sıfır aile oteli. Tüm odalar deniz manzaralı, 0–6 yaş ücretsiz. Oda tercihinizi iletin, doğrudan Gülplaj Hotel’den teklif alın.",
   "aboutText": "Hikâyemiz 1960’ların başına uzanıyor. 1963’te Gül ailesi Erdek sahilindeki oteli Gülplaj adıyla işletmeye başladı. O yıllarda yaz akşamlarına caz eşlik ederdi.",
   "aboutSecond": "Bugün de otelimizi ailece işletiyoruz. En sevdiğimiz an, avlu kapısından tanıdık bir yüz girdiğinde “Yine hoş geldiniz!” diyebilmek.",
-  "roomTitle": "Deniz manzaralı çift kişilik oda",
-  "roomDescription": "Sabah perdenizi araladığınızda karşınızda Marmara. İki kişilik odanıza, müsaitliğe göre üçüncü misafir için ek yatak hazırlayabiliriz.",
+  "roomTitle": "Deniz manzaralı standart oda",
+  "roomDescription": "Sabah yüzmek için havlunuzu alıp sahile inin. Öğle sıcağında serin bir duş ve klimalı odanızda kısa bir mola sizi bekliyor.",
   "phone": "0266 835 23 07",
   "address": "Sahil Mahallesi, Şehit Mehmet Sokak\n10500 Erdek, Balıkesir",
   "checkIn": "14:00",
@@ -37,7 +37,7 @@
     },
     {
       "question": "Bir odada kaç kişi konaklayabilir?",
-      "answer": "Standart oda iki kişiliktir. Üçüncü misafir için müsaitliğe göre ek yatak isteyebilirsiniz."
+      "answer": "Odalarımız iki kişiliktir. Üçüncü misafir için müsaitliğe göre ek yatak hazırlayabiliriz. İki yetişkin ve iki çocuk için en az iki oda gerekir."
     },
     {
       "question": "Odaları ve banyoları nereden görebilirim?",
@@ -45,7 +45,7 @@
     },
     {
       "question": "Çocukla konaklama için hangi bilgileri paylaşmalıyım?",
-      "answer": "0–6 yaş ücretsizdir (6 yaş dahil). 7–12 yaş için yetişkin ücretinin %50’si uygulanır. 13 yaş ve üzeri yetişkin kategorisindedir. Ek yatak veya bebek yatağı için otel ekibine danışın."
+      "answer": "Çocukların giriş günündeki yaşlarını belirtin. 0–6 yaş ücretsiz, 7–12 yaş yetişkin ücretinin yarısı, 13 yaş ve üzeri yetişkin tarifesindedir. Ücretsiz konaklayan çocuklar da oda kapasitesine dahildir."
     },
     {
       "question": "Oda müsaitliğini ve fiyatı nasıl öğrenebilirim?",
