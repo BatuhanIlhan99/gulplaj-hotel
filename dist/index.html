@@ -24,9 +24,9 @@
   <link rel="stylesheet" href="./seo-pages.css?v=8">
 <link rel="stylesheet" href="./balkon.css">
   <script src="./balkon.js" defer></script>
-  <link rel="stylesheet" href="./tatil.css?v=1">
+  <link rel="stylesheet" href="./tatil.css?v=2">
   <script src="./stay-prices.js?v=1" defer></script>
-  <script src="./stay-request.js?v=6" defer></script>
+  <script src="./stay-request.js?v=7" defer></script>
   <!-- SEO:START -->
   <title>Gülplaj Hotel | Erdek’te Denize Sıfır Yarım Pansiyon Otel</title>
   <meta name="description" content="Erdek Çuğra sahilinde denize sıfır Gülplaj Hotel. Deniz manzaralı odalar, ücretsiz şezlong ve şemsiye, oda kahvaltı ve yarım pansiyon. Doğrudan fiyat alın.">
@@ -62,20 +62,48 @@
         <h1 id="hero-title">Erdek’te denize sıfır,<br><em>samimi bir aile tatili.</em></h1>
         <p class="hero-description">Her odadan deniz görünür. 0–6 yaş ücretsiz. Şezlong, şemsiye ve otopark bizden.</p>
         <p class="tourism-certificate">Turizm İşletmesi Belge No: 180</p>
-        <div class="hero-actions"><a class="button button-light" href="#tarih-planla">Tatilimi planla</a><a class="hero-explore" href="#odalar">Odaları incele</a></div>
+        <div class="hero-actions"><a class="button button-light" href="#tarih-planla">Fiyat ve müsaitlik sor</a><a class="hero-explore" href="#odalar">Odaları incele</a></div>
       </div>
       <div class="hero-bottom"><span>MARMARA’NIN MAVİSİNE AÇILAN BİR TATİL</span><a href="#odalar" aria-label="Odalar bölümüne geç">ODALARA GÖZ AT</a></div>
     </section>
 <section id="rezervasyon" class="holiday-quote" aria-labelledby="booking-title"><div id="tarih-planla">
-      <div class="reservation-heading"><p class="eyebrow">DOĞRUDAN OTELDEN TEKLİF</p><h2 id="booking-title">Deniz tatilinizi<br><em>birlikte planlayalım.</em></h2><p>Tarihlerinizi ve kimlerle geleceğinizi seçin. Size özel konaklama teklifimizi hazırlayalım.</p></div>
-<!-- DATE-STRIP:START --><form id="stay-request" class="stay-request" data-mobile="905375274959" hidden><p class="stay-prefill" data-stay-prefill hidden></p><div class="stay-fields"><label>Giriş tarihi<input name="arrival" type="date" required></label><label>Çıkış tarihi<input name="departure" type="date" required></label><label>Yetişkin<select name="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label><label>Çocuk<select name="children"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label></div><div class="stay-fields" data-ages></div><div class="stay-fields stay-options"><label>Oda sayısı<select name="rooms"><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label><label>Yemek paketi<select name="meal"><option>Karar vermedim</option><option>Oda Kahvaltı</option><option>Yarım Pansiyon</option></select></label></div><div class="stay-info" aria-live="polite"><p data-details></p><p data-quote></p></div><p class="stay-note">Bu bir fiyat talebidir. Rezervasyon otelin yazılı onayıyla kesinleşir. Bilgiler sitede saklanmaz.</p><button class="button" type="submit">Konaklama teklifimi al</button><section class="stay-review" aria-labelledby="stay-review-title" hidden><h3 id="stay-review-title">Talebinizi kontrol edin</h3><p data-stay-summary></p><p class="stay-note">Mesaj henüz gönderilmedi. WhatsApp’ta devam ettıktan sonra Gönder’e dokunun.</p><a class="button stay-send" target="_blank" rel="noopener noreferrer">WhatsApp’ı aç</a></section></form><!-- DATE-STRIP:END -->
+      <div class="reservation-heading"><p class="eyebrow">GÜLPLAJ HOTEL’DEN TEKLİF ALIN</p><h2 id="booking-title">Tatilinizin<br><em>fiyatını öğrenin.</em></h2><p>Tarihlerinizi ve kişi sayısını seçin. Uygun odaları ve toplam konaklama ücretini WhatsApp’tan paylaşalım.</p></div>
+<!-- DATE-STRIP:START --><form id="stay-request" class="stay-request" data-mobile="905375274959" hidden>
+    <p class="stay-prefill" data-stay-prefill hidden></p>
+    <div class="stay-fields">
+      <label>Giriş tarihi<input name="arrival" type="date" required aria-describedby="stay-date-error"></label>
+      <label>Çıkış tarihi<input name="departure" type="date" required aria-describedby="stay-date-error"></label>
+      <label>Yetişkin<select name="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
+      <label>Çocuk<select name="children"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
+    </div>
+    <p class="stay-warning" id="stay-date-error" role="alert" hidden></p>
+    <div class="stay-fields" data-ages></div>
+    <div class="stay-fields stay-options">
+      <label>Oda sayısı<select name="rooms" aria-describedby="stay-room-error"><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
+      <label>Yemek paketi<select name="meal"><option>Karar vermedim</option><option>Oda Kahvaltı</option><option>Yarım Pansiyon</option></select></label>
+    </div>
+    <div class="stay-warning" data-capacity hidden>
+      <span id="stay-room-error" role="alert"></span>
+      <button type="button" data-fix-rooms></button>
+    </div>
+    <div class="stay-info" aria-live="polite"><p data-details></p><p data-quote></p></div>
+    <p class="stay-note">Bu bir fiyat talebidir. Rezervasyonunuz otelin yazılı onayıyla kesinleşir. Bilgileriniz sitede saklanmaz.</p>
+    <button class="button" type="submit">WhatsApp mesajını hazırla</button>
+    <section class="stay-review" aria-labelledby="stay-review-title" hidden>
+      <h3 id="stay-review-title" tabindex="-1">Talebinizi kontrol edin</h3>
+      <p data-stay-summary></p>
+      <p class="stay-note">Mesaj henüz gönderilmedi. Talebinizi otele iletmek için WhatsApp’ı açın ve “Gönder”e dokunun.</p>
+      <a class="button stay-send" target="_blank" rel="noopener noreferrer">WhatsApp’ı aç</a>
+      <button type="button" data-edit-stay>Bilgileri düzenle</button>
+    </section>
+  </form><!-- DATE-STRIP:END -->
 <noscript><a class="button" href="./rezervasyon/">Telefon ve WhatsApp ile teklif al</a></noscript>
 <div class="quote-foot">
           <p class="tourism-certificate">Turizm İşletmesi Belge No: 180</p><a href="./rezervasyon/#kosullar">Rezervasyon koşulları</a><a href="tel:+902668352307">Oteli ara</a></div></div></section>
 <ul class="coast-perks"><li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 15q2 2 5 0t5 0 5 0 5 0M2 20q2 2 5 0t5 0 5 0 5 0M7 10a5 5 0 0 1 10 0M12 2v1M3 5l1 1M21 5l-1 1"/></svg>Her odadan deniz manzarası</li><li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11a10 8 0 0 1 20 0H2M7 11q5-16 10 0M12 11v7q0 5-4 2M12 2v1"/></svg>Ücretsiz şezlong ve şemsiye</li><li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3zM10 17V7h3a3 3 0 0 1 0 6h-3"/></svg>Ücretsiz otopark</li><li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21C-8 8 6-2 12 7c6-9 20 1 0 14Z"/></svg>0–6 yaş ücretsiz</li></ul>
     <section id="odalar" class="rooms section-pad" aria-labelledby="rooms-title">
       <div class="section-heading"><div><p class="eyebrow">KONAKLAMA</p><h2 id="rooms-title">Deniz manzaralı <em>odalar.</em></h2></div><a class="text-link" href="./odalar/">Oda özellikleri ve fotoğrafları ↗</a></div>
-      <div class="room-layout"><figure class="room-photo"><img src="./assets/rooms/room-sea-view-07.jpg" srcset="./assets/previews/rooms/room-sea-view-07.jpg 960w, ./assets/rooms/room-sea-view-07.jpg 4032w" sizes="(max-width: 800px) 90vw, 50vw" data-original="./assets/rooms/room-sea-view-07.jpg" alt="Yatağın ucundan açık balkon kapısına ve Marmara Denizi’ne bakış." width="4032" height="3024" loading="lazy" decoding="async"><figcaption>Sabahın ilk mavisi, daha yataktan kalkmadan.</figcaption></figure><div class="room-copy"><span class="room-index">STANDART ODA</span><h3>Deniz manzaralı çift kişilik oda</h3><p>Sabah perdenizi araladığınızda karşınızda Marmara. İki kişilik odanıza, müsaitliğe göre üçüncü misafir için ek yatak hazırlayabiliriz.</p><dl class="room-quick-facts"><div><dt>Kapasite</dt><dd>2 kişi</dd></div><div><dt>Ek yatakla</dt><dd>Müsaitse 3 kişi</dd></div><div><dt>Manzara</dt><dd>Deniz</dd></div></dl><p class="room-brief">Belirli bir yatak düzeni veya balkon tercihiniz varsa teklif alırken belirtin.</p><a class="button" href="#tarih-planla">Odam için teklif al</a></div></div>
+      <div class="room-layout"><figure class="room-photo"><img src="./assets/rooms/room-sea-view-07.jpg" srcset="./assets/previews/rooms/room-sea-view-07.jpg 960w, ./assets/rooms/room-sea-view-07.jpg 4032w" sizes="(max-width: 800px) 90vw, 50vw" data-original="./assets/rooms/room-sea-view-07.jpg" alt="Yatağın ucundan açık balkon kapısına ve Marmara Denizi’ne bakış." width="4032" height="3024" loading="lazy" decoding="async"><figcaption>Sabahın ilk mavisi, daha yataktan kalkmadan.</figcaption></figure><div class="room-copy"><span class="room-index">STANDART ODA</span><h3>Deniz manzaralı çift kişilik oda</h3><p>Sabah perdenizi araladığınızda karşınızda Marmara. İki kişilik odanıza, müsaitliğe göre üçüncü misafir için ek yatak hazırlayabiliriz.</p><dl class="room-quick-facts"><div><dt>Kapasite</dt><dd>2 kişi</dd></div><div><dt>Ek yatakla</dt><dd>Müsaitse 3 kişi</dd></div><div><dt>Manzara</dt><dd>Deniz</dd></div></dl><p class="room-brief">Belirli bir yatak düzeni veya balkon tercihiniz varsa teklif alırken belirtin.</p><a class="button" href="#tarih-planla">Oda fiyatını sor</a></div></div>
     </section>
 <section id="aile" aria-labelledby="aile-title"><div><p class="eyebrow">ÇOCUKLARLA TATİL</p><h2 id="aile-title">Küçük misafirlerimiz <em>için.</em></h2></div><dl><div><dt>0–6 yaş</dt><dd>Ücretsiz</dd></div><div><dt>7–12 yaş</dt><dd>%50 indirim</dd></div><div><dt>13 yaş ve üzeri</dt><dd>Yetişkin ücreti</dd></div></dl></section>
 <section id="plaj" aria-labelledby="plaj-title">        <figure class="reservation-photo"><img src="./assets/exterior/general-beach-jolly-15.jpg" srcset="./assets/previews/exterior/general-beach-jolly-15.jpg 960w, ./assets/exterior/general-beach-jolly-15.jpg 4032w" sizes="100vw" data-original="./assets/exterior/general-beach-jolly-15.jpg" alt="İki hasır şemsiyenin arasından görünen kumsal ve denizde yüzen misafirler." width="4032" height="3024" loading="lazy" decoding="async"></figure><div><p class="eyebrow">ÇUĞRA PLAJI</p><h2 id="plaj-title">Havlunuzu alın, <em>denize iniyoruz.</em></h2><p>Otelle kumsal arasında sadece sahil yürüyüş yolu var. Plajdaki şezlong ve şemsiyelerimiz misafirlerimize ücretsiz.</p></div></section>

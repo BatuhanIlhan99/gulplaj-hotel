@@ -198,11 +198,14 @@ test('Admin, embedded search and real 404 stay out of indexing',()=>{
 
 test('Turkish and English quote forms have room count and an unsent review',()=>{
   for(const [file,label,notice] of [
+    ['dist/index.html','Talebinizi kontrol edin','Mesaj henüz gönderilmedi.'],
     ['dist/rezervasyon/index.html','Talebinizi kontrol edin','Mesaj henüz gönderilmedi.'],
     ['dist/en/index.html','Review your enquiry','Nothing has been sent yet.']
   ]){
     const html=fs.readFileSync(file,'utf8');
-    assert.match(html,/<select name="rooms">/);
+    assert.match(html,/<select name="rooms" aria-describedby="stay-room-error">/);
+    assert(html.includes('data-fix-rooms')&&html.includes('data-edit-stay'));
+    assert(html.includes('id="stay-date-error"'));
     assert.match(html,/<section class="stay-review" aria-labelledby="stay-review-title" hidden>/);
     assert(html.includes(label)&&html.includes(notice));
     assert.match(html,/<a class="button stay-send" target="_blank" rel="noopener noreferrer">/);
@@ -237,7 +240,7 @@ test('Direct stay planning is visibly separate from booking and preserves real n
   const home=fs.readFileSync('dist/index.html','utf8');
   const frags=['id="tarih-planla"','id="odalar"','id="gulplaj-day-title"','id="olanaklar"'].map(k=>home.indexOf(k));
   assert(frags.every((index,i)=>index>=0&&(!i||index>frags[i-1])));
-  assert(home.includes('Konaklama teklifimi al')&&home.includes('Bu bir fiyat talebidir.'));
+  assert(home.includes('WhatsApp mesajını hazırla')&&home.includes('Bu bir fiyat talebidir.'));
   assert.equal(home.split('id="stay-request"').length,2);
   for(const key of ['arrival','departure','adults','children','rooms','meal'])assert(home.includes('name="'+key+'"'));
   assert(home.includes('href="./rezervasyon/?paket=bb"')&&home.includes('href="./rezervasyon/?paket=hb"'));

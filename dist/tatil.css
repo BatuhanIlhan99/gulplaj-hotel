@@ -99,3 +99,24 @@
  .site-header .desktop-nav{gap:1rem}
  .site-header .desktop-nav a{font-size:.84rem}
 }
+
+/* Inline quote corrections and message preview */
+.stay-request,.stay-request .stay-review{scroll-margin-block:1.25rem 7rem}
+.stay-request .stay-warning{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.35rem .65rem;padding:.65rem .8rem;border-radius:.5rem;border-left:3px solid #a45127;background:#fff4e6;color:#733512;font-size:.9rem;line-height:1.45;margin:0}
+.stay-request :is([data-fix-rooms],[data-edit-stay]){font:inherit;font-weight:600;font-size:.91rem;color:#105449;min-height:44px;padding:.4rem .1rem;background:transparent;border:0;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.stay-request .stay-review [data-edit-stay]{justify-self:center}
+.stay-request .stay-review [data-stay-summary]{font-size:.94rem;line-height:1.52;white-space:pre-line;overflow-wrap:anywhere;color:#183d46;margin:.35rem 0;text-align:left}
+.stay-request .stay-review .stay-send{display:flex;justify-self:stretch}
+.stay-request .stay-review .stay-note{font-size:.9rem;margin-bottom:.4rem}
+.stay-request .stay-review h3{color:#153b48}
+.stay-request [hidden]{display:none!important}
+.stay-request :is(input,select):user-invalid{border-color:#a45127}
+@media(max-width:760px){
+ .stay-request .stay-review{padding:.8rem}
+ .stay-request .stay-review [data-stay-summary]{font-size:.89rem}
+ .stay-request .button{white-space:normal;height:auto;line-height:1.35}
+ .guest-home .hero-actions .button{padding-inline:.95rem}
+ body:has(.stay-request:focus-within) .guest-assistant-launch{visibility:hidden}
+}
+
+#tarih-planla h2{text-wrap:balance}
