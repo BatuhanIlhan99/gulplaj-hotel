@@ -37,7 +37,7 @@
 #plaj:after{content:'';z-index:-1;background:linear-gradient(12deg,#052536ea,transparent 75%),linear-gradient(90deg,#10304050,transparent)}
 #plaj h2,#plaj p{color:white}
 #plaj em{color:#ffefcc}
-#plaj p:last-child{max-width:53ch;line-height:1.6}
+#plaj p:not(.eyebrow){max-width:53ch;line-height:1.6}
 .day-more,#erdek{padding:1.3rem 6%;background:#f5f3ec}
 .day-more summary,.amenities summary{cursor:pointer;font-weight:600;padding:.65rem 0}
 .day-more .gulplaj-day{padding-inline:0}
@@ -267,3 +267,8 @@
  .site-header .mobile-menu a{font-size:.88rem}
  .mobile-contact-bar a{font-size:.86rem}
 }
+
+.english-path{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;font-size:.87rem;color:#42615d}
+.english-path a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.coast-guide-link{display:inline-flex;align-items:center;min-height:46px;margin-top:.5rem;color:#114f4a;font-size:.94rem;line-height:1.45;font-weight:600;text-decoration:underline;text-underline-offset:.32em}
+#plaj .coast-guide-link{color:#fff1cf}

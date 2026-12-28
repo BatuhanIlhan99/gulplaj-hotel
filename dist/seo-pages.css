@@ -23,3 +23,78 @@
 }
 .guide-body .guide-photo-collection figcaption { padding:14px 16px 18px; }
 .guide-body .guide-photo-collection figcaption h3 { font-size:clamp(1.14rem,1.5vw,1.36rem); line-height:1.26; text-wrap:pretty; margin:0; }
+
+/* Contextual guides use the same type and palette as the hotel home page. */
+.guide-body .guide-hero h1{font-size:clamp(2.35rem,4.55vw,4.9rem);text-wrap:balance;overflow-wrap:break-word}
+.guide-body .guide-hero>div{min-width:0}
+.guide-body .guide-intro{margin-bottom:.45rem;text-wrap:pretty;line-height:1.65}
+.guide-body .guide-hero .guide-quote{border-radius:2rem;min-height:48px;padding:.95rem 1.5rem}
+.guide-hero .guide-secondary,.guide-directions,.meal-actions a,.compare-both a,.guide-footer .official-social{
+ display:inline-flex;align-items:center;gap:.4rem;min-height:46px;margin:.5rem 0;line-height:1.45;
+ font-size:.96rem;font-weight:600;text-decoration:underline;text-underline-offset:.24em;color:#15564d
+}
+.guide-hero .guide-secondary{margin:1.2rem 0 0 1.2rem}
+.guide-footer .official-social{display:flex;color:inherit;font-size:.9rem}
+.guide-jump{margin:0 0 2rem;border-block:1px solid #c9d8d2}
+.guide-jump summary{cursor:pointer;padding-block:1.1rem;font-weight:600}
+.guide-jump .guide-contents{padding-top:0;margin-bottom:1rem}
+.guide-jump .guide-contents .eyebrow{display:none}
+.guide-section{scroll-margin-top:1.5rem}
+.guide-section p{line-height:1.76;text-wrap:pretty}
+.coast-album{margin:1.6rem 0 1rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.coast-album figure{margin:0}
+.coast-album img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:.65rem;display:block}
+.coast-album-3 figure:last-child,.coast-album-1 figure{grid-column:1/-1}
+.coast-album-3 figure:last-child img,.coast-album-1 img{aspect-ratio:2/1}
+.coast-album figcaption{font:italic 1.14rem/1.3 var(--serif);color:#385e52;margin-top:.65rem;text-wrap:pretty}
+.guide-section .meal-table{border-collapse:collapse;width:100%;table-layout:fixed;background:#fff;font-size:1rem;line-height:1.45}
+.meal-table caption{font-weight:600;color:#254d48;text-align:left;padding:0 0 .75rem}
+.meal-table th,.meal-table td{text-align:center;padding:1rem .65rem;border-bottom:1px solid #d8e0d9}
+.meal-table th:first-child{text-align:left}
+.meal-table thead{background:#123d4e;color:#fff}
+.meal-table tbody tr:last-child{background:#edf3eb}
+.meal-table strong{color:#155548}
+.meal-actions{display:flex;gap:0 1.4rem;flex-wrap:wrap;margin-top:.5rem}
+.compare-both{padding:1.65rem 5%;background:#113a4b;color:#fff;border-radius:1rem}
+.compare-both h3{font:400 clamp(1.7rem,3vw,2.25rem)/1.15 var(--serif);margin:0 0 .8rem;color:#fff9ed}
+.guide-section .compare-both p{color:#e7f3ee;margin-bottom:.6rem}
+.compare-both a{background:#f9edd4;color:#0c3946;padding:.75rem 1.1rem;text-decoration:none;border-radius:2rem}
+@media(max-width:760px){
+ .guide-body .guide-hero h1{font-size:clamp(2.1rem,9.2vw,3.35rem);margin:1rem 0}
+ .guide-body .guide-hero .guide-secondary{display:flex;margin:.65rem 0 0}
+ .guide-body .guide-hero .guide-quote{margin-top:.75rem}
+ .guide-body .guide-section{margin-bottom:2.3rem}
+ .guide-body .guide-section h2{margin-bottom:1rem;text-wrap:pretty}
+ .guide-body .guide-section .meal-table{font-size:clamp(.84rem,3.6vw,1rem)}
+ .meal-table th,.meal-table td{padding:.85rem .25rem}
+ .meal-actions a{margin:0}
+ .coast-album{gap:1.25rem .65rem}
+ .coast-album figcaption{font-size:1rem}
+ .coast-album img{aspect-ratio:5/6}
+ .coast-album-3 figure:last-child img,.coast-album-1 img{aspect-ratio:3/2}
+}
+
+.arrival-routes{display:flex;gap:.75rem;flex-wrap:wrap}
+.arrival-routes a{display:inline-flex;align-items:center;gap:.75rem;justify-content:space-between;padding:.75rem 1rem;min-height:48px;color:#11483e;background:#e5efe9;border-radius:.6rem;font-size:.93rem;font-weight:600}
+.guide-hero .button,.guide-header .button,.guide-aside .button{border-radius:2rem}
+@media(min-width:1001px){
+ .guide-body .guide-hero figure img{aspect-ratio:1.12;max-height:62vh;border-radius:14px}
+ .guide-body .guide-hero{margin-bottom:clamp(2rem,4.5vw,4.75rem)}
+}
+@media(max-width:560px){
+ .guide-body .guide-header{gap:.4rem 1rem;padding-block:12px 6px}
+ .guide-body .guide-header nav{gap:.25rem .6rem;justify-content:space-between}
+ .guide-header nav a{font-size:.8rem}
+ .guide-body .guide-breadcrumb{margin-block:1rem}
+ .guide-body .guide-hero{margin-top:1.4rem}
+ .guide-body .guide-hero figure img{border-radius:.65rem}
+ .guide-body .mobile-contact-bar{gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px #12394a10}
+ .guide-body .mobile-contact-bar a{border-radius:2rem;min-height:48px;font-size:.89rem;font-weight:600;padding:8px 4px}
+ .guide-body:has(.guest-assistant-launch:not([hidden])):not(:has(.metrics-consent:not([hidden]))) .mobile-contact-bar{padding-inline-end:68px}
+ .guide-body .guest-assistant .guest-assistant-launch{height:46px;min-height:46px;width:46px;bottom:calc(9px + env(safe-area-inset-bottom));right:12px}
+ .guide-body .arrival-routes a{width:100%}
+}
+@media(max-width:370px){
+ .guide-body .guide-header nav{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+ .guide-body .guide-header nav a{justify-content:center}
+}

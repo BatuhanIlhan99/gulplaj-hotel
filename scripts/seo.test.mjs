@@ -411,3 +411,91 @@ test('Public gallery is static and only the admin preview needs runtime content 
   assert(source.indexOf("img.loading='lazy'")<source.indexOf("img.src=imageUrl(photo.src)"));
   assert.match(main,/class="mobile-menu-quote" href="#tarih-planla"/);
 });
+
+test('English and Turkish home pages declare reciprocal languages in head and localized names',()=>{
+  for(const [path,locale] of [['','tr-TR'],['en/','en']]){
+    const html=fs.readFileSync('dist/'+path+'index.html','utf8');
+    const head=html.split('</head>')[0];
+    const alternates=[...head.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)];
+    assert.deepEqual(alternates.map(m=>[m[1],m[2]]),[['tr',origin+'/'],['en',origin+'/en/'],['x-default',origin+'/']]);
+    const graph=blocks(html)[0]['@graph'];
+    const wp=graph.find(o=>o['@type']==='WebPage');
+    assert.equal(wp.inLanguage,locale);
+    assert.equal(wp.url,origin+'/'+path);
+    assert.deepEqual(graph.find(o=>o['@type']==='WebSite').inLanguage,['tr-TR','en']);
+  }
+  assert.throws(()=>structuredData(data,{slug:'en',photoKey:'heroPhoto',label:' '},mapsUrl),/breadcrumb/);
+});
+
+test('Breadcrumbs match visible trails, have names and point to the right canonical on every detail page',()=>{
+  for(const path of ['en',...pages.map(p=>p.slug)]){
+    const html=fs.readFileSync('dist/'+path+'/index.html','utf8');
+    const graph=blocks(html)[0]['@graph'];
+    const crumbs=graph.find(o=>o['@type']==='BreadcrumbList');
+    const visible=html.match(/<nav [^>]*class="(?:guide-breadcrumb|english-path)"[^>]*>(.*?)<\/nav>/)[1];
+    assert.equal(crumbs['@id'],graph.find(o=>o['@type']==='WebPage').breadcrumb['@id']);
+    assert.equal(crumbs.itemListElement.length,2);
+    crumbs.itemListElement.forEach((c,i)=>{
+      assert.equal(c.position,i+1);
+      assert.equal(c.item,i?origin+'/'+path+'/':origin+'/');
+      assert(c.name.trim()&&decode(visible).includes(c.name));
+    });
+  }
+});
+
+test('Hotel entity uses the property pin, public identity and confirmed facilities',()=>{
+  for(const {file} of [...documents,{file:'dist/en/index.html'}]){
+    const html=fs.readFileSync(file,'utf8');
+    const hotel=blocks(html)[0]['@graph'].find(o=>o['@type']==='Hotel');
+    assert.equal(hotel.geo.latitude+','+hotel.geo.longitude,new URL(directionsUrl(data,mapsUrl)).searchParams.get('destination'));
+    assert.equal(hotel.identifier.value,'180');
+    assert.equal(hotel.sameAs[0],'https://www.instagram.com/gulplajotel/');
+    assert(hotel.amenityFeature.some(a=>/otopark|parking/.test(a.name)));
+    assert(!hotel.offers&&!hotel.priceRange&&!hotel.aggregateRating);
+  }
+  const other=structuredData(data,null,'https://example.com/!3d0!4d0!');
+  assert.equal(other['@graph'][0].geo,undefined);
+});
+
+test('Meal and beach guides are linked in context, and the meal comparison requests no payment',()=>{
+  for(const slug of ['cugra-plaji','yarim-pansiyon']){
+    assert(main.split('<!-- PLANNING:START -->')[0].includes('href="./'+slug+'/"'));
+    const guide=fs.readFileSync('dist/erdek-konaklama/index.html','utf8');
+    assert(guide.split('<article>')[1].split('</article>')[0].includes('href="../'+slug+'/"'));
+  }
+  const meals=fs.readFileSync('dist/yarim-pansiyon/index.html','utf8');
+  for(const code of ['bb','hb','ikisi'])assert(meals.includes('href="../rezervasyon/?paket='+code+'#stay-request"'));
+  assert(meals.includes('scope="row">Akşam yemeği</th><td>Hariç</td><td><strong>Dahil'));
+  assert(!meals.includes('₺'));
+  const coast=pages.find(p=>p.slug==='cugra-plaji');
+  const removed='assets/exterior/general-entrance-jolly-17.jpg';
+  const changed={...data,gallery:data.gallery.filter(p=>p.original!==removed)};
+  assert(!renderDetailPage(changed,coast,pages,mapsUrl,renditions).includes('general-entrance-jolly-17'));
+});
+
+test('Sitemap images are the originals of photographs actually rendered on that page',()=>{
+  const map=fs.readFileSync('dist/sitemap.xml','utf8');
+  for(const {url,file} of [...documents,{file:'dist/en/index.html',url:origin+'/en/'}]){
+    const block=map.split('<loc>'+url+'</loc>')[1].split('</url>')[0];
+    const html=fs.readFileSync(file,'utf8');
+    const list=[...block.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(m=>m[1]);
+    assert(list.length>0&&list.length===new Set(list).size);
+    for(const image of data.gallery){
+      const shown=html.includes('/'+image.src+'"')||html.includes('/'+image.src+' 960w');
+      assert.equal(list.includes(origin+'/'+image.original),shown,file+' '+image.src);
+    }
+  }
+});
+
+test('Routes from Erdek’s bus station and ferry pier share the hotel’s exact destination',()=>{
+  const html=fs.readFileSync('dist/konum-ulasim/index.html','utf8');
+  const routes=html.split('class="arrival-routes"')[1].split('</nav>')[0];
+  const links=[...routes.matchAll(/href="([^"]+)"/g)].map(m=>new URL(decode(m[1])));
+  assert.equal(links.length,2);
+  assert(new Set(links.map(l=>l.searchParams.get('origin'))).size===2);
+  for(const url of links){
+    assert.equal(url.origin,'https://www.google.com');
+    assert.equal(url.searchParams.get('destination'),new URL(directionsUrl(data,mapsUrl)).searchParams.get('destination'));
+    assert(url.searchParams.get('origin').includes('Erdek'));
+  }
+});

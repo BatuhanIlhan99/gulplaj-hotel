@@ -3,7 +3,7 @@
   "heroTitle": "Her sabah",
   "heroAccent": "denize uyanın.",
   "heroDescription": "Erdek’in Çuğra sahilinde, denize sıfır bir aile tatili.",
-  "metaDescription": "Erdek Çuğra sahilinde denize sıfır aile oteli. Tüm odalar deniz manzaralı, 0–6 yaş ücretsiz. Oda tercihinizi iletin, doğrudan Gülplaj Hotel’den teklif alın.",
+  "metaDescription": "Gülplaj Otel’in resmî sitesi. Erdek Çuğra sahilinde deniz manzaralı odalar, ücretsiz şezlong ve otopark. Oda kahvaltı veya yarım pansiyon için fiyat alın.",
   "aboutText": "Gülplaj’ın ilk yıllarında, Erdek sahilinde akşam olunca otelden caz sesleri yükselirdi. O günlerden bize kalan en güzel köşelerden biri de avlumuz.",
   "aboutSecond": "Odalarla restoran arasındaki bu gölgeli yolu bugün de çok seviyoruz. Denizden dönünce burada biraz soluklanın. Belki de gelecek yaz size “Yine hoş geldiniz!” diyeceğimiz yer tam burasıdır.",
   "roomTitle": "Deniz manzaralı standart oda",
@@ -54,6 +54,14 @@
     {
       "question": "Rezervasyonumu nasıl değiştirebilir veya iptal edebilirim?",
       "answer": "Rezervasyon numaranız ve tarihlerinizle bize ulaşın. İptal, değişiklik ve iade koşulları rezervasyon onayınızda yer alır."
+    },
+    {
+      "question": "Gülplaj Hotel’de otopark ücretli mi?",
+      "answer": "Konaklayan misafirlerimiz için otopark ücretsiz. Araçla giriş için yola çıkmadan resepsiyonumuzu arayabilirsiniz."
+    },
+    {
+      "question": "Odadan Çuğra Plajı’na nasıl ulaşırım?",
+      "answer": "Otelimizin önündeki sahil yürüyüş yolunu geçince kumsala ulaşırsınız. Plajdaki şezlong ve şemsiyelerimiz konaklayan misafirlerimize ücretsiz."
     }
   ],
   "gallery": [

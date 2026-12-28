@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-24",
+  "reviewedAt": "2026-12-28",
   "measurementStatus": "Revised intent map; performance is measured in authorized Search Console, not asserted in the public repository.",
   "groups": [
     {
@@ -10,7 +10,9 @@
         "gülplaj otel",
         "gülplaj hotel",
         "gülplaj otel erdek",
-        "gül plaj otel"
+        "gül plaj otel",
+        "erdek gülplaj otel",
+        "erdek gül plaj otel"
       ],
       "priority": "high"
     },
@@ -21,7 +23,7 @@
       "queries": [
         "erdek denize sıfır otel",
         "erdek sahil oteli",
-        "erdek yarım pansiyon otel"
+        "erdek aile oteli"
       ],
       "priority": "high"
     },
@@ -103,6 +105,28 @@
         "gülplaj hotel fotoğraflar",
         "gülplaj otel odaları fotoğraf",
         "gülplaj otel sahil"
+      ],
+      "priority": "high"
+    },
+    {
+      "id": "coast",
+      "target": "/cugra-plaji/",
+      "intent": "Kumsala ulaşımı ve otelde sunulan plaj olanaklarını kontrol etme",
+      "queries": [
+        "erdek çuğra plajı",
+        "çuğra sahili",
+        "erdek çuğra plajı otelleri"
+      ],
+      "priority": "high"
+    },
+    {
+      "id": "meals",
+      "target": "/yarim-pansiyon/",
+      "intent": "Öğünleri karşılaştırma ve aynı tarih için iki farklı teklif isteme",
+      "queries": [
+        "erdek yarım pansiyon otel",
+        "erdek oda kahvaltı",
+        "gülplaj otel yarım pansiyon"
       ],
       "priority": "high"
     }

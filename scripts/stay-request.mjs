@@ -18,7 +18,7 @@ export function stayRequest(data,phoneHref,lang='tr',terms='./rezervasyon/#kosul
     <div class="stay-fields" data-ages></div>
     <div class="stay-fields stay-options">
       <label>${t('Oda sayısı','Rooms')}<select name="rooms" aria-describedby="stay-room-error">${opt(1,10,1)}</select></label>
-      <label>${t('Yemek paketi','Meal plan')}<select name="meal"><option>${t('Karar vermedim','Not decided')}</option><option>${t('Oda Kahvaltı','Bed & breakfast')}</option><option>${t('Yarım Pansiyon','Half board')}</option></select></label>
+      <label>${t('Yemek paketi','Meal plan')}<select name="meal"><option>${t('Karar vermedim','Not decided')}</option><option>${t('Oda Kahvaltı','Bed & breakfast')}</option><option>${t('Yarım Pansiyon','Half board')}</option><option>${t('İkisini de sor','Compare both')}</option></select></label>
     </div>
     <div class="stay-warning" data-capacity hidden>
       <span id="stay-room-error" role="alert"></span>

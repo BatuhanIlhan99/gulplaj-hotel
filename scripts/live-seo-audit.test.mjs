@@ -18,6 +18,8 @@ function runAudit(mode){
       let body=fs.readFileSync(missing?'dist/404.html':file,'utf8');
       if(${JSON.stringify(mode)}==='malformed'&&url.pathname==='/')body=body.replace(/<script type="application\\/ld\\+json">[\\s\\S]*?<\\/script>/,'<script type="application/ld+json">{"@graph":{}}</script>');
       if(${JSON.stringify(mode)}==='content-error'&&url.pathname==='/site-content.json')body='{}';
+      if(${JSON.stringify(mode)}==='unnamed'&&url.pathname==='/en/')body=body.replace('"name":"Seafront Hotel in Erdek",','');
+      if(${JSON.stringify(mode)}==='unpaired'&&url.pathname==='/')body=body.replace('rel="alternate" hreflang="en"','rel="alternate"');
       return {status:missing?404:200,url:alias?canonical+'/':String(url),redirected:alias,headers:new Headers(),text:async()=>body};
     };
     await import('./scripts/audit-live-seo.mjs');
@@ -34,5 +36,13 @@ test('Live audit reports malformed server responses as failures without crashing
   for(const mode of ['malformed','content-error']){
     const {status,report}=runAudit(mode);assert.equal(status,1);assert(report.failed>0);
     assert(report.failures.some(f=>mode==='malformed'?f.name==='Hotel and page structured data resolve':f.name==='Published managed content is readable'));
+  }
+});
+
+test('English breadcrumb names and reciprocal language links are verified on the published HTML',()=>{
+  for(const [mode,scope,rule] of [['unnamed','/en/','Named breadcrumb'],['unpaired','/','Reciprocal alternate']]){
+    const {status,report}=runAudit(mode);
+    assert.equal(status,1);
+    assert(report.failures.some(f=>f.scope===scope&&f.name.startsWith(rule)));
   }
 });

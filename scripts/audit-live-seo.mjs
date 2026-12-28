@@ -49,6 +49,22 @@ await batch(paths,async route=>{
   }catch{}
   const hotel=graph?.find(item=>item['@type']==='Hotel');
   check(route,'Hotel and page structured data resolve',hotel&&graph?.some(item=>item['@type']==='WebPage'&&item.url===origin+route));
+  const webPage=graph?.find(item=>item['@type']==='WebPage');
+  if(route!=='/'){
+    const breadcrumb=graph?.find(item=>item['@type']==='BreadcrumbList');
+    const trail=breadcrumb?.itemListElement;
+    check(route,'Named breadcrumb path links to this canonical',Array.isArray(trail)&&trail.length===2&&
+      webPage?.breadcrumb?.['@id']===breadcrumb?.['@id']&&trail.every((step,i)=>step?.position===i+1&&
+      typeof step.name==='string'&&step.name.trim()&&step.item===origin+(i?route:'/')));
+  }
+  if(route==='/'||route==='/en/'){
+    const head=html.split('</head>')[0];
+    check(route,'Reciprocal alternate languages in head',['tr','en','x-default'].every(language=>
+      head.includes('<link rel="alternate" hreflang="'+language+'" href="'+origin+(language==='en'?'/en/':'/')+'">')));
+  }
+  check(route,'Hotel location matches the map destination',hotel?.geo?.['@type']==='GeoCoordinates'&&
+    Number.isFinite(hotel.geo.latitude)&&Number.isFinite(hotel.geo.longitude)&&
+    hotel.hasMap?.includes?.('!3d'+hotel.geo.latitude+'!4d'+hotel.geo.longitude+'!'));
   if(data&&hotel){
     check(route,'Phone matches published hotel content',hotel.telephone===phoneHref(data.phone).slice(4));
     check(route,'Address matches published hotel content',hotel.address?.streetAddress===data.address.split('\n')[0]);
