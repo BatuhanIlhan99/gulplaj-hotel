@@ -84,7 +84,18 @@
     get('[data-quote]').textContent=rows.join('\n');
   }
 
+  function preferences(){
+    const bed=field('bedding');
+    return [
+      bed.value && bed.selectedOptions[0].textContent,
+      field('balcony').checked && t('Balkonlu oda','Room with a balcony'),
+      field('cot').checked && t('Bebek yatağı','Baby cot')
+    ].filter(Boolean);
+  }
+
   function refresh(){
+    const choices=preferences().length;
+    get('[data-choice-count]').textContent=choices?'('+choices+')':'';
     validateDates();syncAges();validateRooms();
     const validDates=arrival.validity.valid&&departure.validity.valid;
     const hints=[];
@@ -109,7 +120,7 @@
     refresh();
   }
   function message(){
-    const child=childAges();
+    const child=childAges(),choices=preferences();
     return [
       t('Merhaba, Gülplaj Hotel’de aşağıdaki tarihler için uygun odaları ve fiyatları öğrenebilir miyim?','Hello, could you share available rooms and prices at Gülplaj Hotel for these dates?'),
       t('Giriş: ','Check-in: ')+date(arrival.value),
@@ -119,8 +130,9 @@
       t('Yetişkin: ','Adults: ')+adults.value,
       t('Çocuk: ','Children: ')+kids.value+(child.length?t(' | Yaşlar: ',' | Ages: ')+child.join(', '):''),
       ...(extraBeds()?[t('Ek yatak talebi: ','Extra beds requested: ')+extraBeds()]:[]),
+      ...(choices.length?[t('Müsaitse tercihlerim: ','If available, I would prefer: ')+choices.join(', ')]:[]),
       t('Paket: ','Meal plan: ')+meal.selectedOptions[0].textContent,
-      t('Gecelik fiyatı, indirimler dahil toplam tutarı, ödeme ve iptal koşullarını da paylaşır mısınız?','Please include nightly rates, the total after discounts, and payment and cancellation terms.'),
+      t('Pakete dahil öğünleri, gecelik fiyatı, indirimler dahil toplam tutarı, ödeme ve iptal koşullarını paylaşır mısınız?','Please include meals, nightly rates, the total after discounts, and payment and cancellation terms.'),
       t('Kaynak: Gülplaj Hotel web sitesi','Source: Gülplaj Hotel website')
     ].join('\n');
   }

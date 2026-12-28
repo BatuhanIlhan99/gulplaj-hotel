@@ -23,6 +23,19 @@ export function stayRequest(data,phoneHref,lang='tr'){
       <span id="stay-room-error" role="alert"></span>
       <button type="button" data-fix-rooms></button>
     </div>
+    <details class="stay-preferences">
+      <summary>${t('Oda tercihlerinizi ekleyin','Add room preferences')} <span data-choice-count></span></summary>
+      <label>${t('Yatak tercihi','Bed preference')}<select name="bedding">
+        <option value="">${t('Fark etmez','No preference')}</option>
+        <option value="double">${t('Çift kişilik yatak','Double bed')}</option>
+        <option value="twin">${t('İki ayrı yatak','Twin beds')}</option>
+      </select></label>
+      <div class="stay-checks">
+        <label><input type="checkbox" name="balcony">${t('Balkonlu oda','Room with a balcony')}</label>
+        <label><input type="checkbox" name="cot">${t('Bebek yatağı','Baby cot')}</label>
+      </div>
+      <p class="stay-note">${t('Tercihleriniz isteğe bağlıdır. Otel, müsaitliği size yazılı olarak bildirir.','Requests are optional and subject to availability. The hotel will confirm in writing.')}</p>
+    </details>
     <div class="stay-info" aria-live="polite"><p data-details></p><p data-quote></p></div>
     <p class="stay-note">${t('Bu bir fiyat talebidir. Rezervasyonunuz otelin yazılı onayıyla kesinleşir. Bilgileriniz sitede saklanmaz.','This is a quote request. Your booking requires written confirmation from the hotel. Your details are not stored on this site.')}</p>
     <button class="button" type="submit">${t('WhatsApp mesajını hazırla','Prepare WhatsApp message')}</button>

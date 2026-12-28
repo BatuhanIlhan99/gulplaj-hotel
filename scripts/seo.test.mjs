@@ -314,3 +314,20 @@ test('Quotes require complete confirmed dates, terms and exact child pricing',as
  assert.equal(rate([],[period],'2028-06-01'),null);
  assert.equal(rate([7],[{...period,extra:30001}]),null);
 });
+
+test('Direct contact has an on-page quote, room preferences and a visible availability note',()=>{
+ const home=fs.readFileSync('dist/index.html','utf8');
+ const hero=home.split('<div class="hero-content">')[1].split('<div class="hero-bottom">')[0];
+ assert.match(hero,/class="coast-perks"/);
+ assert.equal((hero.match(/<li>/g)||[]).length,4);
+ assert.match(hero,/href="#tarih-planla">Otelden teklif al/);
+ assert.equal((home.match(/class="direct-benefits"/g)||[]).length,1);
+ for(const path of ['dist/index.html','dist/rezervasyon/index.html','dist/en/index.html']){
+  const html=fs.readFileSync(path,'utf8');
+  const form=html.split('<form id="stay-request"')[1].split('</form>')[0];
+  assert.match(form,/name="bedding"/);
+  assert.match(form,/type="checkbox" name="balcony"/);
+  assert.match(form,/type="checkbox" name="cot"/);
+  assert.match(form,/müsaitliği size yazılı olarak bildirir|subject to availability/);
+ }
+});
