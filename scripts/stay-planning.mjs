@@ -10,7 +10,7 @@ export function dayAtGulplaj(data,renditions){
  const terrace=data.gallery.find(p=>p.src==='assets/previews/general/general-dining-21.jpg');
  const cards=[
    ['SABAH','Kahvaltıdan önce bir deniz','Havlunuzu omzunuza atın. Çuğra sahili otelin hemen önünde.',beach||data.gallery.find(p=>p.src===data.heroPhoto),'./konum-ulasim/','Sahile nasıl gelinir?'],
-   ['ÖĞLEN','Kitabınız kaçıncı sayfada kaldı?','Güneş tam tepedeyken avlunun gölgesinde kaldığınız yerden devam edin.',data.gallery.find(p=>p.src===data.storyPhoto),'./fotograflar/#photos-general','Avluyu fotoğraflarda görün'],
+   ['ÖĞLEN','Kitabınız kaçıncı sayfada kaldı?','Güneş tam tepedeyken avlunun gölgesinde kaldığınız yerden devam edin.',data.gallery.find(p=>p.src===data.storyPhoto),data.gallery.some(p=>p.category==='general')?'./fotograflar/#photos-general':'./fotograflar/','Avluyu fotoğraflarda görün'],
    ['AKŞAM','Sofrada biraz daha kalalım','Palmiyelerin arasından denizi seyrederken günün en güzel anını birbirinize anlatın.',terrace||data.gallery.find(p=>p.src===data.experiencePhoto),'./rezervasyon/?paket=hb','Yarım pansiyon fiyatı iste']
  ];
  return `<section id="gulplajda-bir-gun" class="gulplaj-day section-pad" aria-labelledby="gulplaj-day-title">

@@ -1,0 +1,60 @@
+/* The album index is also the contents list for the gallery. */
+.guide-photos-page .guide-hero{gap:clamp(2rem,5vw,5rem)}
+.guide-photos-page .guide-hero h1{font-size:clamp(2.2rem,4.2vw,4.4rem);margin:.9rem 0 1rem}
+.guide-photos-page .guide-hero figure img{aspect-ratio:1/1;max-height:38rem;object-position:center 58%;border-radius:.85rem}
+.guide-photos-page .guide-hero .guide-intro{max-width:46ch;margin-bottom:0}
+.album-index{margin-top:1.25rem;scroll-margin-top:1.5rem}
+.album-index p{font-size:.79rem;font-weight:600;letter-spacing:.065em;color:#37615c;margin:0 0 .6rem}
+.album-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;max-width:32rem}
+.album-choices a{display:flex;min-height:48px;align-items:center;justify-content:space-between;gap:.5rem;background:#edf2ec;border:1px solid #d4e3db;border-radius:.55rem;padding:.7rem .9rem;font-size:.95rem;font-weight:600;color:#113f3d;line-height:1.35}
+.album-choices a>span{font-size:.8rem;font-weight:500;font-variant-numeric:tabular-nums;color:#466860}
+.album-choices a>span::before{content:"";display:inline-block;width:10px;height:8px;vertical-align:1px;margin-right:.42rem;border:1px solid currentColor;border-radius:2px;box-shadow:-2px 2px 0 -1px #edf2ec,-2px 2px 0 0 currentColor}
+.album-choices a:hover,.album-choices a:focus-visible{background:#17483f;color:white}
+.album-choices a:is(:hover,:focus-visible)>span{color:#fff}
+.album-sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.album-guides{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin:.45rem 0 -.5rem}
+.album-guides a,.album-return,.album-link{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;color:#165549;font-size:.93rem;font-weight:600;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
+.album-guides a:hover,.album-link:hover,.album-return:hover{color:#102f3e;text-decoration-thickness:2px}
+.guide-photos-page .guide-section.album{margin:0 0 2.6rem;scroll-margin-top:.7rem;padding-top:2rem;border-top:1px solid #cbdbd3}
+.guide-photos-page .album-header{display:flex;align-items:end;justify-content:space-between;gap:1.5rem;margin-bottom:1.45rem}
+.guide-photos-page .album-header h2{margin-bottom:.6rem}
+.guide-photos-page .album-header p{max-width:64ch;line-height:1.65;font-size:1rem;margin:0}
+.album-link{flex:0 0 auto;max-width:24rem}
+.guide-photos-page .guide-photo-collection{gap:1.7rem 1.25rem}
+.guide-photos-page .guide-photo-collection figure{background:transparent}
+.guide-photos-page .guide-photo-collection a{display:block;position:relative;cursor:zoom-in;border-radius:.8rem}
+.guide-photos-page .guide-photo-collection img{border-radius:inherit;background:#e3e9e5}
+.guide-photos-page .guide-photo-collection a::after{content:"";position:absolute;right:.7rem;bottom:.7rem;width:2rem;height:2rem;border-radius:50%;background:linear-gradient(#fff,#fff) center/12px 1.5px no-repeat,linear-gradient(#fff,#fff) center/1.5px 12px no-repeat,#0c303dd9}
+.guide-photos-page .guide-photo-collection a:is(:hover,:focus-visible)::after{background-color:#145b50}
+.guide-photos-page .guide-photo-collection figcaption{padding:.8rem .2rem 0}
+.guide-photos-page .guide-photo-collection figcaption h3{font-size:clamp(1.08rem,1.55vw,1.4rem);line-height:1.3;overflow-wrap:anywhere}
+.album-return{margin:.75rem 0 0;font-weight:500;font-size:.85rem;color:#3f6057}
+@media(max-width:940px){
+ .guide-photos-page .album-header{display:block;margin-bottom:.8rem}
+ .album-link{margin-top:.25rem}
+}
+@media(max-width:760px){
+ .guide-photos-page .guide-hero{gap:0;margin:1rem auto 1.6rem;grid-template-columns:minmax(0,1fr)}
+ .guide-photos-page .guide-hero>div{display:contents}
+ .guide-photos-page .guide-hero figure{grid-area:1/1;position:relative;align-self:stretch;overflow:hidden;border-radius:.85rem;min-height:clamp(10rem,48vw,17rem)}
+ .guide-photos-page .guide-hero figure img{width:100%;height:100%;position:absolute;inset:0;max-height:none;object-position:center 52%}
+ .guide-photos-page .guide-hero figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0526387a,transparent 37%,#001c2e64 53%,#001b2be6 100%)}
+ .guide-photos-page .guide-hero figcaption{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .guide-photos-page .guide-hero .eyebrow,.guide-photos-page .guide-hero h1{grid-area:1/1;position:relative;z-index:1;color:white;text-shadow:0 1px 3px #002333a6}
+ .guide-photos-page .guide-hero .eyebrow{align-self:start;margin:1rem 1.1rem;font-size:.68rem;letter-spacing:.1em}
+ .guide-photos-page .guide-hero h1{align-self:end;margin:3.4rem 1.1rem 1rem;font-size:clamp(1.85rem,8.5vw,2.8rem);max-width:16ch;text-wrap:balance}
+ .guide-photos-page .guide-hero .guide-intro{margin:.9rem 0 0;font-size:.94rem;line-height:1.55}
+ .album-index{margin-top:.85rem}
+ .album-choices{max-width:none}
+ .album-choices a{font-size:.91rem;padding:.7rem;gap:.25rem}
+ .guide-photos-page .guide-section.album{padding-top:1.5rem;margin-bottom:1.6rem}
+ .guide-photos-page .guide-photo-collection{gap:1.4rem .85rem}
+ .album-guides a{font-size:.85rem}
+ .album-guides{gap:0 .9rem}
+ .guide-photos-page .album-header p{font-size:.97rem}
+}
+@media(max-width:355px){
+ .album-choices a{padding:.55rem .5rem;font-size:.85rem}
+ .album-guides{column-gap:.8rem}
+ .album-guides a{font-size:.8rem;gap:.24rem}
+}

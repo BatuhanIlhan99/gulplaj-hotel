@@ -27,7 +27,18 @@
   function renderFaq(){const items=draft.faq.map((item,index)=>{const card=document.createElement('div');card.className='editor-card faq-item';const title=document.createElement('h2');title.textContent='Soru '+(index+1);const fields=document.createElement('div');fields.className='fields';for(const label of [field('Soru',item.question,'question',200),field('Yanıt',item.answer,'answer',1800)]){label.className='wide';fields.append(label);}const actions=document.createElement('div');actions.className='faq-actions';const remove=document.createElement('button');remove.type='button';remove.className='remove-faq';remove.textContent='Soruyu kaldır';remove.disabled=draft.faq.length===1;remove.addEventListener('click',()=>{readForm();draft.faq.splice(index,1);renderFaq();state();});actions.append(remove);card.append(title,fields,actions);return card;});$('#faq-fields').replaceChildren(...items);$('#add-faq').disabled=draft.faq.length>=12;}
   $('#add-faq').addEventListener('click',()=>{readForm();if(draft.faq.length>=12)return;draft.faq.push({question:'',answer:''});renderFaq();state();$('#faq-fields').lastElementChild.querySelector('input').focus();});
   function photoUrl(photo){return uploads.get(photo.src)?.dataUrl||'../'+photo.src;}
+  function photoCategories(select){
+    for(const [key,name] of Object.entries(window.GulplajContent.categories)){
+      const option=document.createElement('option');
+      option.value=key;
+      option.textContent=name;
+      select.append(option);
+    }
+    return select;
+  }
   function renderPhotos(){
+    const uploadCategory=$('#upload-category');
+    if(!uploadCategory.options.length)photoCategories(uploadCategory);
     const slots=[['heroPhoto','Ana sayfa'],['roomPhoto','Oda tanıtımı'],['bookingPhoto','Plaj bölümü'],['storyPhoto','Otel tanıtımı'],['experiencePhoto','Restoran bölümü']].map(([key,title])=>{
       const card=document.createElement('div');card.className='photo-slot';const img=document.createElement('img');img.alt=title;const label=document.createElement('label');label.textContent=title;const select=document.createElement('select');select.name=key;select.setAttribute('aria-label',title);
       for(const photo of draft.gallery){const option=document.createElement('option');option.value=photo.src;option.textContent=photo.title;select.append(option);}select.value=draft[key];
@@ -36,10 +47,37 @@
     $('#photo-slots').replaceChildren(...slots);
     $('#photo-library').replaceChildren(...draft.gallery.map(photo=>{
       const figure=document.createElement('figure'),img=document.createElement('img'),caption=document.createElement('figcaption');img.src=photoUrl(photo);img.alt=photo.alt;img.loading='lazy';
-      const title=document.createElement('input');title.type='text';title.value=photo.title;title.required=true;title.maxLength=100;title.setAttribute('aria-label',photo.title+' fotoğraf başlığı');title.addEventListener('input',()=>{if(photo.alt===photo.title)photo.alt=title.value;photo.title=title.value;});
-      const category=document.createElement('select');category.setAttribute('aria-label',photo.title+' kategorisi');for(const [value,text] of Object.entries(window.GulplajContent.categories)){const option=document.createElement('option');option.value=value;option.textContent=text;category.append(option);}category.value=photo.category;category.addEventListener('change',()=>{photo.category=category.value;});
+      const titleLabel=document.createElement('label');
+      titleLabel.textContent='Fotoğraf başlığı';
+      const title=document.createElement('textarea');
+      title.rows=2;title.value=photo.title;title.required=true;title.maxLength=100;
+      title.dataset.photoTitle='';
+      titleLabel.append(title);
+      const altLabel=document.createElement('label');
+      altLabel.textContent='Görsel açıklaması';
+      const alt=document.createElement('textarea');
+      alt.value=photo.alt;alt.required=true;alt.maxLength=300;alt.rows=3;
+      alt.dataset.photoAlt='';alt.setAttribute('aria-describedby','photo-writing-tip');
+      altLabel.append(alt);
+      const categoryLabel=document.createElement('label');
+      categoryLabel.textContent='Galeri bölümü';
+      const category=photoCategories(document.createElement('select'));
+      category.value=photo.category;
+      category.addEventListener('change',()=>{photo.category=category.value;});
+      categoryLabel.append(category);
+      // Replace a new file's default name until the editor writes a separate description.
+      let usingFilename=uploads.has(photo.src)&&photo.alt===photo.title;
+      alt.addEventListener('input',()=>{usingFilename=false;photo.alt=alt.value;img.alt=alt.value;});
+      title.addEventListener('input',()=>{
+        if(usingFilename){photo.alt=title.value;alt.value=title.value;img.alt=title.value;}
+        photo.title=title.value;
+        for(const option of document.querySelectorAll('#photo-slots option')){
+          if(option.value===photo.src)option.textContent=photo.title;
+        }
+        remove.setAttribute('aria-label',photo.title+' fotoğrafını kaldır');
+      });
       const remove=document.createElement('button');remove.type='button';remove.className='remove-photo';remove.textContent='Galeriden kaldır';remove.setAttribute('aria-label',photo.title+' fotoğrafını kaldır');remove.addEventListener('click',()=>{readForm();if(draft.gallery.length===1){notify('Galeride en az bir fotoğraf kalmalıdır.',true);return;}removeTarget=photo.src;$('#remove-photo-description').textContent='“'+photo.title+'” kaldırılacak. Bu fotoğraf ana görsellerden biriyse yerine galerideki ilk fotoğraf seçilecek.';$('#remove-photo-dialog').showModal();});
-      caption.append(title,category,remove);if(uploads.has(photo.src)&&!uploads.get(photo.src).saved){const badge=document.createElement('small');badge.textContent='Yeni · Henüz yayımlanmadı';caption.append(badge);}figure.append(img,caption);return figure;
+      caption.append(titleLabel,altLabel,categoryLabel,remove);if(uploads.has(photo.src)&&!uploads.get(photo.src).saved){const badge=document.createElement('small');badge.textContent='Yeni · Henüz yayımlanmadı';caption.append(badge);}figure.append(img,caption);return figure;
     }));
     $('#photo-count').textContent=String(draft.gallery.length);$('#library-count').textContent=draft.gallery.length+' fotoğraf';
   }

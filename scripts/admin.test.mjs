@@ -50,6 +50,20 @@ const head='a'.repeat(40),treeSha='b'.repeat(40),blobSha='c'.repeat(40),commitSh
 const file={path:'assets/uploads/01234567-0123-4567-89ab-0123456789ab.webp',base64:btoa('RIFF0000WEBPtest')};
 const uploaded={src:file.path,original:file.path,title:'Yeni fotoğraf',alt:'Deniz',width:1600,height:1000,category:'exterior'};
 
+test('All editor albums map to one of four home previews without altering editorial order',()=>{
+  const photos=Object.keys(model.categories).map((category,i)=>{
+    const src='assets/uploads/'+String(i).padStart(36,'0')+'.webp';
+    return {...uploaded,src,original:src,category};
+  });
+  const validated=model.validate({...data,gallery:[...data.gallery,...photos]},catalog);
+  const albums=model.homeAlbums(validated.gallery);
+  assert.deepEqual(albums.map(a=>a.key),['rooms','bathrooms','general','exterior']);
+  assert.deepEqual(albums.flatMap(a=>a.photos.map(p=>p.src)).sort(),validated.gallery.map(p=>p.src).sort());
+  for(const [key,category] of [['general','dining'],['exterior','beach']]){
+    assert.deepEqual(albums.find(a=>a.key===key).photos,validated.gallery.filter(p=>[key,category].includes(p.category)));
+  }
+});
+
 test('Gallery validation accepts a raster upload, rejects duplicates, scripts and missing highlights',()=>{
   const content={...data,gallery:[...data.gallery,uploaded]};
   assert.equal(model.validate(content,catalog).gallery.length,data.gallery.length+1);

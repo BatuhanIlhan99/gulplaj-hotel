@@ -33,8 +33,8 @@
     for(const [key,selector] of [['heroPhoto','.hero-image'],['roomPhoto','.room-photo img'],['bookingPhoto','.reservation-photo img'],['storyPhoto','.story-photo img'],['experiencePhoto','.experience-photo img']]){
       const photo=d.gallery.find(p=>p.src===d[key]);const img=$(selector);img.src=imageUrl(photo.original);applyResolution(img,photo,key==='heroPhoto'?'100vw':key==='storyPhoto'?'(max-width: 800px) 90vw, 86vw':key==='bookingPhoto'?'100vw':'(max-width: 800px) 90vw, 50vw',images);img.alt=photo.alt;img.width=photo.width;img.height=photo.height;if(img.hasAttribute('data-original'))img.dataset.original=imageUrl(photo.original);
     }
-    for(const [category,label] of Object.entries(window.GulplajContent.categories)){
-      const photos=d.gallery.filter(p=>p.category===category),panel=$('#'+category+'-gallery');
+    for(const {key:category,photos} of window.GulplajContent.homeAlbums(d.gallery)){
+      const panel=$('#'+category+'-gallery');
       panel.replaceChildren(...photos.slice(0,3).map(photo=>{const figure=document.createElement('figure'),button=document.createElement('button'),img=document.createElement('img'),caption=document.createElement('figcaption');figure.className='photo-card';button.type='button';button.className='photo-open';button.setAttribute('aria-label',photo.title+': tam boy görüntüle');img.loading='lazy';img.src=imageUrl(photo.src);applyResolution(img,photo,'(max-width: 480px) 86vw, (max-width: 800px) 45vw, 28vw',images);img.dataset.original=imageUrl(photo.original);img.alt=photo.alt;img.width=photo.width;img.height=photo.height;img.decoding='async';caption.textContent=photo.title;button.append(img);figure.append(button,caption);return figure;}));
       if(!photos.length){const empty=document.createElement('p');empty.textContent='Bu kategoride henüz fotoğraf yok.';panel.append(empty);}
       $('#'+category+'-tab .gallery-count').textContent='('+photos.length+')';

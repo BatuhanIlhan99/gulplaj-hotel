@@ -20,6 +20,8 @@ function runAudit(mode){
       if(${JSON.stringify(mode)}==='content-error'&&url.pathname==='/site-content.json')body='{}';
       if(${JSON.stringify(mode)}==='unnamed'&&url.pathname==='/en/')body=body.replace('"name":"Seafront Hotel in Erdek",','');
       if(${JSON.stringify(mode)}==='unpaired'&&url.pathname==='/')body=body.replace('rel="alternate" hreflang="en"','rel="alternate"');
+      if(${JSON.stringify(mode)}==='incorrect-cover'&&url.pathname==='/')body=body.replace('"primaryImageOfPage":{','"primaryImageOfPage":{"url":"other"},"discard":{');
+      if(${JSON.stringify(mode)}==='missing-album'&&url.pathname==='/fotograflar/')body=body.replace('id="photos-','id="empty-');
       return {status:missing?404:200,url:alias?canonical+'/':String(url),redirected:alias,headers:new Headers(),text:async()=>body};
     };
     await import('./scripts/audit-live-seo.mjs');
@@ -44,5 +46,13 @@ test('English breadcrumb names and reciprocal language links are verified on the
     const {status,report}=runAudit(mode);
     assert.equal(status,1);
     assert(report.failures.some(f=>f.scope===scope&&f.name.startsWith(rule)));
+  }
+});
+
+test('Live checks detect stale social covers and missing gallery destinations',()=>{
+  for(const [mode,rule] of [['incorrect-cover','Primary image'],['missing-album','All active albums']]){
+    const {status,report}=runAudit(mode);
+    assert.equal(status,1);
+    assert(report.failures.some(f=>f.name.startsWith(rule)));
   }
 });

@@ -12,8 +12,7 @@ const image=(photo,sizes='(max-width: 480px) 86vw, (max-width: 800px) 45vw, 28vw
 let html=fs.readFileSync('dist/index.html','utf8');
 const start=html.indexOf('<div id="rooms-gallery"'),end=html.indexOf('\n    </section>',start);
 if(start<0||end<start)throw new Error('Gallery insertion points not found');
-const panels=Object.keys(model.categories).map(category=>{
-  const photos=content.gallery.filter(p=>p.category===category);
+const panels=model.homeAlbums(content.gallery).map(({key:category,photos})=>{
   html=html.replace(new RegExp(`(id="${category}-tab"[\\s\\S]*?<span class="gallery-count">)\\(\\d+\\)`),`$1(${photos.length})`);
   return `<div id="${category}-gallery" class="photo-grid gallery-panel" role="tabpanel" aria-labelledby="${category}-tab" tabindex="0"${category==='rooms'?'':' hidden'}>`+(photos.length?photos.slice(0,3).map(photo=>`<figure class="photo-card"><button class="photo-open" type="button" aria-label="${escape(photo.title)}: tam boy görüntüle">${image(photo)}</button><figcaption>${escape(photo.title)}</figcaption></figure>`).join(''):'<p>Bu kategoride henüz fotoğraf yok.</p>')+'</div>';
 }).join('');

@@ -243,7 +243,7 @@
       "title": "Kahvaltıya deniz manzarası da eşlik etsin.",
       "width": 4032,
       "height": 3024,
-      "category": "general"
+      "category": "dining"
     },
     {
       "src": "assets/previews/general/general-garden-jolly-25.jpg",
@@ -255,22 +255,13 @@
       "category": "general"
     },
     {
-      "src": "assets/previews/general/general-sea-view-23.jpg",
-      "original": "assets/general/general-sea-view-23.jpg",
-      "alt": "Terasın önündeki çam dallarının arasından görünen Çuğra sahili ve Marmara Denizi.",
-      "title": "Çamların arasından Çuğra’ya şöyle bir bakın.",
-      "width": 2048,
-      "height": 1365,
-      "category": "general"
-    },
-    {
       "src": "assets/previews/general/general-restaurant-22.jpg",
       "original": "assets/general/general-restaurant-22.jpg",
       "alt": "Restoranın gölgeli terasında beyaz örtülü masalar, palmiyeler ve deniz.",
       "title": "Çayınızı tazeleyelim mi? Bu manzarada biraz daha oturun.",
       "width": 2048,
       "height": 1365,
-      "category": "general"
+      "category": "dining"
     },
     {
       "src": "assets/previews/general/general-dining-21.jpg",
@@ -279,7 +270,7 @@
       "title": "Akşam sofranız hazır. Karşınızda Marmara.",
       "width": 2048,
       "height": 1365,
-      "category": "general"
+      "category": "dining"
     },
     {
       "src": "assets/previews/general/general-courtyard-24.jpg",
@@ -324,7 +315,7 @@
       "title": "Havlunuzu alın, şezlong ve şemsiye bizden.",
       "width": 4032,
       "height": 3024,
-      "category": "exterior"
+      "category": "beach"
     },
     {
       "src": "assets/previews/exterior/general-exterior-jolly-14.jpg",
@@ -342,7 +333,16 @@
       "title": "Bir kez daha yüzelim mi?",
       "width": 4032,
       "height": 3024,
-      "category": "exterior"
+      "category": "beach"
+    },
+    {
+      "src": "assets/previews/general/general-sea-view-23.jpg",
+      "original": "assets/general/general-sea-view-23.jpg",
+      "alt": "Terasın önündeki çam dallarının arasından görünen Çuğra sahili ve Marmara Denizi.",
+      "title": "Çamların arasından Çuğra’ya şöyle bir bakın.",
+      "width": 2048,
+      "height": 1365,
+      "category": "beach"
     },
     {
       "src": "assets/previews/exterior/general-entrance-jolly-17.jpg",

@@ -3,7 +3,14 @@
   'use strict';
   const limits={heroTitle:100,heroAccent:100,heroDescription:400,metaDescription:300,aboutText:1500,aboutSecond:1500,roomTitle:120,roomDescription:1000,phone:30,phone2:30,address:250,bookingTitle:100,bookingAccent:100,bookingIntro:350};
   const photoKeys=['heroPhoto','roomPhoto','bookingPhoto','storyPhoto','experiencePhoto'];
-  const categories={rooms:'Odalar & balkonlar',bathrooms:'Banyolar',general:'Ortak alanlar',exterior:'Dış cephe & sahil'};
+  const categories={rooms:'Odalar ve balkonlar',beach:'Plaj ve sahil',dining:'Restoran',general:'Avlu ve ortak alanlar',bathrooms:'Banyolar',exterior:'Otel girişi ve dış cephe'};
+  // The home page keeps four short previews. Full albums use the editor's categories.
+  const homeSections={rooms:['rooms'],bathrooms:['bathrooms'],general:['general','dining'],exterior:['exterior','beach']};
+  function homeAlbums(photos){
+    return Object.entries(homeSections).map(([key,keys])=>({
+      key,photos:photos.filter(p=>keys.includes(p.category))
+    }));
+  }
   const uploadPath=/^assets\/uploads\/[a-f0-9-]{36}\.webp$/;
   function gallery(data,catalog){
     const items=data.gallery||catalog.map(p=>({...p,category:p.src.split('/')[2]}));
@@ -42,7 +49,7 @@
     });
     return clean;
   }
-  const api={validate,gallery,limits,photoKeys,categories,uploadPath};
+  const api={validate,gallery,limits,photoKeys,categories,homeAlbums,uploadPath};
   if(typeof module==='object'&&module.exports) module.exports=api;
   else root.GulplajContent=Object.freeze(api);
 })(typeof window==='undefined'?globalThis:window);

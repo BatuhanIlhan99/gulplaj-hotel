@@ -11,8 +11,15 @@ export function guidePhotos(data,sectionId){
 const quote=(plan,caption)=>`<a href="../rezervasyon/?paket=${plan}#stay-request">${caption} <span aria-hidden="true">↗</span></a>`;
 export function guideDetail(data,sectionId,renderPhoto,directions){
   const photos=guidePhotos(data,sectionId);
+  const seeAlbum=(key,label)=>data.gallery.some(p=>p.category===key)?
+    '<a class="guide-directions" href="../fotograflar/#photos-'+key+'">'+label+' <span aria-hidden="true">↗</span></a>':'';
   const album=photos.length?`<div class="coast-album coast-album-${photos.length}">${photos.map(renderPhoto).join('')}</div>`:'';
   switch(sectionId){
+    case 'oda-secimi':return seeAlbum('rooms','Odaları ve balkonları fotoğraflarda görün');
+    case 'oda-olanaklari':return seeAlbum('bathrooms','Banyo fotoğraflarını inceleyin');
+    case 'plaj-olanaklari':return seeAlbum('beach','Çuğra Plajı fotoğraflarını açın');
+    case 'aksam-plani':return album+seeAlbum('dining','Restoranın deniz manzarasını görün');
+    case 'varis-plani':return seeAlbum('exterior','Otel girişini fotoğraflarda görün');
     case 'otogar-ve-liman': {
       // Origin addresses are listed by BTT on the terminals page linked below the guide.
       const stations=[

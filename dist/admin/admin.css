@@ -5,3 +5,15 @@
 @media(prefers-reduced-motion:no-preference){button,a{transition:background .15s}}
 
 .upload-card{margin-top:24px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:end}.upload-card>div{grid-column:1/-1}.upload-card p{font-size:12px;color:var(--muted);line-height:1.8;margin-top:10px}.upload-card #upload-status{grid-column:1/-1}.photo-library figcaption{padding:10px}.photo-library input,.photo-library select{font-size:12px;margin-top:0;margin-bottom:8px;min-height:44px;padding:9px}.remove-photo{display:block;min-height:44px;width:100%;background:#fff2ef;border-radius:6px;color:#943b35;font-size:12px;padding:10px}.photo-library figcaption small{display:block;margin-top:7px;color:var(--green)}@media(max-width:760px){.upload-card{grid-template-columns:1fr}.upload-card>div{grid-column:auto}.upload-card #upload-status{grid-column:auto}.section-title{flex-wrap:wrap}}
+.photo-writing-tip{max-width:74ch;color:#415d5b;font-size:.93rem;line-height:1.55;margin:0 0 1.2rem}
+.photo-library{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));align-items:start}
+.photo-library figure{min-width:0}
+.photo-library img{height:auto;aspect-ratio:16/9;object-fit:cover}
+.photo-library label{display:block;font-size:.82rem;line-height:1.4;letter-spacing:0;text-transform:none;font-weight:600}
+.photo-library :is(textarea,input,select){font:400 .91rem/1.45 var(--sans,system-ui);margin:5px 0 12px;min-height:44px;padding:10px}
+.photo-library textarea{min-height:5.6rem;resize:vertical}
+.photo-library textarea[data-photo-title]{min-height:4.2rem}
+@supports (field-sizing:content){
+ .photo-library textarea{field-sizing:content}
+}
+@media(max-width:700px){.photo-library :is(textarea,input,select){font-size:1rem}}

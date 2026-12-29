@@ -1,4 +1,5 @@
 import {guideDetail,guideAction} from './guide-details.mjs';
+import {albumIds,albumIndex,galleryGroups,renderAlbums} from './photo-albums.mjs';
 import {familyPlans,familyRates} from './family-plans.mjs';
 import {photoViewerScript,photoViewerMarkup} from './photo-viewer.mjs';
 import {musicHead,musicPlayer,musicCredit} from './site-music.mjs';
@@ -57,8 +58,7 @@ export function directionsUrl(data, mapsUrl) {
 
 export const hotelEmailLink = () => `<a class="hotel-email" href="mailto:${hotelEmail}">${hotelEmail}</a>`;
 const sourceHosts=new Set(['balikesir.ktb.gov.tr','www.kulturportali.gov.tr','www.balikesirulasim.com.tr']);
-const photoCategories={rooms:'Odalar ve balkonlar',bathrooms:'Banyolar',general:'Avlu ve ortak alanlar',exterior:'Dış cephe ve sahil'};
-export const galleryGroups=data=>Object.entries(photoCategories).map(([key,label])=>({key,label,photos:data.gallery.filter(p=>p.category===key)})).filter(group=>group.photos.length);
+export {galleryGroups};
 export function validateSeoPages(pages,photoKeys){
   if(!Array.isArray(pages)||!pages.length)throw Error('Missing information pages');
   const slugs=new Set();
@@ -71,7 +71,7 @@ export function validateSeoPages(pages,photoKeys){
   for(const page of pages){
     for(const key of ['title','description','heading','intro','label','eyebrow'])if(!text(page[key]))throw Error('Missing page field: '+key);
     if(!photoKeys.includes(page.photoKey)||!Array.isArray(page.sections)||!page.sections.length)throw Error('Invalid detail page');
-    const ids=new Set(['icerik','page-contents','contact','room-gallery','guest-questions','official-sources','room-summary',...Object.keys(photoCategories).map(key=>'photos-'+key)]);
+    const ids=new Set(['icerik','page-contents','contact','room-gallery','guest-questions','official-sources','room-summary',...albumIds]);
     for(const section of page.sections){
       if(!/^[a-z]+(?:-[a-z]+)*$/.test(section.id)||ids.has(section.id))throw Error('Invalid or duplicate section ID');
       ids.add(section.id);
@@ -128,12 +128,12 @@ export function renderStaticContent(html,data){
 
 export function faqHtml(data){return data.faq.map(item=>`<details name="guest-faq"><summary>${escapeHtml(item.question)}</summary><p>${escapeHtml(item.answer)}</p></details>`).join('');}
 
-export function structuredData(data,page,mapsUrl){
+export function structuredData(data,page,mapsUrl,cover){
   const pin=hotelPin(mapsUrl);
   const english=page?.slug==='en';
   if(page&&!page.label?.trim())throw Error('Missing breadcrumb name for '+page.slug);
   const amenities=english?['Air conditioning','Private bathroom','Restaurant','Wi-Fi in common areas','Free guest parking','Free beach loungers and umbrellas']:['Klima','Özel banyo','Restoran','Ortak alanlarda Wi-Fi','Ücretsiz misafir otoparkı','Misafirlere ücretsiz şezlong ve şemsiye'];
-  const photo=imageFor(data,page?.photoKey||'heroPhoto');
+  const photo=cover||imageFor(data,page?.photoKey||'heroPhoto');
   const url=page?absolute(page.slug+'/'):origin+'/';
   const graph=[{
     '@type':'Hotel','@id':origin+'/#hotel',name:'Gülplaj Hotel',alternateName:'Gülplaj Otel',url:origin+'/',
@@ -147,17 +147,17 @@ export function structuredData(data,page,mapsUrl){
     checkinTime:data.checkIn+':00',checkoutTime:data.checkOut+':00',hasMap:mapsUrl,
     amenityFeature:amenities.map(name=>({'@type':'LocationFeatureSpecification',name,value:true}))
   },{'@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:'Gülplaj Hotel',alternateName:['Gülplaj Otel','Gulplaj Hotel'],inLanguage:['tr-TR','en'],publisher:{'@id':origin+'/#hotel'}},
-  {'@type':'WebPage','@id':url+'#webpage',url,name:page?.title||homeTitle,description:page?.description||data.metaDescription,inLanguage:english?'en':'tr-TR',isPartOf:{'@id':origin+'/#website'},about:{'@id':origin+'/#hotel'},primaryImageOfPage:{'@type':'ImageObject',url:absolute(photo.original),width:photo.width,height:photo.height},...(page?{breadcrumb:{'@id':url+'#breadcrumb'}}:{mainEntity:{'@id':origin+'/#hotel'}})}];
+  {'@type':'WebPage','@id':url+'#webpage',url,name:page?.title||homeTitle,description:page?.description||data.metaDescription,inLanguage:english?'en':'tr-TR',isPartOf:{'@id':origin+'/#website'},about:{'@id':origin+'/#hotel'},primaryImageOfPage:{'@type':'ImageObject',url:absolute(photo.original),contentUrl:absolute(photo.original),thumbnailUrl:absolute(photo.src),description:page?.photoAlt||photo.alt,width:photo.width,height:photo.height},...(page?{breadcrumb:{'@id':url+'#breadcrumb'}}:{mainEntity:{'@id':origin+'/#hotel'}})}];
   if(page)graph.push({'@type':'BreadcrumbList','@id':url+'#breadcrumb',itemListElement:[{'@type':'ListItem',position:1,name:english?'Home':'Ana sayfa',item:origin+'/'},{'@type':'ListItem',position:2,name:page.label,item:url}]});
   if(page?.slug==='fotograflar')graph.find(item=>item['@type']==='WebPage').mainEntity={
     '@type':'ItemList',name:'Gülplaj Hotel fotoğrafları',numberOfItems:data.gallery.length,
-    itemListElement:galleryGroups(data).flatMap(group=>group.photos).map((p,index)=>({'@type':'ListItem',position:index+1,item:{'@type':'ImageObject',contentUrl:absolute(p.original),name:p.title,caption:p.alt,width:p.width,height:p.height}}))
+    itemListElement:galleryGroups(data).flatMap(group=>group.photos).map((p,index)=>({'@type':'ListItem',position:index+1,item:{'@type':'ImageObject',contentUrl:absolute(p.original),thumbnailUrl:absolute(p.src),name:p.title,caption:p.title,description:p.alt,width:p.width,height:p.height}}))
   };
   return {'@context':'https://schema.org','@graph':graph};
 }
 
-export function metadata(data,page,mapsUrl){
-  const e=escapeHtml,url=page?absolute(page.slug+'/'):origin+'/',title=page?.title||homeTitle,description=page?.description||data.metaDescription,photo=imageFor(data,page?.photoKey||'heroPhoto');
+export function metadata(data,page,mapsUrl,cover){
+  const e=escapeHtml,url=page?absolute(page.slug+'/'):origin+'/',title=page?.title||homeTitle,description=page?.description||data.metaDescription,photo=cover||imageFor(data,page?.photoKey||'heroPhoto');
   return `<title>${e(title)}</title>
   <meta name="description" content="${e(description)}">
   <link rel="canonical" href="${url}">${!page || page.slug==='en'?`
@@ -173,15 +173,18 @@ export function metadata(data,page,mapsUrl){
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${e(title)}">
   <meta name="twitter:description" content="${e(description)}"><meta name="twitter:image" content="${e(absolute(photo.original))}">
   <meta name="twitter:image:alt" content="${e(page?.photoAlt||photo.alt)}">
-  <script type="application/ld+json">${jsonForHtml(structuredData(data,page,mapsUrl))}</script>`;
+  <script type="application/ld+json">${jsonForHtml(structuredData(data,page,mapsUrl,photo))}</script>`;
 }
 
 export function applyMetadata(html,data,mapsUrl){
+  // The balcony tour can start in a different room from the default hotel image.
+  const frame=html.match(/<img\b[^>]*class="hero-image"[^>]*\bdata-original="\.\/([^"]+)"/)?.[1];
+  const visibleCover=data.gallery.find(p=>p.original===frame);
   html=html.replace(/\s*<!-- SEO:START -->[\s\S]*?<!-- SEO:END -->/g,'')
     .replace(/\s*<title>[\s\S]*?<\/title>/g,'').replace(/\s*<meta name="description"[^>]*>/g,'');
   if(!html.includes('</head>'))throw Error('Missing document head');
   // A function replacement keeps editor text such as $&, $` and $' literal.
-  return html.replace('</head>',()=> '  <!-- SEO:START -->\n  '+metadata(data,null,mapsUrl)+'\n  <!-- SEO:END -->\n</head>');
+  return html.replace('</head>',()=> '  <!-- SEO:START -->\n  '+metadata(data,null,mapsUrl,visibleCover)+'\n  <!-- SEO:END -->\n</head>');
 }
 
 export function imageHtml(photo,prefix,renditions,{hero=false,sizes='(max-width:760px) 92vw, 60vw'}={}){
@@ -205,18 +208,19 @@ export function renderDetailPage(data,page,pages,mapsUrl,renditions){
   const contact=page.slug==='konum-ulasim'?`<section id="contact" class="guide-section guide-contact"><h2>Gülplaj Hotel iletişim bilgileri</h2><address><strong>Gülplaj Hotel</strong><p>${e(data.address).replace(/\n/g,'<br>')}</p><div class="contact-numbers">${phoneLinks(data)}</div>${hotelEmailLink()}</address><a class="button" href="${e(directionsUrl(data,mapsUrl))}" target="_blank" rel="noopener noreferrer">Haritada yol tarifi alın ↗</a></section>`:'';
   const sources=page.sources?`<section id="official-sources" class="guide-section guide-sources"><h2>Resmî kaynaklar ve güncel bilgiler</h2><ul>${page.sources.map(s=>`<li><a href="${e(s.url)}" target="_blank" rel="noopener noreferrer">${e(s.label)} ↗</a></li>`).join('')}</ul></section>`:'';
   const groups=page.slug==='fotograflar'?galleryGroups(data):[];
-  const photoGallery=groups.map(group=>`<section id="photos-${group.key}" class="guide-section"><h2>${e(group.label)}</h2><div class="guide-photo-collection" data-photo-gallery>${group.photos.map(p=>`<figure><a href="../${e(p.original)}" data-photo-open aria-haspopup="dialog" aria-label="${e(p.title)}: fotoğrafı büyüt">${imageHtml(p,'../',renditions,{sizes:'(max-width:600px) 92vw, (max-width:1000px) 44vw, 28vw'})}</a><figcaption><h3>${e(p.title)}</h3></figcaption></figure>`).join('')}</div></section>`).join('');
-  const contents=[...(contact?[{id:'contact',label:'Adres, telefon ve yol tarifi'}]:[]),...(roomSummary?[{id:'room-summary',label:'Standart oda ve kişi kapasitesi'}]:[]),...(faq?[{id:'guest-questions',label:'Konaklama soruları ve yanıtları'}]:[]),...groups.map(g=>({id:'photos-'+g.key,label:g.label+' · '+g.photos.length+' fotoğraf'})),...orderedSections.map(s=>({id:s.id,label:s.heading})),...(roomExtras?[{id:'room-gallery',label:'Gerçek oda fotoğrafları'}]:[]),...(sources?[{id:'official-sources',label:'Resmî kaynaklar'}]:[])];
-  const contentsNav=`<nav id="page-contents" class="guide-contents" aria-label="Bu sayfada"><p class="eyebrow">BU SAYFADA</p><ul>${contents.map(item=>`<li><a href="#${item.id}">${e(item.label)}</a></li>`).join('')}</ul></nav>`;
+  const photoGallery=renderAlbums(groups,p=>imageHtml(p,'../',renditions,{sizes:'(max-width:600px) 90vw, (max-width:1000px) 44vw, 360px'}),e);
+  const contents=[...(contact?[{id:'contact',label:'Adres, telefon ve yol tarifi'}]:[]),...(roomSummary?[{id:'room-summary',label:'Standart oda ve kişi kapasitesi'}]:[]),...(faq?[{id:'guest-questions',label:'Konaklama soruları ve yanıtları'}]:[]),...orderedSections.map(s=>({id:s.id,label:s.heading})),...(roomExtras?[{id:'room-gallery',label:'Gerçek oda fotoğrafları'}]:[]),...(sources?[{id:'official-sources',label:'Resmî kaynaklar'}]:[])];
+  const galleryIndex=groups.length?albumIndex(groups,page.sections,e):'';
+  const contentsNav=galleryIndex?'':`<nav id="page-contents" class="guide-contents" aria-label="Bu sayfada"><p class="eyebrow">BU SAYFADA</p><ul>${contents.map(item=>`<li><a href="#${item.id}">${e(item.label)}</a></li>`).join('')}</ul></nav>`;
   return `<!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="${policy}"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#143b4a">
 ${metadata(data,page,mapsUrl)}
-<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../styles.css?v=brand-2"><link rel="stylesheet" href="../seo-pages.css?v=9"><link rel="stylesheet" href="../booking-section.css?v=phone-5">${metricsHead('../')}${guestAssistantHead('../')}${roomExtras||groups.length?photoViewerScript('../'):''}${hasMusic?musicHead('../'):''}${roomSummary?'<link rel="stylesheet" href="../aile.css?v=1">':''}</head>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../styles.css?v=brand-2"><link rel="stylesheet" href="../seo-pages.css?v=9">${groups.length?'<link rel="stylesheet" href="../albums.css?v=1">':''}<link rel="stylesheet" href="../booking-section.css?v=phone-5">${metricsHead('../')}${guestAssistantHead('../')}${roomExtras||groups.length?photoViewerScript('../'):''}${hasMusic?musicHead('../'):''}${roomSummary?'<link rel="stylesheet" href="../aile.css?v=1">':''}</head>
 <body class="guide-body${roomSummary?' rooms-page':''}${groups.length?' guide-photos-page':''}"><a class="skip-link" href="#icerik">İçeriğe geç</a>
 <header class="guide-header"><a class="wordmark" href="../" aria-label="Gülplaj Hotel ana sayfa"><img class="brand-logo" src="../assets/gulplaj-logo.svg" width="367" height="354" alt="Gülplaj Hotel" decoding="async"></a><nav aria-label="Ana menü">${sectionNav}</nav><a class="button" href="../rezervasyon/">Teklif al</a></header>
 <main id="icerik"><nav class="guide-breadcrumb" aria-label="İçerik yolu"><a href="../">Ana sayfa</a><span aria-hidden="true">/</span><span aria-current="page">${e(page.label)}</span></nav>
-<section class="guide-hero"><div><p class="eyebrow">${e(page.eyebrow)}</p><h1>${e(page.heading)}</h1><p class="guide-intro">${e(page.intro)}</p>${guideAction(page.slug)}${roomSummary?'<a class="family-jump" href="#cocukla-konaklama">Ailem için oda seçeyim ↓</a><a class="family-jump" href="#room-gallery">Oda fotoğrafları ↓</a>':''}${tourismCertificateMarkup()}</div><figure>${imageHtml(photo,'../',renditions,{hero:true})}<figcaption>${e(photo.title)}</figcaption></figure></section>
+<section class="guide-hero"><div><p class="eyebrow">${e(page.eyebrow)}</p><h1>${e(page.heading)}</h1><p class="guide-intro">${e(page.intro)}</p>${galleryIndex||guideAction(page.slug)}${roomSummary?'<a class="family-jump" href="#cocukla-konaklama">Ailem için oda seçeyim ↓</a><a class="family-jump" href="#room-gallery">Oda fotoğrafları ↓</a>':''}${tourismCertificateMarkup()}</div><figure>${imageHtml(photo,'../',renditions,{hero:true})}<figcaption>${e(photo.title)}</figcaption></figure></section>
 <div class="guide-layout"><article>${roomSummary?'<details class="room-index-nav"><summary>Oda bilgileri ve fotoğraflar</summary>'+contentsNav+'</details>':['cugra-plaji','yarim-pansiyon','erdek-konaklama'].includes(page.slug)?'<details class="guide-jump"><summary>Bu sayfada</summary>'+contentsNav+'</details>':contentsNav}${contact}${roomSummary}${faq}${photoGallery}${sections}${roomExtras}${sources}</article><aside class="guide-aside"><p class="eyebrow">KONAKLAMANIZI PLANLAYIN</p><h2>Erdek’te görüşmek üzere.</h2><p>Giriş: <strong>${e(data.checkIn)}</strong><br>Çıkış: <strong>${e(data.checkOut)}</strong></p><p>Konaklama tarihlerinize göre fiyat ve müsaitlik sorun.</p><a class="button" href="../rezervasyon/">Fiyat ve müsaitlik sor</a><div class="contact-numbers">${phoneLinks(data)}</div></aside></div>
 <nav class="guide-related" aria-label="Diğer konaklama bilgileri"><h2>Tatilinizin diğer ayrıntıları</h2>${nav}</nav></main>
 <footer class="guide-footer"><a class="wordmark" href="../"><img class="brand-logo" src="../assets/gulplaj-logo.svg" width="367" height="354" alt="Gülplaj Hotel" decoding="async"></a><div><p>${e(data.address).replace(/\n/g,'<br>')}</p><div class="contact-numbers">${phoneLinks(data)}</div>${hotelEmailLink()}<a class="official-social" href="${instagram}" target="_blank" rel="noopener noreferrer">Instagram · @gulplajotel ↗</a></div><div><a href="../rezervasyon/">Konaklamanızı planlayın ↗</a><br><a href="../gizlilik/">Gizlilik ve ölçüm</a>${hasMusic?`<p>${musicCredit}</p>`:''}</div></footer>

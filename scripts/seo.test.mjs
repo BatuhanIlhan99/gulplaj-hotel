@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import {origin,homeTitle,escapeHtml,renderStaticContent,structuredData,metadata,renderDetailPage,applyMetadata,validateSeoPages,directionsUrl} from './seo-core.mjs';
+import {origin,homeTitle,escapeHtml,renderStaticContent,structuredData,metadata,renderDetailPage,applyMetadata,validateSeoPages,directionsUrl,galleryGroups} from './seo-core.mjs';
 const read=file=>JSON.parse(fs.readFileSync(file,'utf8'));
 const data=read('dist/site-content.json'),pages=read('content/seo-pages.json'),renditions=read('dist/photo-renditions.json'),mapsUrl=read('dist/reviews.json').sourceUrl;
 const main=fs.readFileSync('dist/index.html','utf8');
@@ -135,7 +135,10 @@ test('Photo page renders every managed image with caption, original link and mat
     assert(figure.includes('<h3>'+escapeHtml(photo.title)+'</h3>'));
     assert(figure.includes('alt="'+escapeHtml(photo.alt)+'"'));
     assert(figure.includes('loading="lazy"'));assert(!figure.includes(' hidden'));
-    assert.equal(byUrl.get(origin+'/'+photo.original).caption,photo.alt);
+    const item=byUrl.get(origin+'/'+photo.original);
+    assert.equal(item.caption,photo.title);
+    assert.equal(item.description,photo.alt);
+    assert.equal(item.thumbnailUrl,origin+'/'+photo.src);
   }
   const xml=fs.readFileSync('dist/sitemap.xml','utf8');
   const entry=xml.match(/<url><loc>https:\/\/www\.gulplajhotel\.com\/fotograflar\/<\/loc>[\s\S]*?<\/url>/)?.[0];assert(entry);
@@ -154,8 +157,45 @@ test('Managed photo removal and edited captions update the photo page and schema
   for(const p of removed)assert(!html.includes(p.original));
   assert(html.includes(escapeHtml(gallery[0].title)));assert(!html.includes(gallery[0].title));
   const graph=blocks(html)[0]['@graph'];const list=graph.find(item=>item['@type']==='WebPage').mainEntity;
-  assert.equal(list.numberOfItems,gallery.length);assert.equal(list.itemListElement[0].item.caption,gallery[0].alt);
+  assert.equal(list.numberOfItems,gallery.length);
+  const edited=list.itemListElement.find(({item})=>item.contentUrl===origin+'/'+gallery[0].original).item;
+  assert.equal(edited.caption,gallery[0].title);assert.equal(edited.description,gallery[0].alt);
   assert.deepEqual(graph.find(item=>item['@type']==='WebSite').alternateName,['Gülplaj Otel','Gulplaj Hotel']);
+});
+
+test('Visible homepage cover, image description and both preview tags follow the first frame or a custom cover',()=>{
+  for(const photo of [data.gallery.find(p=>p.src===data.storyPhoto),data.gallery.find(p=>p.src===data.heroPhoto)]){
+    const frame=main.replace(/(<img class="hero-image"[^>]*data-original="\.\/)[^"]+/,(_,prefix)=>prefix+photo.original);
+    const html=applyMetadata(frame,data,mapsUrl);
+    const primary=blocks(html)[0]['@graph'].find(i=>i['@type']==='WebPage').primaryImageOfPage;
+    assert.equal(primary.url,origin+'/'+photo.original);assert.equal(primary.description,photo.alt);
+    for(const key of ['property="og:image"','name="twitter:image"'])assert(html.includes(key+' content="'+primary.url+'"'));
+  }
+});
+
+test('Every managed category can be reached without JavaScript, follows the photo order and hides empty links',()=>{
+  const galleryPage=pages.find(p=>p.slug==='fotograflar');
+  const albums=galleryGroups(data);
+  const galleryHtml=renderDetailPage(data,galleryPage,pages,mapsUrl,renditions);
+  const list=blocks(galleryHtml)[0]['@graph'].find(i=>i['@type']==='WebPage').mainEntity;
+  assert.deepEqual(albums.flatMap(a=>a.photos.map(p=>origin+'/'+p.original)),list.itemListElement.map(i=>i.item.contentUrl));
+  assert.equal(albums.flatMap(a=>a.photos).length,data.gallery.length);
+  for(const album of albums){
+    const anchor='photos-'+album.key;
+    assert(galleryHtml.includes('href="#'+anchor+'"'));
+    assert(galleryHtml.includes('id="'+anchor+'"'));
+    const remaining=data.gallery.filter(p=>p.category!==album.key);
+    if(!remaining.length)continue;
+    const changed={...data,gallery:remaining};
+    for(const key of ['roomPhoto','heroPhoto','experiencePhoto','storyPhoto','bookingPhoto']){
+      if(!remaining.some(p=>p.src===changed[key]))changed[key]=remaining[0].src;
+    }
+    for(const page of pages){
+      const html=renderDetailPage(changed,page,pages,mapsUrl,renditions);
+      assert(!html.includes('#'+anchor+'"'),page.slug+' links to a removed album');
+      assert(!html.includes('id="'+anchor+'"'));
+    }
+  }
 });
 
 test('Admin updates reach static HTML, schema and detail pages without JavaScript',()=>{

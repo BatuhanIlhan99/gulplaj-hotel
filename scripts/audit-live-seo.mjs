@@ -50,6 +50,15 @@ await batch(paths,async route=>{
   const hotel=graph?.find(item=>item['@type']==='Hotel');
   check(route,'Hotel and page structured data resolve',hotel&&graph?.some(item=>item['@type']==='WebPage'&&item.url===origin+route));
   const webPage=graph?.find(item=>item['@type']==='WebPage');
+  const cover=html.match(/<img\b[^>]*\bfetchpriority="high"[^>]*>/)?.[0]||'';
+  const src=cover.match(/\ssrc="(?:\.\.?\/)([^"]+)"/)?.[1];
+  const rendered=data?.gallery.find(p=>p?.src===src);
+  const primary=webPage?.primaryImageOfPage;
+  const alt=cover.match(/\salt="([^"]+)"/)?.[1];
+  check(route,'Primary image matches the visible cover',rendered&&primary?.url===origin+'/'+rendered.original&&
+    primary?.contentUrl===primary?.url&&primary?.thumbnailUrl===origin+'/'+src&&alt&&primary?.description===decode(alt));
+  check(route,'Link previews share the displayed photograph',rendered&&['property="og:image"','name="twitter:image"'].every(key=>
+    html.includes('<meta '+key+' content="'+origin+'/'+rendered.original+'">')));
   if(route!=='/'){
     const breadcrumb=graph?.find(item=>item['@type']==='BreadcrumbList');
     const trail=breadcrumb?.itemListElement;
@@ -77,6 +86,13 @@ await batch(paths,async route=>{
     const list=graph?.find(item=>item['@type']==='WebPage')?.mainEntity;
     check(route,'Visible photo cards match managed gallery',[...html.matchAll(/<figure><a href=/g)].length===data.gallery.length);
     check(route,'Image list matches managed gallery',list?.numberOfItems===data.gallery.length&&list?.itemListElement?.length===data.gallery.length);
+    const images=new Map(list?.itemListElement?.map?.(entry=>[entry?.item?.contentUrl,entry?.item]));
+    check(route,'Photo metadata follows edited captions and descriptions',data.gallery.every(p=>{
+      const item=images.get(origin+'/'+p.original);
+      return item?.caption===p.title&&item?.description===p.alt&&item?.thumbnailUrl===origin+'/'+p.src;
+    }));
+    check(route,'All active albums have working in-page links',data.gallery.every(({category})=>
+      html.includes('id="photos-'+category+'"')&&html.includes('href="#photos-'+category+'"')));
   }
 });
 await batch(['/admin/','/hotelrunner-search.html','/rezervasyon/'],async route=>{
