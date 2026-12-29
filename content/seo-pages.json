@@ -399,87 +399,91 @@
   {
     "slug": "balikesir-deniz-tatili",
     "label": "Balıkesir deniz tatili",
-    "title": "Balıkesir Deniz Tatili: Erdek’te Denize Sıfır Otel | Gülplaj",
-    "description": "Balıkesir’de Marmara kıyısında tatil: Erdek Çuğra sahili, Kapıdağ gezisi, Bandırma’dan ulaşım ve Gülplaj Hotel’in konaklama seçenekleri.",
-    "heading": "Balıkesir’de deniz tatili: Erdek ve Kapıdağ",
-    "eyebrow": "BALIKESİR · MARMARA KIYISI",
-    "intro": "Balıkesir’de deniz tatili düşünüyorsanız Marmara kıyısındaki Erdek ve Kapıdağ’ı birlikte planlayın. Çuğra sahilinden denize girebilir, Kapıdağ’da günübirlik geziye çıkabilir ve akşam Erdek’e dönebilirsiniz.",
+    "title": "Balıkesir’de Denize Sıfır Otel | Erdek Gülplaj Hotel",
+    "description": "Balıkesir’in Marmara kıyısında, Erdek Çuğra’da denize sıfır konaklayın. Ücretsiz şezlong, şemsiye ve otopark. Oda kahvaltı ve yarım pansiyon fiyatı alın.",
+    "heading": "Balıkesir’de deniz tatili için Erdek",
+    "eyebrow": "ERDEK · ÇUĞRA SAHİLİ · BALIKESİR",
+    "intro": "Gülplaj Hotel’de sabah deniz manzarasına uyanın. Kahvaltıdan sonra avludan geçip sahil yürüyüş yolunun hemen karşısındaki kumsala inin. Şezlong, şemsiye ve otopark misafirlerimize ücretsiz.",
     "photoKey": "heroPhoto",
     "sections": [
       {
         "id": "marmara-kiyisi",
-        "heading": "Balıkesir’in Marmara kıyısı",
+        "heading": "Balıkesir’de hangi kıyıda kalmalı?",
         "paragraphs": [
-          "Erdek ve Kapıdağ, Balıkesir’in Marmara Denizi kıyısında. Gülplaj Hotel, Erdek’in Çuğra sahilinde yer alır."
+          "Balıkesir’in hem Marmara’ya hem Ege’ye kıyısı var. Gülplaj Hotel, Erdek’in Çuğra sahilinde yer alır."
         ],
         "links": [
           {
-            "label": "Erdek’te konaklama ve paket seçimi",
+            "label": "Erdek’te Çuğra, liman ve Ocaklar’ı karşılaştırın",
             "target": "/erdek-konaklama/"
           }
         ]
       },
       {
         "id": "cugra-sahil-plani",
-        "heading": "Çuğra sahili",
+        "heading": "Çuğra’da çocuklarla bir plaj günü",
         "paragraphs": [
-          "Erdek’in kum sahili Çuğra’ya kadar uzanır. Gülplaj misafirleri otelin önündeki şezlong ve şemsiyeleri ücretsiz kullanabilir."
+          "Sabah kumsala inerken yanınıza tüm günün eşyasını almanız gerekmiyor. Havlu değiştirmek veya çocuğunuzu uyutmak için odanıza dönebilir, öğle sıcağında gölgeli avluda soluklanabilirsiniz.",
+          "Otelin önündeki kumsalda şezlong ve şemsiye kullanımı ücretsizdir, tesiste havuz yoktur."
         ],
         "links": [
           {
-            "label": "Deniz manzaralı odalar ve kapasite",
-            "target": "/odalar/"
-          },
-          {
-            "label": "Sahil ve otel fotoğrafları",
-            "target": "/fotograflar/"
-          },
-          {
-            "label": "Çuğra Plajı’na otelden nasıl gidilir?",
+            "label": "Otelden Çuğra Plajı’na giden yolu fotoğraflarla görün",
             "target": "/cugra-plaji/"
           }
         ]
       },
       {
-        "id": "kapidag-gezisi",
-        "heading": "Kapıdağ’da kısa gezi",
+        "id": "aileyle-deniz-tatili",
+        "heading": "Aileniz için kaç oda gerekir?",
         "paragraphs": [
-          "Tarih için Kyzikos’u, doğa için Kapıdağ’ın ormanlık rotalarını düşünebilirsiniz. Kırsal duraklara gitmeden yol durumuna bakın."
+          "Deniz manzaralı standart odalarımız iki kişilik. Üçüncü misafir için müsaitliğe göre ek yatak hazırlayabiliyoruz. İki yetişkin ve iki çocuk için iki oda planlayın.",
+          "0–6 yaş ücretsiz, 7–12 yaş için yarım ücret uygulanır. 13 yaş ve üzeri yetişkin sayılır. Çocukların giriş tarihindeki yaşlarını belirtin, resepsiyon oda düzenini ve toplam fiyatı teyit etsin."
+        ]
+      },
+      {
+        "id": "kapidag-gezisi",
+        "heading": "Kumsaldan Kapıdağ’a bir gün ayırın",
+        "paragraphs": [
+          "Sabah serinliğinde Çuğra’dan limana yürüyüp öğleden sonra denize dönebilirsiniz. Bir gününüzü de Kapıdağ’a ayırırsanız Düzler’deki Kyzikos’u veya Ocaklar sahilini seçin. Antik kente gitmeden önce ziyaret koşullarını kontrol edin."
         ],
         "links": [
           {
-            "label": "Erdek ve Kapıdağ gezi rehberi",
+            "label": "Erdek ve Kapıdağ gezi rotalarını inceleyin",
             "target": "/erdek-gezi-rehberi/"
           }
         ]
       },
       {
         "id": "bandirma-erdek-varis",
-        "heading": "Bandırma’dan Erdek’e",
+        "heading": "Balıkesir merkezden veya Bandırma’dan geliş",
         "paragraphs": [
-          "Bandırma’dan Erdek yönüne devam edin. Feribot ya da otobüsle geliyorsanız seferleri seyahat tarihiniz için kontrol edin."
+          "Balıkesir merkezden araçla geliyorsanız haritadaki başlangıç noktası şehirlerarası otogar. Otobüsle geliyorsanız biletteki varış yerine bakın. Erdek Otogarı’ndan doğrudan Çuğra’ya geçebilirsiniz. Bandırma’da inecekseniz Erdek’e aktarmayı da planlayın."
         ],
         "links": [
           {
-            "label": "Konum, adres ve yol tarifi",
+            "label": "Bandırma İskelesi ve Otogarı’ndan Erdek’e ulaşım",
+            "target": "/bandirma-erdek-ulasim/"
+          },
+          {
+            "label": "Erdek Otogarı’ndan otele yol tarifi",
             "target": "/konum-ulasim/"
           }
         ]
       },
       {
         "id": "erdek-otel-teklif",
-        "heading": "Gülplaj’da konaklama",
+        "heading": "Oda kahvaltı mı, yarım pansiyon mu?",
         "paragraphs": [
-          "Gülplaj Hotel’de oda kahvaltı veya yarım pansiyon seçenekleri vardır. Deniz manzaralı standart oda iki kişi içindir; üçüncü kişi için müsaitliğe göre ek yatak isteyebilirsiniz.",
-          "Plaja doğrudan erişim ve ücretsiz şezlong ile şemsiye otelin sahil avantajlarıdır; tesiste havuz yoktur. Tarih ve kişi sayısı ile otelden vergiler dahil toplam konaklama teklifini isteyin."
+          "Kahvaltı iki seçeneğe de dahil. Akşamları liman çevresinde farklı lokantalar deneyecekseniz oda kahvaltıyı seçin. Plaj dönüşü sofranız otelde hazır olsun isterseniz yarım pansiyona akşam yemeği de dahil."
         ],
         "links": [
           {
-            "label": "Seçtiğiniz tarihler için teklif isteyin",
-            "target": "/rezervasyon/"
+            "label": "Öğünleri karşılaştırın",
+            "target": "/yarim-pansiyon/"
           },
           {
-            "label": "Rezervasyonla ilgili sık sorulanlar",
+            "label": "Rezervasyon öncesi sorular",
             "target": "/sik-sorulan-sorular/"
           }
         ]
@@ -487,12 +491,115 @@
     ],
     "sources": [
       {
-        "label": "Balıkesir İl Kültür ve Turizm Müdürlüğü: Kıyı turizmi",
+        "label": "Balıkesir İl Kültür ve Turizm Müdürlüğü · Marmara ve Ege kıyıları",
         "url": "https://balikesir.ktb.gov.tr/TR-90608/kiyi-turizmi.html"
       },
       {
-        "label": "Balıkesir İl Kültür ve Turizm Müdürlüğü: Gezi önerileri",
+        "label": "Balıkesir İl Kültür ve Turizm Müdürlüğü · Gezi önerileri",
         "url": "https://balikesir.ktb.gov.tr/TR-90621/gezi-onerileri.html"
+      },
+      {
+        "label": "Balıkesir Toplu Taşıma · Balıkesir, Bandırma ve Erdek otogarları",
+        "url": "https://www.balikesirulasim.com.tr/sayfa/terminaller"
+      }
+    ]
+  },
+  {
+    "slug": "bandirma-erdek-ulasim",
+    "label": "Bandırma’dan Erdek’e",
+    "title": "Bandırma’dan Erdek’e Ulaşım ve Sahilde Konaklama | Gülplaj",
+    "description": "Bandırma İDO İskelesi veya otogardan Erdek’e nasıl gidilir? Çuğra sahilindeki Gülplaj Hotel’e araçla yol tarifi, araçsız aktarma ve dönüş seçenekleri.",
+    "heading": "Bandırma’dan Erdek’e nasıl gidilir?",
+    "eyebrow": "BANDIRMA → ERDEK · BALIKESİR",
+    "intro": "Bandırma’ya yakın, denize sıfır bir otel arıyorsanız Gülplaj Hotel Erdek’in Çuğra sahilinde. İskeleden veya otogardan yola çıkarken size uygun rotayı seçin.",
+    "photoKey": "bookingPhoto",
+    "sections": [
+      {
+        "id": "bandirma-iskele",
+        "heading": "Bandırma İDO İskelesi’nden Erdek’e",
+        "paragraphs": [
+          "Biletinizde varış iskelesi Bandırma ise yolun kalanını karadan gideceksiniz. Aracınızla geldiyseniz iskele çıkışından Çuğra’ya kadar olan rotayı açın. Otel misafirlerimiz için otopark ücretsiz.",
+          "Yaya indiyseniz Mehmet Akif Ersoy Caddesi tarafında Erdek minibüslerini arayın. Bandırma İDO İskelesi ile Erdek Otogarı arasındaki 120 numaralı hattın o günkü kalkış yerini ve son seferini kontrol edin."
+        ]
+      },
+      {
+        "id": "bandirma-otogar",
+        "heading": "Bandırma Otogarı’ndan Erdek’e",
+        "paragraphs": [
+          "Bandırma Şehirlerarası Otobüs Terminali 600 Evler Mahallesi’nde, Atatürk Caddesi üzerinde. Otogardan araçla Çuğra’ya geçecekseniz aşağıdaki rota terminalden başlar.",
+          "Bilet almadan önce otobüsünüzün Erdek Otogarı’na kadar gidip gitmediğini sorun. Bandırma’da inecekseniz Erdek aracına terminalde binebilir misiniz, yoksa önce İDO tarafına mı geçmeniz gerekir? Bunu firmanızdan teyit ederek iki sefer arasında yeterli zaman bırakın."
+        ]
+      },
+      {
+        "id": "erdek-son-durak",
+        "heading": "Erdek Otogarı’ndan Çuğra sahiline",
+        "paragraphs": [
+          "Erdek’te Atatürk Mahallesi’ndeki otogarda indiğinizde gideceğiniz yer Sahil Mahallesi, Şehit Mehmet Sokak. Valizle yürümeye karar vermeden önce yolu haritada inceleyin. Taksiye binecekseniz Çuğra sahilindeki Gülplaj Hotel’e gideceğinizi söyleyin."
+        ],
+        "links": [
+          {
+            "label": "Resepsiyon telefonları ve açık adres",
+            "target": "/konum-ulasim/"
+          }
+        ]
+      },
+      {
+        "id": "bandirma-yakininda-konaklama",
+        "heading": "Bandırma merkezde mi, Erdek sahilinde mi kalmalı?",
+        "paragraphs": [
+          "Sabah çok erken bir seferiniz varsa kalkış noktanıza yakın bir konaklama seçeneği işinizi kolaylaştırır. Günün büyük kısmını kumsalda geçirmek istiyorsanız Erdek’te odanızla deniz arasında gidip gelebilirsiniz.",
+          "Gülplaj’da deniz manzaralı iki kişilik odada kalır, kahvaltıdan sonra yürüyüş yolunu geçip kumsala inersiniz. Şezlong ve şemsiye ücretsiz. Üçüncü kişi için ek yatak durumunu rezervasyon öncesi sorun."
+        ],
+        "links": [
+          {
+            "label": "Çuğra’daki plajı görün",
+            "target": "/cugra-plaji/"
+          },
+          {
+            "label": "Odaları ve balkonları inceleyin",
+            "target": "/odalar/"
+          }
+        ]
+      },
+      {
+        "id": "bandirma-donus",
+        "heading": "Dönüşte iskeleye mi, otogara mı?",
+        "paragraphs": [
+          "Dönüş biletinizdeki kalkış noktasını seçin. Aşağıdaki iki araç rotası da otelden başlar. Deniz yoluyla dönecekseniz güncel sefer durumunu ve iskelede kaçta olmanız gerektiğini yolculuk günü yeniden kontrol edin.",
+          "Vaktiniz kalırsa Paşabayır’daki Bandırma Müzesi’ne uğrayabilirsiniz. Kyzikos ve Daskyleion kazılarından çıkan eserleri burada görebilirsiniz."
+        ],
+        "links": [
+          {
+            "label": "Kapıdağ ve Kyzikos için gezi önerileri",
+            "target": "/erdek-gezi-rehberi/"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "İDO · Tarihinize göre Bandırma seferi arayın",
+        "url": "https://www.ido.com.tr/"
+      },
+      {
+        "label": "Balıkesir Toplu Taşıma · Otobüs hatları ve duraklar",
+        "url": "https://www.balikesirulasim.com.tr/otobus"
+      },
+      {
+        "label": "Güney Marmara Kalkınma Ajansı · Kapıdağ ulaşımı ve 120 numaralı hat (PDF, s. 25)",
+        "url": "https://www.gmka.gov.tr/dokumanlar/yayinlar/kapidag-yarimadasi-turizm-vizyon-raporu-2024.pdf#page=25"
+      },
+      {
+        "label": "Bandırma Belediyesi · İDO ve Erdek minibüslerinin bulunduğu cadde",
+        "url": "https://bandirma.bel.tr/ge/detay/haberler/mehmet-akif-ersoy-caddesinde-asfalt-serim-calismalari-basladi"
+      },
+      {
+        "label": "Balıkesir Toplu Taşıma · Balıkesir, Bandırma ve Erdek otogarları",
+        "url": "https://www.balikesirulasim.com.tr/sayfa/terminaller"
+      },
+      {
+        "label": "Kültür ve Turizm Bakanlığı · Bandırma Müzesi ziyaret bilgileri",
+        "url": "https://muze.gov.tr/muze-detay?DistId=MRK&SectionId=BND01"
       }
     ]
   },
@@ -538,7 +645,13 @@
           "Bandırma’ya deniz yoluyla geliyorsanız, önce seyahat gününüzde sefer olup olmadığını kontrol edin. Erdek’e aktarma için Bandırma’daki kalkış noktasını ve son seferi ayrıca teyit edin.",
           "Erdek’e varınca bizi ararsanız hangi durakta olduğunuzu söyleyin. Özellikle valizle veya çocukla geliyorsanız size en uygun güzergâhı tarif edelim."
         ],
-        "id": "toplu-tasima"
+        "id": "toplu-tasima",
+        "links": [
+          {
+            "label": "Bandırma’dan geliş ve dönüş rotaları",
+            "target": "/bandirma-erdek-ulasim/"
+          }
+        ]
       },
       {
         "heading": "Erken varış ve özel ihtiyaçlar",
@@ -602,6 +715,10 @@
           {
             "label": "Geliş ve dönüş ulaşımını planlayın",
             "target": "/konum-ulasim/"
+          },
+          {
+            "label": "Bandırma Müzesi ve dönüş yolu",
+            "target": "/bandirma-erdek-ulasim/"
           }
         ]
       },

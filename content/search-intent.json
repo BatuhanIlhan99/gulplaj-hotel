@@ -45,11 +45,27 @@
     {
       "id": "balikesir",
       "target": "/balikesir-deniz-tatili/",
-      "intent": "Balıkesir Marmara kıyısında deniz tatili ve Erdek konaklaması planlama",
+      "intent": "Balıkesir’de denize sıfır otel ararken kıyıyı, aile için oda düzenini ve yemek paketini seçme",
       "queries": [
         "balıkesir deniz tatili",
         "balıkesir denize sıfır otel",
-        "balıkesir erdek otel"
+        "balıkesir erdek otel",
+        "balıkesir otelleri denize sıfır",
+        "balıkesir aile otelleri",
+        "balıkesir yarım pansiyon oteller"
+      ],
+      "priority": "high"
+    },
+    {
+      "id": "bandirma",
+      "target": "/bandirma-erdek-ulasim/",
+      "intent": "Bandırma yakınında deniz tatilini, Erdek’e aktarmayı ve dönüş yolunu planlama",
+      "queries": [
+        "bandırmaya yakın denize sıfır oteller",
+        "bandırma erdek ulaşım",
+        "bandırma iskelesinden erdeğe nasıl gidilir",
+        "bandırma otogardan erdek",
+        "bandırma yakınında sahil otelleri"
       ],
       "priority": "high"
     },
