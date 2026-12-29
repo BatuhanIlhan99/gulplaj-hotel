@@ -146,6 +146,23 @@
         "gülplaj otel yarım pansiyon"
       ],
       "priority": "high"
+    },
+    {
+      "id": "weekend",
+      "target": "/erdek-hafta-sonu/",
+      "intent": "Marmara’da kısa bir sahil tatili için Erdek’e ulaşımı ve gece sayısını karşılaştırma",
+      "queries": [
+        "erdek hafta sonu tatili",
+        "istanbuldan erdeğe nasıl gidilir",
+        "istanbul erdek feribotla ulaşım",
+        "bursadan erdeğe nasıl gidilir",
+        "bursaya yakın deniz tatili",
+        "kocaeliden erdeğe nasıl gidilir",
+        "izmit erdek araçla ulaşım",
+        "tekirdağ erdek feribot",
+        "tekirdağdan erdeğe arabayla ulaşım"
+      ],
+      "priority": "high"
     }
   ]
 }

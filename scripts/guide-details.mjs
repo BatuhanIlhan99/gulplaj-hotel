@@ -3,6 +3,7 @@ export function guidePhotos(data,sectionId){
   const groups={
     'otelden-kumsala':['general-entrance-jolly-17','general-exterior-ets-17','general-beach-jolly-11'],
     'aksam-plani':['general-restaurant-jolly-21','general-dining-21'],
+    'hafta-sonu-plani':['general-beach-jolly-11','general-dining-21'],
     'cugra-sahil-plani':['general-beach-jolly-11','general-outdoor-seating-jolly-12'],
     'erdek-son-durak':['general-entrance-jolly-09','general-reception-ets-28'],
     'otel-secimi':['general-exterior-ets-17','general-beach-jolly-11']
@@ -22,12 +23,55 @@ const routeLinks=(label,links)=>'<nav class="arrival-routes" aria-label="'+label
   '<a href="'+href+'" target="_blank" rel="noopener noreferrer">'+name+' <span aria-hidden="true">↗</span></a>'
 ).join('')+'</nav>';
 const toHotel=(directions,origin,mode='driving')=>directions+'&amp;origin='+encodeURIComponent(origin)+(mode?'&amp;travelmode='+encodeURIComponent(mode):'');
-export function guideDetail(data,sectionId,renderPhoto,directions,fromHotel){
+const osmangazi='Osmangazi Köprüsü, Türkiye';
+const o5='https://isletme.otoyolas.com.tr/gecis-ucreti-hesapla/';
+const onRoad='https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/GunlukYolDurumuBulteni.aspx';
+const cityRoutes={
+  istanbul:{name:'İstanbul',hint:'İDO veya köprü',links:[
+    ['İDO seferlerini ara','https://www.ido.com.tr/'],
+    ['İstanbul → Erdek, araçla','İstanbul, Türkiye',osmangazi],
+    ['Osmangazi geçiş ücretini hesapla',o5]
+  ]},
+  bursa:{name:'Bursa',hint:'Karacabey yolu',links:[
+    ['Bursa → Erdek, araçla','Bursa, Türkiye'],
+    ['Yol durumuna bak',onRoad]
+  ]},
+  kocaeli:{name:'Kocaeli',hint:'İzmit ve Gebze',links:[
+    ['İzmit → Erdek, körfez kıyısından','İzmit, Kocaeli','D130, Karamürsel, Kocaeli'],
+    ['Gebze → Erdek, köprüden','Gebze, Kocaeli',osmangazi],
+    ['Köprü ve otoyol ücretlerini hesapla',o5]
+  ]},
+  tekirdag:{name:'Tekirdağ',hint:'Deniz veya kara',links:[
+    ['Erdek RoRo seferlerini incele','https://marmararoro.com/seferlerimiz.html'],
+    ['Tekirdağ → Erdek, köprüden','Süleymanpaşa, Tekirdağ','1915 Çanakkale Köprüsü, Çanakkale'],
+    ['1915 Çanakkale geçiş ücretini hesapla','https://www.1915canakkale.com/online-islemler/gecis-ucreti-sorgulama']
+  ]}
+};
+const cityMenu=()=>'<nav class="route-menu" id="rota-secimi" aria-label="Çıkış şehrinizi seçin">'+Object.entries(cityRoutes).map(([id,city])=>
+  '<a href="#'+id+'"><strong>'+city.name+'</strong><span>'+city.hint+'</span><span aria-hidden="true">↓</span></a>'
+).join('')+'</nav><a class="guide-directions weekend-link" href="#hafta-sonu-plani">Bir ve iki gecelik planlara geç ↓</a>';
+function cityDirections(id,directions){
+  const city=cityRoutes[id];
+  const links=city.links.map(([name,stop,via])=>[name,stop.startsWith('https://')?stop:
+    toHotel(directions,stop)+(via?'&amp;waypoints='+encodeURIComponent(via):'')]);
+  return routeLinks(city.name+' çıkışlı yolculuk',links)+
+    '<nav class="route-next" aria-label="'+city.name+' rotasından sonra"><a href="#rota-secimi">↑ Şehir değiştir</a><a href="#hafta-sonu-plani">Tatil planına geç ↓</a></nav>';
+}
+export function guideDetail(data,sectionId,renderPhoto,directions,fromHotel,times){
+  if(Object.hasOwn(cityRoutes,sectionId))return cityDirections(sectionId,directions);
   const photos=guidePhotos(data,sectionId);
   const seeAlbum=(key,label)=>data.gallery.some(p=>p.category===key)?
     '<a class="guide-directions" href="../fotograflar/#photos-'+key+'">'+label+' <span aria-hidden="true">↗</span></a>':'';
   const album=photos.length?`<div class="coast-album coast-album-${photos.length}">${photos.map(renderPhoto).join('')}</div>`:'';
   switch(sectionId){
+    case 'hafta-sonu-plani':
+      return `<dl class="coast-choice">
+        <div><dt>1 gece</dt><dd><strong>Cumartesi giriş, pazar çıkış.</strong> Odanıza yerleştikten sonra Çuğra’da denize girin. Akşam sahilden limana doğru yürüyün. Pazar sabahı kahvaltıdan sonra dönüş yoluna çıkabilirsiniz.</dd></div>
+        <div><dt>2 gece</dt><dd><strong>Cuma giriş, pazar çıkış.</strong> Cumartesi sabahı Ocaklar’a uğrayın veya ziyaret koşulları uygunsa Kyzikos’u görün. Öğleden sonra Çuğra’ya dönüp akşamı otelde geçirin.</dd></div>
+      </dl>
+      <p class="weekend-hours"><strong>Odaya giriş</strong> ${times.checkIn} itibarıyla · <strong>Çıkış</strong> en geç ${times.checkOut}</p>${album}`;
+    case 'hafta-sonu-fiyati':
+      return `<div class="compare-both"><h3>Aynı tarihlere iki teklif</h3><p>Giriş ve çıkış günlerinizi seçin. Otelden oda kahvaltı ve yarım pansiyon için ayrı ayrı toplam fiyat isteyin. Rezervasyonunuz otelin onayıyla kesinleşir.</p>${quote('ikisi','Hafta sonu fiyatlarını sor')}</div>`;
     case 'marmara-kiyisi':
       return `<dl class="coast-choice">
         <div><dt>Marmara</dt><dd><strong>Erdek ve Kapıdağ.</strong> Bandırma üzerinden gelip aynı tatilde Çuğra’da denize girmek, limana yürümek ve Ocaklar’a uğramak isterseniz bu kıyıyı seçin. <a href="#bandirma-erdek-varis">Erdek’e geliş yollarını görün ↓</a></dd></div>
@@ -109,6 +153,7 @@ export function guideDetail(data,sectionId,renderPhoto,directions,fromHotel){
 }
 
 export function guideAction(slug){
+  if(slug==='erdek-hafta-sonu')return cityMenu();
   if(slug==='balikesir-deniz-tatili')return '<a class="button guide-quote" href="#aileyle-deniz-tatili">Oda ve fiyat seçenekleri ↓</a><a class="guide-secondary" href="#marmara-kiyisi">Kıyıları karşılaştır ↓</a>';
   if(slug==='bandirma-erdek-ulasim')return '<a class="button guide-quote" href="#bandirma-iskele">İskeleden geliyorum ↓</a><a class="guide-secondary" href="#bandirma-otogar">Otogardan geliyorum ↓</a>';
   if(slug==='erdek-konaklama')return '<a class="button guide-quote" href="#bolge-secimi">Bölgeleri karşılaştır ↓</a><a class="guide-secondary" href="#misafirler-ve-oda">Oda sayısı ve fiyat ↓</a>';

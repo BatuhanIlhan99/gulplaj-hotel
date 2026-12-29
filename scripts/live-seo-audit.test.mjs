@@ -25,6 +25,8 @@ function runAudit(mode){
       if(${JSON.stringify(mode)}==='stale-title'&&url.pathname==='/')body=body.replace('property="og:title" content="','property="og:title" content="Old ');
       if(${JSON.stringify(mode)}==='missing-plan'&&url.pathname==='/erdek-konaklama/')body=body.replace('aile=2-2&amp;paket=ikisi','aile=2-2');
       if(${JSON.stringify(mode)}==='weak-link'&&url.pathname==='/cugra-plaji/')body=body.replace('href="../erdek-konaklama/"','href="../"');
+      if(${JSON.stringify(mode)}==='missing-city'&&url.pathname==='/erdek-hafta-sonu/')body=body.replace('href="#tekirdag"','href="#bursa"');
+      if(${JSON.stringify(mode)}==='wrong-destination'&&url.pathname==='/bandirma-erdek-ulasim/')body=body.replace('api=1&amp;destination=','api=1&amp;destination=unrelated');
       return {status:missing?404:200,url:alias?canonical+'/':String(url),redirected:alias,headers:new Headers(),text:async()=>body};
     };
     await import('./scripts/audit-live-seo.mjs');
@@ -62,6 +64,14 @@ test('Live checks detect inconsistent search previews, missing package options a
 
 test('Live checks detect stale social covers and missing gallery destinations',()=>{
   for(const [mode,rule] of [['incorrect-cover','Primary image'],['missing-album','All active albums']]){
+    const {status,report}=runAudit(mode);
+    assert.equal(status,1);
+    assert(report.failures.some(f=>f.name.startsWith(rule)));
+  }
+});
+
+test('Live checks detect broken local routes and missing city selectors',()=>{
+  for(const [mode,rule] of [['missing-city','Every city'],['wrong-destination','Distinct arrival']]){
     const {status,report}=runAudit(mode);
     assert.equal(status,1);
     assert(report.failures.some(f=>f.name.startsWith(rule)));

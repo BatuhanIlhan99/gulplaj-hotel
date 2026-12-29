@@ -468,6 +468,10 @@
           {
             "label": "Erdek Otogarı’ndan otele yol tarifi",
             "target": "/konum-ulasim/"
+          },
+          {
+            "label": "İstanbul, Bursa, Kocaeli ve Tekirdağ’dan geliş yolları",
+            "target": "/erdek-hafta-sonu/"
           }
         ]
       },
@@ -520,6 +524,12 @@
         "paragraphs": [
           "Biletinizde varış iskelesi Bandırma ise yolun kalanını karadan gideceksiniz. Aracınızla geldiyseniz iskele çıkışından Çuğra’ya kadar olan rotayı açın. Otel misafirlerimiz için otopark ücretsiz.",
           "Yaya indiyseniz Mehmet Akif Ersoy Caddesi tarafında Erdek minibüslerini arayın. Bandırma İDO İskelesi ile Erdek Otogarı arasındaki 120 numaralı hattın o günkü kalkış yerini ve son seferini kontrol edin."
+        ],
+        "links": [
+          {
+            "label": "İstanbul’dan Erdek’e yolculuğu planlayın",
+            "target": "/erdek-hafta-sonu/"
+          }
         ]
       },
       {
@@ -604,6 +614,132 @@
     ]
   },
   {
+    "slug": "erdek-hafta-sonu",
+    "label": "Erdek’te hafta sonu",
+    "title": "Erdek’te Hafta Sonu Tatili ve Ulaşım | Gülplaj Hotel",
+    "description": "İstanbul, Bursa, Kocaeli ve Tekirdağ’dan Erdek’e nasıl gidilir? Aracınıza veya feribota göre rota seçin, Çuğra sahilinde bir ya da iki gece planlayın.",
+    "heading": "Erdek’te hafta sonu tatili",
+    "eyebrow": "ÇUĞRA SAHİLİ · BALIKESİR",
+    "intro": "Çuğra sahilindeki Gülplaj Hotel’e nereden geliyorsunuz?",
+    "photoKey": "roomPhoto",
+    "sections": [
+      {
+        "id": "istanbul",
+        "heading": "İstanbul’dan Erdek’e feribotla mı, araçla mı?",
+        "paragraphs": [
+          "Araçsız geliyorsanız İDO’da gidiş ve dönüş tarihleriniz için İstanbul ile Bandırma arasındaki seferleri arayın. Kalkış iskelesini biletinizden kontrol edin. Bandırma’da indikten sonra Erdek Otogarı’na giden 120 numaralı hattın son seferine yetişip yetişemeyeceğinize bakın.",
+          "Arabayla geliyorsanız araç kabul eden bir seferin ücretini köprü ve otoyol masrafıyla karşılaştırın. Limanda bekleme süresini de hesaba katın. Kara yolunu seçerseniz Osmangazi Köprüsü üzerinden Bursa ve Karacabey yönüne ilerleyebilirsiniz."
+        ],
+        "links": [
+          {
+            "label": "Bandırma’da minibüs ve otel bağlantısı",
+            "target": "/bandirma-erdek-ulasim/"
+          }
+        ]
+      },
+      {
+        "id": "bursa",
+        "heading": "Bursa’dan Erdek’e Karacabey üzerinden",
+        "paragraphs": [
+          "Bursa’dan araçla çıkıyorsanız Karacabey’i geçip Bandırma üzerinden Erdek yönünü izleyin. Hedefiniz Çuğra sahilindeki Gülplaj Hotel. Navigasyon sizi sahil yürüyüş yoluna yönlendirirse resepsiyonu arayın, otopark girişini tarif edelim. Otopark misafirlerimize ücretsiz.",
+          "Otobüsle geliyorsanız önce Erdek Otogarı’nda inebileceğiniz bir sefer arayın. Bilette son durak Bandırma ise Erdek bağlantısı için ayrıca zaman ayırın."
+        ],
+        "links": [
+          {
+            "label": "Erdek Otogarı’ndan Çuğra’ya geçiş ve otopark",
+            "target": "/konum-ulasim/"
+          }
+        ]
+      },
+      {
+        "id": "kocaeli",
+        "heading": "Kocaeli’den Erdek’e çıkış noktanızı seçin",
+        "paragraphs": [
+          "İzmit veya Gölcük’ten çıkıyorsanız körfezin güney kıyısını izleyip Karamürsel ve Yalova üzerinden Bursa yönüne geçebilirsiniz. Gebze’den geliyorsanız Osmangazi Köprüsü üzerinden ilerleyen rotaya bakın.",
+          "Haritadaki başlangıç noktasını kendi adresinizle değiştirin. İki yolu karşılaştırırken gidiş ve dönüşteki köprü ve otoyol ücretlerini de hesaba katın."
+        ]
+      },
+      {
+        "id": "tekirdag",
+        "heading": "Tekirdağ’dan Erdek’e deniz ve kara yolu",
+        "paragraphs": [
+          "Deniz yolunu düşünüyorsanız önce seyahat gününüzde Erdek’e uğrayan bir sefer olup olmadığına bakın. Araç kabulünü, varış limanını ve dönüş seferini teyit edin. Biletinizde Bandırma yazıyorsa Erdek’e kara yoluyla devam etmeniz gerekir.",
+          "Kara yolunda Malkara üzerinden 1915 Çanakkale Köprüsü’ne, ardından Lapseki ve Biga üzerinden Erdek yönüne gidebilirsiniz. Köprülü rotayı seçmeden önce güncel geçiş ücretini kontrol edin."
+        ],
+        "links": [
+          {
+            "label": "Erdek Limanı’ndan otele yol tarifi",
+            "target": "/konum-ulasim/"
+          }
+        ]
+      },
+      {
+        "id": "hafta-sonu-plani",
+        "heading": "Bir gece mi, iki gece mi?",
+        "paragraphs": [
+          "İlk sabahınızı denizde mi, Kapıdağ yollarında mı geçirmek istersiniz? Cuma akşamından gelirseniz geziye de kumsala da vakit kalır."
+        ],
+        "links": [
+          {
+            "label": "Çuğra Plajı’nı fotoğraflarla görün",
+            "target": "/cugra-plaji/"
+          },
+          {
+            "label": "Kapıdağ’da bir gezi rotası seçin",
+            "target": "/erdek-gezi-rehberi/"
+          }
+        ]
+      },
+      {
+        "id": "hafta-sonu-fiyati",
+        "heading": "Hafta sonu konaklama fiyatını sorun",
+        "paragraphs": [
+          "Cuma akşamı yola çıkacaksanız tahmini varış saatinizi resepsiyona bildirin. Yarım pansiyonda ilk akşam yemeğine yetişip yetişemeyeceğinizi sorun. Akşamı dışarıda geçirmek isterseniz oda kahvaltı seçeneğini de değerlendirin."
+        ],
+        "links": [
+          {
+            "label": "Çocuklarla konaklama ve ek yatak",
+            "target": "/odalar/"
+          },
+          {
+            "label": "Kahvaltı ve akşam yemeği seçenekleri",
+            "target": "/yarim-pansiyon/"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "İDO · İstanbul ve Bandırma sefer sorgulama",
+        "url": "https://www.ido.com.tr/"
+      },
+      {
+        "label": "Balıkesir İl Kültür ve Turizm Müdürlüğü · Bölgeye ulaşım",
+        "url": "https://balikesir.ktb.gov.tr/TR-65926/nasil-gidilir.html"
+      },
+      {
+        "label": "Karayolları Genel Müdürlüğü · Günlük yol durumu bülteni",
+        "url": "https://www.kgm.gov.tr/Sayfalar/KGM/SiteTr/YolDanisma/GunlukYolDurumuBulteni.aspx"
+      },
+      {
+        "label": "Otoyol AŞ · Osmangazi Köprüsü ve O-5 ücret hesabı",
+        "url": "https://isletme.otoyolas.com.tr/gecis-ucreti-hesapla/"
+      },
+      {
+        "label": "Erdek RoRo · Seferler",
+        "url": "https://marmararoro.com/seferlerimiz.html"
+      },
+      {
+        "label": "Erdek RoRo · Sefer değişiklikleri ve duyurular",
+        "url": "https://marmararoro.com/duyurular.html"
+      },
+      {
+        "label": "1915Çanakkale · Malkara ve Lapseki geçiş ücretleri",
+        "url": "https://www.1915canakkale.com/online-islemler/gecis-ucreti-sorgulama"
+      }
+    ]
+  },
+  {
     "slug": "konum-ulasim",
     "label": "Konum & ulaşım",
     "title": "Gülplaj Otel Erdek | Telefon, Adres ve Yol Tarifi",
@@ -623,6 +759,10 @@
           {
             "label": "Girişten kumsala fotoğraflı rehber",
             "target": "/cugra-plaji/"
+          },
+          {
+            "label": "Çıkış şehrinize göre Erdek rotanızı seçin",
+            "target": "/erdek-hafta-sonu/"
           }
         ]
       },
@@ -702,6 +842,10 @@
           {
             "label": "Çuğra sahilinde bir gün",
             "target": "/cugra-plaji/"
+          },
+          {
+            "label": "Bir ve iki gecelik hafta sonu planları",
+            "target": "/erdek-hafta-sonu/"
           }
         ]
       },

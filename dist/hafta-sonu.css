@@ -1,0 +1,43 @@
+/* Native fragment links keep every city available without a client-side router. */
+.route-menu {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.65rem;
+  margin:1.4rem 0 .5rem;
+  scroll-margin-top:1.25rem;
+}
+.route-menu a {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  padding:.9rem 1rem;
+  column-gap:.35rem;
+  border:1px solid #ccddd5;
+  border-radius:.85rem;
+  background:#edf3eb;
+  color:#133d45;
+  text-decoration:none;
+}
+.route-menu strong { font-size:1.05rem; font-weight:600; line-height:1.5 }
+.route-menu a span:first-of-type { font-size:.85rem; color:#385f5e; line-height:1.4 }
+.route-menu a span:last-child { grid-area:1 / 2 / 3; font-size:1.2rem }
+.route-menu a:is(:hover,:focus-visible) { background:#dbeae1; border-color:#508475 }
+.route-next { display:flex; align-items:center; flex-wrap:wrap; gap:.2rem 1.3rem; margin-top:.95rem }
+.route-next a,.weekend-link { display:inline-flex; align-items:center; min-height:44px; font-size:.93rem; color:#155b54; font-weight:600; text-decoration:underline; text-underline-offset:.25em }
+.guide-section:target h2 { color:#15564d }
+.guide-section .weekend-hours { font-size:.97rem; color:#173d45; margin:1rem 0 1.6rem }
+@media(max-width:540px) {
+  .route-menu { gap:.5rem; margin-top:1rem }
+  .route-menu a { padding:.78rem .65rem }
+  .route-menu strong { font-size:1rem }
+  .route-menu a span:first-of-type { font-size:.8rem; grid-column:1 / 3 }
+  .route-menu a span:last-child { grid-area:1 / 2; font-size:1rem }
+  .route-next { justify-content:space-between; gap:.2rem .6rem }
+  .route-next a { font-size:.88rem }
+}
+@media(max-width:360px) {
+  .guide-body .guide-hero { margin-top:1.05rem }
+  .guide-body .guide-hero h1 { margin-block:.65rem }
+  .route-menu { margin-top:.8rem }
+  .route-menu a { padding:.65rem .55rem }
+}

@@ -60,3 +60,54 @@ test('Regional pages are accessible through related text and cannot restore dele
   for(const source of [bal,'konum-ulasim','erdek-gezi-rehberi'])
     assert(page(source).split('</article>')[0].includes('href="../'+band+'/"'));
 });
+
+const weekend='erdek-hafta-sonu';
+const section=(html,id)=>html.split('<section id="'+id+'"')[1].split('</section>')[0];
+
+test('One crawlable weekend guide supports city selection and distinct driving choices without scripts',()=>{
+  const html=page(weekend);
+  const menu=html.split('id="rota-secimi"')[1].split('</nav>')[0];
+  const towns=['istanbul','bursa','kocaeli','tekirdag'];
+  assert.deepEqual([...menu.matchAll(/href="#([a-z]+)"/g)].map(m=>m[1]),towns);
+  for(const id of towns){
+    const local=section(html,id);
+    assert(local.includes('href="#rota-secimi"')&&local.includes('href="#hafta-sonu-plani"'));
+    assert(local.includes('class="arrival-routes"'));
+    const legs=mapLinks(local);
+    assert.equal(legs.length,id==='kocaeli'?2:1);
+    for(const leg of legs){
+      assert.equal(leg.travelmode,'driving');
+      assert.equal(leg.destination,hotel(maps));
+      assert.equal(leg.api,'1');
+    }
+  }
+  const [izmit,gebze]=mapLinks(section(html,'kocaeli'));
+  assert.match(izmit.origin,/İzmit/);
+  assert.match(izmit.waypoints,/Karamürsel/);
+  assert.match(gebze.origin,/Gebze/);
+  assert.match(gebze.waypoints,/Osmangazi Köprüsü/);
+  assert.match(mapLinks(section(html,'tekirdag'))[0].waypoints,/1915 Çanakkale/);
+  assert.match(mapLinks(section(html,'istanbul'))[0].waypoints,/Osmangazi/);
+  assert.match(section(html,'bursa'),/Karacabey/);
+  for(const route of mapLinks(render(weekend,'')))assert.equal(route.destination,hotel(''));
+  const canonical=html.match(/<link rel="canonical" href="([^"]+)"/)[1];
+  assert.equal(canonical,'https://www.gulplajhotel.com/erdek-hafta-sonu/');
+  assert.equal(render(weekend),html);
+  assert(!page(band).includes('hafta-sonu.css'));
+  for(const slug of [bal,band,'konum-ulasim','erdek-gezi-rehberi'])
+    assert(page(slug).split('</article>')[0].includes('href="../'+weekend+'/"'));
+});
+
+test('Weekend plans use the managed check-in and checkout, the active gallery and a two-plan quote',()=>{
+  const html=render(weekend,maps,{...data,checkIn:'15:10',checkOut:'10:45',
+    gallery:data.gallery.filter(p=>!p.original.includes('general-dining-21'))});
+  const stays=section(html,'hafta-sonu-plani');
+  for(const line of ['<dt>1 gece</dt>','<dt>2 gece</dt>','15:10','10:45'])assert(stays.includes(line));
+  assert(!stays.includes('general-dining-21'));
+  assert(section(html,'hafta-sonu-fiyati').includes('href="../rezervasyon/?paket=ikisi#stay-request"'));
+  const official=new Set(pages.find(p=>p.slug===weekend).sources.map(s=>s.url));
+  for(const m of html.split('<article>')[1].split('</article>')[0].matchAll(/href="(https:[^"]+)"/g)){
+    const link=decodeURIComponent(m[1].replaceAll('&amp;','&'));
+    assert(link.startsWith('https://www.google.com/maps/dir/?api=1')||official.has(link),link);
+  }
+});

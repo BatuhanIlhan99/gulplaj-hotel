@@ -54,6 +54,32 @@ await batch(paths,async route=>{
     check(route,'Search and share '+key+' agree with the page',text&&decode(text)===value&&
       ['property="og:','name="twitter:'].every(prefix=>html.includes('<meta '+prefix+key+'" content="'+text+'">')));
   }
+  const regional=['/balikesir-deniz-tatili/','/bandirma-erdek-ulasim/','/erdek-hafta-sonu/'];
+  if(route==='/'){
+    const nav=html.split('id="erdek"')[1]?.split('</nav>')[0]||'';
+    check(route,'Planning links cover the regional guides',regional.every(path=>nav.includes('href=".'+path+'"')));
+  }
+  if(regional.includes(route)){
+    const guide=pages.find(item=>'/'+item.slug+'/'===route);
+    const article=html.split('<article>')[1]?.split('</article>')[0]||'';
+    check(route,'Current regional heading, title and description',webPage?.name===guide.title&&webPage?.description===guide.description&&html.includes('<h1>'+escapeHtml(guide.heading)+'</h1>'));
+    check(route,'Regional sections and official source links',guide.sections.every(s=>article.includes('id="'+s.id+'"'))&&guide.sources.every(s=>article.includes('href="'+escapeHtml(s.url)+'"')));
+    const legs=[...article.matchAll(/href="https:\/\/www\.google\.com\/maps\/dir\/\?([^"]+)"/g)].map(m=>new URLSearchParams(decode(m[1])));
+    const stop=hotel?.geo?hotel.geo.latitude+','+hotel.geo.longitude:'';
+    const inbound=legs.filter(p=>p.get('destination')===stop&&p.get('origin'));
+    const outbound=legs.filter(p=>p.get('origin')===stop&&p.get('destination'));
+    const count=route===regional[0]?1:route===regional[1]?3:5;
+    check(route,'Distinct arrival routes end at the hotel',stop&&inbound.length===count&&new Set(inbound.map(p=>p.get('origin'))).size===count);
+    if(route===regional[1]){
+      check(route,'Bandırma return journeys reverse the two driving routes',outbound.length===2&&inbound.filter(p=>p.get('travelmode')==='driving').length===2&&inbound.filter(p=>p.get('travelmode')==='driving').every(p=>outbound.some(q=>q.get('destination')===p.get('origin'))));
+    }else{
+      check(route,'Two-plan quote is available from the article',article.includes('href="../rezervasyon/?paket=ikisi#stay-request"'));
+    }
+    if(route===regional[2]){
+      const menu=html.split('id="rota-secimi"')[1]?.split('</nav>')[0]||'';
+      check(route,'Every city can be reached from the first screen',['istanbul','bursa','kocaeli','tekirdag'].every(id=>menu.includes('href="#'+id+'"')&&article.includes('id="'+id+'"')));
+    }
+  }
   if(route==='/'){
     check(route,'Official title and managed description on home',webPage?.name===homeTitle&&webPage?.description===data?.metaDescription);
     check(route,'Direct link from home to the Erdek guide',html.split('<aside class="direct-benefits"')[1]?.split('</aside>')[0]?.includes('href="./erdek-konaklama/"'));
