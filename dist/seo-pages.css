@@ -98,3 +98,28 @@
  .guide-body .guide-header nav{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
  .guide-body .guide-header nav a{justify-content:center}
 }
+
+/* Erdek accommodation guide. The comparison and quote routes work without scripts. */
+.coast-choice{margin:1.5rem 0;border-block:1px solid #c5d6d4}
+.coast-choice>div{display:grid;grid-template-columns:minmax(8.5rem,1fr) 3fr;gap:1rem;padding-block:1.35rem;align-items:baseline}
+.coast-choice>div+div{border-top:1px solid #d9e4df}
+.coast-choice dt{font:400 clamp(1.4rem,2vw,1.75rem)/1.14 var(--serif);letter-spacing:-.025em;text-wrap:balance}
+.coast-choice dd{margin:0;color:#405b58;line-height:1.68;text-wrap:pretty}
+.coast-choice strong{font-weight:600;color:#1a4247}
+.coast-choice a{display:flex;align-items:center;min-height:44px;font-size:.93rem;font-weight:600;color:#175c52;text-decoration:underline;text-underline-offset:.2em}
+.stay-comparison{border-radius:1rem;background:#e6efe8;padding:clamp(1.15rem,3vw,2rem);margin-top:1.25rem}
+.stay-comparison h3{font:400 clamp(1.6rem,2.3vw,2rem)/1.18 var(--serif);letter-spacing:-.02em;margin:0 0 .7rem;text-wrap:balance}
+.guide-section .stay-comparison p{color:#355557;line-height:1.55}
+.stay-comparison nav{display:grid;gap:.5rem}
+.stay-comparison nav a{display:grid;align-items:center;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto;gap:.4rem 1rem;background:#fff;border-radius:.6rem;color:#153c45;padding:.95rem 1rem;font-size:.98rem;line-height:1.45}
+.stay-comparison nav a:is(:hover,:focus-visible){box-shadow:inset 0 0 0 2px #19594d}
+.stay-comparison nav strong{font-weight:600}
+.stay-comparison nav span:first-of-type{color:#466761;font-size:.94rem}
+.stay-comparison nav span:last-child{font-size:1.18rem;color:#105647}
+.stay-comparison a.guide-directions{margin-bottom:-.35rem}
+@media(max-width:935px) and (min-width:761px),(max-width:600px){
+ .coast-choice>div{grid-template-columns:1fr;gap:.5rem}
+ .stay-comparison nav a{grid-template-columns:minmax(0,1fr) auto;gap:.1rem .6rem;padding:.77rem .88rem}
+ .stay-comparison nav span:last-child{grid-column:2;grid-row:1/3}
+ .stay-comparison nav span:first-of-type{grid-column:1}
+}

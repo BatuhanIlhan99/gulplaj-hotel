@@ -120,18 +120,25 @@
   {
     "slug": "erdek-konaklama",
     "label": "Erdek’te konaklama",
-    "title": "Erdek Otelleri: Denize Sıfır Konaklama | Gülplaj Hotel",
-    "description": "Erdek Çuğra sahilinde otel seçimi: deniz manzaralı odalar, ücretsiz şezlong ve şemsiye, kahvaltı ve yarım pansiyon. Tarihiniz için fiyat alın.",
-    "heading": "Erdek’te otel seçimi ve denize sıfır konaklama",
-    "eyebrow": "ERDEK KONAKLAMA REHBERİ",
-    "intro": "Güne denize girerek başlayın, kahvaltıdan sonra ister Çuğra sahilinde kalın ister Kapıdağ’ı keşfe çıkın. Gülplaj’da oda seçerken ve fiyatları karşılaştırırken işinize yarayacak ayrıntıları bir araya getirdik.",
-    "photoKey": "roomPhoto",
+    "title": "Erdek Otelleri İçin Konum ve Fiyat Rehberi | Gülplaj",
+    "description": "Çuğra, Erdek Limanı çevresi ve Ocaklar’ı karşılaştırın. Kaç oda gerektiğini görün, Gülplaj’dan oda kahvaltı ve yarım pansiyon fiyatı isteyin.",
+    "heading": "Erdek’te nerede kalınır?",
+    "eyebrow": "GÜLPLAJ HOTEL · KONAKLAMA REHBERİ",
+    "intro": "Sabah ilk iş denize mi gireceksiniz, yoksa erkenden feribota mı bineceksiniz? Erdek otelleri arasında seçim yaparken önce konuma, sonra aileniz için toplam fiyata bakın.",
+    "photoKey": "heroPhoto",
     "sections": [
       {
-        "heading": "Erdek otelleri arasında seçim yaparken",
+        "id": "bolge-secimi",
+        "heading": "Çuğra, liman çevresi veya Ocaklar?",
         "paragraphs": [
-          "Erdek’te denize sıfır bir otel arıyorsanız odanızla kumsal arasında ne olduğunu sorun. Gülplaj’da yalnızca sahil yürüyüş yolunu geçersiniz. Şezlong ve şemsiye için ayrıca ücret ödemezsiniz.",
-          "Otelimizde yüzme havuzu bulunmaz. Sahilde sizi nelerin beklediğini görmek için otelin önündeki yola ve kumsala birlikte bakalım."
+          "Gülplaj Hotel, Erdek’in Çuğra sahilinde. Otelimizden iskeleye yürüyüş rotasını ve Ocaklar’a araçla gidiş yolunu haritada görebilirsiniz."
+        ]
+      },
+      {
+        "heading": "Gülplaj’dan Çuğra Plajı’na",
+        "paragraphs": [
+          "Otelin önündeki sahil yürüyüş yolunu geçince kumsaldasınız. Havlunuzu odada unutsanız bile geri dönmek kolay. Misafirlerimiz plajdaki şezlong ve şemsiyelerimizi ücretsiz kullanır.",
+          "Otelimizde yüzme havuzu bulunmaz. Fotoğraflarda önce otelin önündeki yolu, sonra denize gireceğiniz sahili görebilirsiniz."
         ],
         "id": "otel-secimi",
         "links": [
@@ -146,48 +153,23 @@
         ]
       },
       {
-        "heading": "Oda ve balkon manzarası",
+        "heading": "Çocuklarla kaç oda gerekir?",
         "paragraphs": [
-          "Tüm odalarımız deniz manzaralıdır. Balkonda kahvenizi içmek istiyorsanız balkonlu oda istediğinizi ayrıca belirtin. Yatak düzenini ve kat tercihinizi de rezervasyon onayından önce birlikte netleştirelim."
+          "İki yetişkin ve bir çocuk için müsaitse ek yataklı tek oda hazırlayabiliriz. İki yetişkin ve iki çocuk için en az iki oda gerekir. Ücretsiz konaklayan çocuklar da oda kapasitesine dahildir.",
+          "Çocuğunuzun giriş günündeki yaşını esas alıyoruz. 0–6 yaş ücretsiz. 7–12 yaş için yetişkin ücretinin yarısını ödersiniz. 13 yaşından itibaren yetişkin tarifesi geçerli."
         ],
-        "id": "sahil-ve-manzara",
+        "id": "misafirler-ve-oda",
         "links": [
           {
-            "label": "Oda, banyo ve balkon fotoğrafları",
-            "target": "/fotograflar/"
-          }
-        ]
-      },
-      {
-        "heading": "Gülplaj Otel’de konaklamayı planlayın",
-        "paragraphs": [
-          "Odanızda klima ve özel banyo, ortak alanlarda Wi-Fi var. Arabayla geliyorsanız otopark ücretsiz. Giriş ve çıkış gününüzdeki planınızı yaparken oda teslim saatlerini de dikkate alın."
-        ],
-        "id": "gulplajda-konaklama",
-        "links": [
-          {
-            "label": "Gülplaj Hotel oda özellikleri",
+            "label": "Ek yatak ve oda seçenekleri",
             "target": "/odalar/"
           }
         ]
       },
       {
-        "heading": "Aileler ve birden fazla oda",
+        "heading": "Akşam yemeği fiyata dahil mi?",
         "paragraphs": [
-          "İki yetişkin ve bir çocuk için yer varsa ek yataklı tek oda hazırlayabiliriz. Dört kişilik bir aile için en az iki oda gerekir. Çocukların yaşlarını belirtin, birbirine yakın odaların müsaitliğini kontrol edelim."
-        ],
-        "id": "misafirler-ve-oda",
-        "links": [
-          {
-            "label": "Çocuk ve özel talepler için bilgiler",
-            "target": "/sik-sorulan-sorular/"
-          }
-        ]
-      },
-      {
-        "heading": "Erdek’te yarım pansiyon veya oda kahvaltı",
-        "paragraphs": [
-          "Sabah kahvaltısı her iki pakette de var. Akşam Erdek’i keşfetmek isterseniz oda kahvaltıyı, plajdan sonra terasımızda yemek isterseniz yarım pansiyonu seçebilirsiniz."
+          "Her iki pakette de kahvaltı var. Akşamları Erdek’te farklı yerler denemek istiyorsanız oda kahvaltı size uygun olabilir. Denizden çıkıp otelin terasında sofraya oturmak isterseniz yarım pansiyona akşam yemeği de dahil. Öğle yemeği iki pakete de dahil değil."
         ],
         "id": "paket-kapsami",
         "links": [
@@ -198,16 +180,42 @@
         ]
       },
       {
-        "heading": "Erdek otel fiyatlarını nasıl karşılaştırabilirsiniz?",
+        "heading": "Erdek otel fiyatları nasıl karşılaştırılır?",
         "paragraphs": [
-          "Bir teklifteki kişi başı fiyatı diğerindeki oda fiyatıyla karıştırmamak için aynı tarihler, oda sayısı ve çocuk yaşlarıyla teklif isteyin. Kaç gece ve hangi öğünler için ödeme yapacağınızı, vergiler dahil toplam konaklama bedeli ile birlikte kontrol edin.",
-          "Gülplaj’da teklif istemek için ödeme yapmanız gerekmez. Tarihlerinizi ve misafir sayısını iletin, uygun odaları ve koşulları paylaşalım. Rezervasyonunuz otelin yazılı onayıyla kesinleşir."
+          "Aynı giriş ve çıkış tarihleri, aynı oda sayısı ve çocukların aynı yaşları için teklif alın. Bir yerde kişi başı gecelik fiyat, diğerinde tüm aile için fiyat görebilirsiniz. Her iki teklifte de vergiler dahil toplam konaklama bedelini, kaporayı ve iptal koşullarını kontrol edin.",
+          "Gülplaj’da oda kahvaltı ve yarım pansiyon için iki ayrı toplam fiyat isteyebilirsiniz. Talebinizi WhatsApp’tan gönderirsiniz. Bu adımda ödeme alınmaz. Rezervasyonunuz otelin yazılı onayıyla kesinleşir."
         ],
         "id": "siteden-rezervasyon",
         "links": [
           {
-            "label": "Fiyat ve müsaitlik sorun",
-            "target": "/rezervasyon/"
+            "label": "Rezervasyon ve iptal soruları",
+            "target": "/sik-sorulan-sorular/"
+          }
+        ]
+      },
+      {
+        "heading": "Deniz manzarası ve balkon",
+        "paragraphs": [
+          "Gülplaj’da tüm odalar deniz manzaralı ve iki kişilik. Sabah kahvenizi balkonda içmek isterseniz teklif formunda “Balkonlu oda” seçeneğini işaretleyin. Balkon ve yatak tercihinizi müsaitliğe göre yazılı olarak teyit edelim."
+        ],
+        "id": "sahil-ve-manzara",
+        "links": [
+          {
+            "label": "Oda, banyo ve balkon fotoğrafları",
+            "target": "/fotograflar/"
+          }
+        ]
+      },
+      {
+        "heading": "Gülplaj Otel’de konaklamayı planlarken",
+        "paragraphs": [
+          "Arabayla geliyorsanız otopark ücretsiz. Odanızda klima ve özel banyo, ortak alanlarda Wi-Fi var. Erken varacaksanız yola çıkmadan önce odanızın ne zaman hazır olacağını resepsiyonumuza sorun."
+        ],
+        "id": "gulplajda-konaklama",
+        "links": [
+          {
+            "label": "Gülplaj Hotel oda özellikleri",
+            "target": "/odalar/"
           }
         ]
       },
@@ -227,6 +235,20 @@
             "target": "/balikesir-deniz-tatili/"
           }
         ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Balıkesir İl Kültür ve Turizm Müdürlüğü · Erdek kıyıları",
+        "url": "https://balikesir.ktb.gov.tr/TR-90608/kiyi-turizmi.html"
+      },
+      {
+        "label": "Balıkesir Büyükşehir Belediyesi · Ocaklar Halk Plajı",
+        "url": "https://balikesir.bel.tr/haberler/akinin-cevreci-vizyonuyla-erdeke-iki-yeni-mavi-bayrak-kazandirildi"
+      },
+      {
+        "label": "Balıkesir Toplu Taşıma · Erdek Limanı ve otogar adresleri",
+        "url": "https://www.balikesirulasim.com.tr/sayfa/terminaller"
       }
     ]
   },
@@ -290,6 +312,10 @@
           {
             "label": "Erdek ve Kapıdağ gezi rehberi",
             "target": "/erdek-gezi-rehberi/"
+          },
+          {
+            "label": "Çuğra mı, liman çevresi mi, Ocaklar mı?",
+            "target": "/erdek-konaklama/"
           }
         ]
       }
@@ -361,6 +387,10 @@
           {
             "label": "Konaklama ve rezervasyon soruları",
             "target": "/sik-sorulan-sorular/"
+          },
+          {
+            "label": "Otel tekliflerini toplam fiyata göre karşılaştırın",
+            "target": "/erdek-konaklama/"
           }
         ]
       }
@@ -494,6 +524,12 @@
         "heading": "Erdek Otogarı’ndan ve limandan otele ulaşım",
         "paragraphs": [
           "Otobüsten Atatürk Mahallesi’ndeki Erdek Garajı’nda indiyseniz başlangıç noktası olarak otogarı seçin. Deniz yoluyla doğrudan Erdek’e geldiyseniz Yalı Mahallesi’ndeki feribot iskelesinden yol tarifi alın."
+        ],
+        "links": [
+          {
+            "label": "Erdek’te nerede kalınır?",
+            "target": "/erdek-konaklama/"
+          }
         ]
       },
       {
@@ -659,6 +695,10 @@
           {
             "label": "Gülplaj Hotel iletişim bilgileri",
             "target": "/konum-ulasim/"
+          },
+          {
+            "label": "Aileniz için oda sayısını ve iki paket fiyatını karşılaştırın",
+            "target": "/erdek-konaklama/"
           }
         ]
       }

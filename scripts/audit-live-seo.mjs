@@ -1,7 +1,7 @@
 // Read-only audit of the deployed site. Run from the repository root with Node 22+.
 // An optional output filename records the result; no credentials or cookies are used.
 import fs from 'node:fs';
-import {origin,phoneHref} from './seo-core.mjs';
+import {origin,phoneHref,homeTitle,escapeHtml} from './seo-core.mjs';
 
 const pages=JSON.parse(fs.readFileSync('content/seo-pages.json','utf8'));
 const paths=['/','/en/',...pages.map(p=>'/'+p.slug+'/')];
@@ -50,6 +50,24 @@ await batch(paths,async route=>{
   const hotel=graph?.find(item=>item['@type']==='Hotel');
   check(route,'Hotel and page structured data resolve',hotel&&graph?.some(item=>item['@type']==='WebPage'&&item.url===origin+route));
   const webPage=graph?.find(item=>item['@type']==='WebPage');
+  for(const [key,text,value] of [['title',title,webPage?.name],['description',description,webPage?.description]]){
+    check(route,'Search and share '+key+' agree with the page',text&&decode(text)===value&&
+      ['property="og:','name="twitter:'].every(prefix=>html.includes('<meta '+prefix+key+'" content="'+text+'">')));
+  }
+  if(route==='/'){
+    check(route,'Official title and managed description on home',webPage?.name===homeTitle&&webPage?.description===data?.metaDescription);
+    check(route,'Direct link from home to the Erdek guide',html.split('<aside class="direct-benefits"')[1]?.split('</aside>')[0]?.includes('href="./erdek-konaklama/"'));
+  }else if(route==='/erdek-konaklama/'){
+    const guide=pages.find(item=>item.slug==='erdek-konaklama');
+    check(route,'Current Erdek comparison heading and search text',webPage?.name===guide.title&&webPage?.description===guide.description&&html.includes('<h1>'+escapeHtml(guide.heading)+'</h1>'));
+    const areas=html.split('<dl class="coast-choice">')[1]?.split('</dl>')[0]||'';
+    check(route,'Three locations and two outbound routes',/Çuğra sahili[\s\S]*Erdek Limanı çevresi[\s\S]*Ocaklar/.test(areas)&&['walking','driving'].every(mode=>areas.includes('travelmode='+mode+'"')));
+    const plans=html.split('<div class="stay-comparison">')[1]?.split('</nav>')[0]||'';
+    check(route,'Three family presets point to the on-site two-package enquiry',['','aile=2-1&amp;','aile=2-2&amp;'].every(code=>plans.includes('href="../rezervasyon/?'+code+'paket=ikisi#stay-request"')));
+  }else if(route!=='/en/'&&pages.find(p=>'/'+p.slug+'/'===route)?.sections.some(section=>section.links?.some(link=>link.target==='/erdek-konaklama/'))){
+    const article=html.split('<article>')[1]?.split('</article>')[0];
+    check(route,'Contextual path to the Erdek comparison',article?.includes('href="../erdek-konaklama/"'));
+  }
   const cover=html.match(/<img\b[^>]*\bfetchpriority="high"[^>]*>/)?.[0]||'';
   const src=cover.match(/\ssrc="(?:\.\.?\/)([^"]+)"/)?.[1];
   const rendered=data?.gallery.find(p=>p?.src===src);

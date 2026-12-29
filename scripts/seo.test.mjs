@@ -44,6 +44,46 @@ test('Sitemap includes exactly the canonical public routes and only existing ima
   assert(!robots.includes('Disallow: /admin'),'Allow crawlers to read the admin noindex directive');
 });
 
+test('Official home page and Erdek comparison guide serve different search needs',()=>{
+  const guide=fs.readFileSync('dist/erdek-konaklama/index.html','utf8');
+  assert.match(main,/<title>Gülplaj Otel Erdek [^<]*Resmî Site<\/title>/);
+  const benefits=main.split('<aside class="direct-benefits"')[1].split('</aside>')[0];
+  assert(benefits.includes('href="./erdek-konaklama/"'));
+  for(const html of [main,guide]){
+    const web=blocks(html)[0]['@graph'].find(node=>node['@type']==='WebPage');
+    assert.equal(decode(html.match(/<title>([^<]+)<\/title>/)[1]),web.name);
+    assert.equal(decode(html.match(/name="description" content="([^"]+)"/)[1]),web.description);
+    assert.equal(decode(html.match(/property="og:title" content="([^"]+)"/)[1]),web.name);
+    assert.equal(decode(html.match(/property="og:description" content="([^"]+)"/)[1]),web.description);
+    assert(!html.includes('<main data-nosnippet'));
+    assert.match(html,/<div class="guest-assistant" data-nosnippet>/);
+  }
+  assert.match(main,/<div class="stay-fields" data-nosnippet>/);
+  assert.match(guide,/<h1>Erdek’te nerede kalınır\?<\/h1>/);
+  assert.match(guide,/<dl class="coast-choice">[\s\S]*<dt>Çuğra sahili<\/dt>[\s\S]*<dt>Erdek Limanı çevresi<\/dt>[\s\S]*<dt>Ocaklar<\/dt>/);
+  assert(guide.includes('https://balikesir.ktb.gov.tr/TR-90608/kiyi-turizmi.html'));
+  assert(guide.includes('https://www.balikesirulasim.com.tr/sayfa/terminaller'));
+  assert(!/₺|\d+ TL\b/.test(guide));
+  for(const slug of ['odalar','fotograflar','cugra-plaji','konum-ulasim','yarim-pansiyon','balikesir-deniz-tatili','erdek-gezi-rehberi','sik-sorulan-sorular']){
+    const article=fs.readFileSync('dist/'+slug+'/index.html','utf8').split('<article>')[1].split('</article>')[0];
+    assert(article.includes('href="../erdek-konaklama/"'),slug);
+  }
+});
+
+test('Comparison links carry only meal choice and optional room preset to our request form',()=>{
+  const guide=fs.readFileSync('dist/erdek-konaklama/index.html','utf8');
+  const options=guide.split('<div class="stay-comparison">')[1].split('</nav>')[0];
+  const urls=[...options.matchAll(/href="([^"]+)"/g)].map(m=>new URL(decode(m[1]),origin+'/erdek-konaklama/'));
+  assert.deepEqual(urls.map(u=>u.searchParams.get('aile')),[null,'2-1','2-2']);
+  for(const url of urls){
+    assert.equal(url.origin,origin);
+    assert.equal(url.pathname,'/rezervasyon/');
+    assert.equal(url.hash,'#stay-request');
+    assert.equal(url.searchParams.get('paket'),'ikisi');
+    assert([...url.searchParams.keys()].every(key=>['paket','aile'].includes(key)));
+  }
+});
+
 test('Search intent targets resolve to indexable information pages with useful navigation',()=>{
   const intent=read('content/search-intent.json');
   const known=new Set(documents.map(d=>new URL(d.url).pathname));
@@ -319,7 +359,7 @@ test('Homepage has a real photo story between packages and the gallery, with pro
 test('Erdek and Balıkesir search pages help guests compare beach access and meal plans accurately',()=>{
   const erdek=fs.readFileSync('dist/erdek-konaklama/index.html','utf8');
   const balikesir=fs.readFileSync('dist/balikesir-deniz-tatili/index.html','utf8');
-  assert(erdek.includes('Erdek Otelleri: Denize Sıfır Konaklama'));
+  assert(erdek.includes('Erdek Otelleri İçin Konum ve Fiyat Rehberi'));
   assert(erdek.includes('Otelimizde yüzme havuzu bulunmaz'));
   assert(erdek.includes('vergiler dahil toplam konaklama bedeli'));
   assert(balikesir.includes('tesiste havuz yoktur'));
@@ -523,6 +563,25 @@ test('Sitemap images are the originals of photographs actually rendered on that 
     for(const image of data.gallery){
       const shown=html.includes('/'+image.src+'"')||html.includes('/'+image.src+' 960w');
       assert.equal(list.includes(origin+'/'+image.original),shown,file+' '+image.src);
+    }
+  }
+});
+
+test('Guest routes start at the official hotel pin and use specific destinations',()=>{
+  const route=pages.find(p=>p.slug==='erdek-konaklama');
+  for(const maps of [mapsUrl,null]){
+    const html=renderDetailPage(data,route,pages,maps,renditions);
+    const locations=html.split('<dl class="coast-choice">')[1].split('</dl>')[0];
+    const routes=[...locations.matchAll(/href="(https:[^"]+)"/g)].map(m=>new URL(decode(m[1])));
+    assert.equal(routes.length,2);
+    const hotel=new URL(directionsUrl(data,maps)).searchParams.get('destination');
+    assert.deepEqual(routes.map(r=>r.searchParams.get('travelmode')),['walking','driving']);
+    assert(routes[0].searchParams.get('destination').includes('Erdek Feribot İskelesi'));
+    assert(routes[1].searchParams.get('destination').includes('Ocaklar Halk Plajı'));
+    for(const url of routes){
+      assert.equal(url.origin+url.pathname,'https://www.google.com/maps/dir/');
+      assert.equal(url.searchParams.get('api'),'1');
+      assert.equal(url.searchParams.get('origin'),hotel);
     }
   }
 });

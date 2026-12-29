@@ -22,6 +22,9 @@ function runAudit(mode){
       if(${JSON.stringify(mode)}==='unpaired'&&url.pathname==='/')body=body.replace('rel="alternate" hreflang="en"','rel="alternate"');
       if(${JSON.stringify(mode)}==='incorrect-cover'&&url.pathname==='/')body=body.replace('"primaryImageOfPage":{','"primaryImageOfPage":{"url":"other"},"discard":{');
       if(${JSON.stringify(mode)}==='missing-album'&&url.pathname==='/fotograflar/')body=body.replace('id="photos-','id="empty-');
+      if(${JSON.stringify(mode)}==='stale-title'&&url.pathname==='/')body=body.replace('property="og:title" content="','property="og:title" content="Old ');
+      if(${JSON.stringify(mode)}==='missing-plan'&&url.pathname==='/erdek-konaklama/')body=body.replace('aile=2-2&amp;paket=ikisi','aile=2-2');
+      if(${JSON.stringify(mode)}==='weak-link'&&url.pathname==='/cugra-plaji/')body=body.replace('href="../erdek-konaklama/"','href="../"');
       return {status:missing?404:200,url:alias?canonical+'/':String(url),redirected:alias,headers:new Headers(),text:async()=>body};
     };
     await import('./scripts/audit-live-seo.mjs');
@@ -43,6 +46,14 @@ test('Live audit reports malformed server responses as failures without crashing
 
 test('English breadcrumb names and reciprocal language links are verified on the published HTML',()=>{
   for(const [mode,scope,rule] of [['unnamed','/en/','Named breadcrumb'],['unpaired','/','Reciprocal alternate']]){
+    const {status,report}=runAudit(mode);
+    assert.equal(status,1);
+    assert(report.failures.some(f=>f.scope===scope&&f.name.startsWith(rule)));
+  }
+});
+
+test('Live checks detect inconsistent search previews, missing package options and contextual links',()=>{
+  for(const [mode,scope,rule] of [['stale-title','/','Search and share title'],['missing-plan','/erdek-konaklama/','Three family presets'],['weak-link','/cugra-plaji/','Contextual path']]){
     const {status,report}=runAudit(mode);
     assert.equal(status,1);
     assert(report.failures.some(f=>f.scope===scope&&f.name.startsWith(rule)));

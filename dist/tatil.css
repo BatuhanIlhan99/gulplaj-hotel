@@ -38,7 +38,7 @@
 #plaj h2,#plaj p{color:white}
 #plaj em{color:#ffefcc}
 #plaj p:not(.eyebrow){max-width:53ch;line-height:1.6}
-.day-more,#erdek{padding:1.3rem 6%;background:#f5f3ec}
+.day-more{padding:1.3rem 6%;background:#f5f3ec}
 .day-more summary,.amenities summary{cursor:pointer;font-weight:600;padding:.65rem 0}
 .day-more .gulplaj-day{padding-inline:0}
 .guest-home .service-icons{padding:1.5rem 0;grid-template-columns:repeat(6,1fr);color:#174f54;background:transparent}
@@ -139,6 +139,9 @@
 .direct-benefits li{display:flex;align-items:flex-start;gap:.8rem;line-height:1.4;font-size:.94rem}
 .direct-benefits svg{flex:none;box-sizing:content-box;padding:.5rem;border-radius:50%;background:#dfebe5;color:#165948}
 .direct-benefits li strong{font-weight:600}
+.direct-benefits .hotel-choice-link{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;margin:.55rem 0 0;font-weight:600;font-size:.93rem;line-height:1.55;text-decoration:underline;text-underline-offset:.23em;color:#11584d}
+.hotel-choice-link span{font-size:1.1rem}
+#erdek{scroll-margin-top:7rem}
 .direct-benefits li p{margin:.1rem 0 0;color:#405b65;font-size:.9rem;line-height:1.4;text-wrap:pretty}
 .stay-request .stay-preferences{border-block:1px solid #ccdcd9;min-width:0;color:#165548;text-align:left}
 .stay-request .stay-preferences summary{display:flex;align-items:center;gap:.4rem;cursor:pointer;min-height:46px;padding:.55rem .15rem;font-size:.92rem;font-weight:600;line-height:1.35;list-style:none}

@@ -7,7 +7,7 @@ export function stayRequest(data,phoneHref,lang='tr',terms='./rezervasyon/#kosul
   const opt=(start,n,sel)=>Array.from({length:n},(_,i)=>'<option'+(i+start===sel?' selected':'')+'>'+(i+start)+'</option>').join('');
   return `<form id="stay-request" class="stay-request" data-mobile="${url.split('/').at(-1)}" hidden>
     <p class="stay-prefill" data-stay-prefill hidden></p>
-    <div class="stay-fields">
+    <div class="stay-fields" data-nosnippet>
       <label>${t('Giriş tarihi','Check-in')}<input name="arrival" type="date" required aria-describedby="stay-date-error"></label>
       <label>${t('Çıkış tarihi','Check-out')}<input name="departure" type="date" required aria-describedby="stay-date-error"></label>
       <label>${t('Yetişkin','Adults')}<select name="adults">${opt(1,10,2)}</select></label>
@@ -16,7 +16,7 @@ export function stayRequest(data,phoneHref,lang='tr',terms='./rezervasyon/#kosul
     <p class="stay-warning" id="stay-date-error" role="alert" hidden></p>
     <p class="stay-note age-note" data-age-note hidden>${t('Çocukların giriş günündeki yaşlarını girin. 1 yaşından küçük bebekler için 0 yazın.','Enter each child’s age at check-in. Use 0 for babies under one year old.')}</p>
     <div class="stay-fields" data-ages></div>
-    <div class="stay-fields stay-options">
+    <div class="stay-fields stay-options" data-nosnippet>
       <label>${t('Oda sayısı','Rooms')}<select name="rooms" aria-describedby="stay-room-error">${opt(1,10,1)}</select></label>
       <label>${t('Yemek paketi','Meal plan')}<select name="meal"><option>${t('Karar vermedim','Not decided')}</option><option>${t('Oda Kahvaltı','Bed & breakfast')}</option><option>${t('Yarım Pansiyon','Half board')}</option><option>${t('İkisini de sor','Compare both')}</option></select></label>
     </div>

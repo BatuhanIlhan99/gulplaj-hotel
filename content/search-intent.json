@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-28",
+  "reviewedAt": "2026-12-29",
   "measurementStatus": "Revised intent map; performance is measured in authorized Search Console, not asserted in the public repository.",
   "groups": [
     {
@@ -21,7 +21,9 @@
       "target": "/",
       "intent": "Erdek'te otel ve sahil konaklaması seçme",
       "queries": [
+        "erdek otel",
         "erdek denize sıfır otel",
+        "erdek denize sıfır oteller",
         "erdek sahil oteli",
         "erdek aile oteli"
       ],
@@ -33,7 +35,6 @@
       "intent": "Erdek otelleri arasında konum, oda, yemek paketi ve fiyat üzerinden seçim yapma",
       "queries": [
         "erdek otelleri",
-        "erdek otel",
         "erdek konaklama",
         "erdek otel fiyatları",
         "erdek’te nerede kalınır",
