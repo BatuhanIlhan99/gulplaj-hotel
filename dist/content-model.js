@@ -25,6 +25,14 @@
       seen.add(p.src);return {src:p.src,original:p.original,title:p.title.trim(),alt:p.alt.trim(),width:p.width,height:p.height,category:p.category};
     });
   }
+  const petLabel='Evcil hayvanımla geleceğim · Ek ücret yok';
+  const petFaq=Object.freeze({
+    question:'Evcil hayvanımla konaklayabilir miyim?',
+    answer:'Evet, evcil hayvanınızla konaklayabilirsiniz. Ek ücret almıyoruz.'
+  });
+  function guestFaq(data){
+    return data.petsStayFree===true?[...data.faq,petFaq]:data.faq;
+  }
   function validate(data,catalog){
     if(!data||data.version!==1) throw new Error('İçerik dosyasının sürümü desteklenmiyor.');
     const clean={version:1};
@@ -38,6 +46,8 @@
       if(typeof data[key]!=='string'||!/^([01]\d|2[0-3]):[0-5]\d$/.test(data[key])) throw new Error('Giriş ve çıkış saatlerini kontrol edin.');
       clean[key]=data[key];
     }
+    if(data.petsStayFree!==undefined&&typeof data.petsStayFree!=='boolean')throw new Error('Evcil hayvan seçimini kontrol edin.');
+    clean.petsStayFree=data.petsStayFree===true;
     clean.gallery=gallery(data,catalog);
     const allowed=new Set(clean.gallery.map(p=>p.src));
     const defaults={storyPhoto:'assets/previews/general/general-courtyard-jolly-00.jpg',experiencePhoto:'assets/previews/general/general-restaurant-22.jpg'};
@@ -49,7 +59,7 @@
     });
     return clean;
   }
-  const api={validate,gallery,limits,photoKeys,categories,homeAlbums,uploadPath};
+  const api={validate,gallery,limits,photoKeys,categories,homeAlbums,uploadPath,guestFaq,petFaq,petLabel};
   if(typeof module==='object'&&module.exports) module.exports=api;
   else root.GulplajContent=Object.freeze(api);
 })(typeof window==='undefined'?globalThis:window);

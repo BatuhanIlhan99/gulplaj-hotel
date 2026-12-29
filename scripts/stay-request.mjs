@@ -1,3 +1,4 @@
+import contentModel from '../dist/content-model.js';
 import {guestWhatsAppHref} from './guest-assistant.mjs';
 
 export function stayRequest(data,phoneHref,lang='tr',terms='./rezervasyon/#kosullar'){
@@ -40,8 +41,9 @@ export function stayRequest(data,phoneHref,lang='tr',terms='./rezervasyon/#kosul
       <div class="stay-checks">
         <label><input type="checkbox" name="balcony">${t('Balkonlu oda','Room with a balcony')}</label>
         <label><input type="checkbox" name="cot">${t('Bebek yatağı','Baby cot')}</label>
+        ${data.petsStayFree===true?'<label><input type="checkbox" name="pet">'+t(contentModel.petLabel,'I’m bringing my pet · No extra charge')+'</label>':''}
       </div>
-      <p class="stay-note">${t('Tercihleriniz isteğe bağlıdır. Otel, müsaitliği size yazılı olarak bildirir.','Requests are optional and subject to availability. The hotel will confirm in writing.')}</p>
+      <p class="stay-note">${t('Yatak ve balkon tercihleriniz için otel müsaitliği size yazılı olarak bildirir.','The hotel will confirm bed and balcony requests in writing, subject to availability.')}</p>
     </details>
     <div class="stay-info" aria-live="polite"><p data-details></p><p data-quote></p></div>
     <p class="stay-note">${t('Bu bir fiyat talebidir. Rezervasyonunuz otelin yazılı onayıyla kesinleşir. Bilgileriniz sitede saklanmaz.','This is a quote request. Your booking requires written confirmation from the hotel. Your details are not stored on this site.')}</p>

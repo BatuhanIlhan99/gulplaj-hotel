@@ -109,3 +109,17 @@ test('Arbitrary upload paths, SVGs and unauthenticated media writes are rejected
   for(const fileOverride of [{path:'../../.github/workflows/deploy.yml'}, {base64:btoa('<svg onload="bad()"/>') }])await assert.rejects(github.create('test-only',transport).saveMedia({...data,gallery:[...data.gallery,uploaded]},'old',[{...file,...fileOverride}]));
   assert.equal(calls,0);
 });
+
+test('One confirmed pet policy controls the FAQ and does not alter the operator’s own questions',()=>{
+  const current=model.validate({...data,petsStayFree:true},catalog);
+  const manual=JSON.stringify(current.faq);
+  assert.equal(model.guestFaq(current).length,current.faq.length+1);
+  assert.equal(model.guestFaq(current).filter(q=>q.question===model.petFaq.question).length,1);
+  assert.equal(JSON.stringify(current.faq),manual);
+  for(const value of [undefined,false]){
+    const disabled=model.validate({...data,petsStayFree:value},catalog);
+    assert.equal(disabled.petsStayFree,false);
+    assert.deepEqual(model.guestFaq(disabled),disabled.faq);
+  }
+  for(const invalid of ['false','true',null,0,1])assert.throws(()=>model.validate({...data,petsStayFree:invalid},catalog));
+});

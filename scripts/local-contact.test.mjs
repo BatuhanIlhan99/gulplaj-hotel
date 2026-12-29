@@ -85,3 +85,29 @@ test('Family and parking terms match the hotel rules in the guides, quote and as
   assert(en.includes('One child aged 0–6 per room stays free.'));
   assert(en.includes('On-site parking is free'));
 });
+
+test('Pet information, the optional quote checkbox and translated pages follow the hotel setting',async()=>{
+  const {renderBookingPage}=await import('./booking-page.mjs');
+  const {englishPage}=await import('./english-page.mjs');
+  const {guestAssistant,faqHtml}=await import('./seo-core.mjs');
+  const renditions=JSON.parse(read('dist/photo-renditions.json'));
+  for(const on of [true,false]){
+    const subject={...data,petsStayFree:on};
+    const en=englishPage(subject,maps,renditions);
+    const booking=renderBookingPage(subject);
+    const hotel=structuredData(subject,page,maps)['@graph'].find(p=>p['@type']==='Hotel');
+    assert.equal(hotel.petsAllowed,on?true:undefined);
+    assert.equal(hotel.amenityFeature.some(x=>x.name==='Evcil hayvanlar için ek ücret yok'),on);
+    for(const html of [guestAssistant(subject),faqHtml(subject),booking])assert.equal(html.includes('Ek ücret almıyoruz.'),on);
+    for(const html of [booking,en])assert.equal(html.includes('type="checkbox" name="pet"'),on);
+    assert.equal(en.includes('Pets are welcome at no extra charge.'),on);
+    assert(!en.includes('name="pet" checked')&&!booking.includes('name="pet" checked'));
+    assert(booking.includes('name="bedding"'));
+  }
+});
+
+test('No rendered hotel page points at the old redirected domain',()=>{
+  for(const file of ['index.html','en/index.html','rezervasyon/index.html',...pages.map(p=>p.slug+'/index.html')]){
+    assert.doesNotMatch(read('dist/'+file),/hotelgulplaj\.com/i,file);
+  }
+});

@@ -177,3 +177,21 @@ body:has(.guest-assistant-launch:not([hidden])) > .site-music {
 .guest-assistant-launch .guest-assistant-icon{display:grid;place-items:center;background:none;color:white}
 .guest-assistant-launch .guest-assistant-icon:before,.guest-assistant-launch span+span{display:none}
 .guest-assistant-launch .guest-assistant-icon svg{width:29px;height:29px}
+
+/* Keep contact actions and the close button reachable while reading a long answer. */
+.guest-assistant-panel[open] { display:flex; flex-direction:column; overflow:hidden; }
+.guest-assistant-header, .guest-assistant-contact { flex:none; }
+.guest-assistant-body { min-height:0; overflow-y:auto; overscroll-behavior:contain; }
+@media (max-height:740px) {
+  .guest-assistant-header { padding:.55rem .8rem; }
+  .guest-assistant-body { padding:.3rem .8rem; }
+  .guest-assistant-body > p { display:none; }
+  .guest-assistant-contact { grid-template-columns:minmax(0,1fr) minmax(5rem,.53fr); padding:.4rem .8rem .65rem; }
+  .guest-assistant-contact a { text-align:center; line-height:1.25; padding-inline:.25rem; box-sizing:border-box; }
+  .guest-assistant-contact a:only-child { grid-column:1/-1; }
+  .guest-assistant-call { border:1px solid #b6cfc5; }
+}
+@media (max-height:460px) {
+  .guest-assistant-panel { --assistant-bottom:calc(.5rem + env(safe-area-inset-bottom)); }
+  .guest-assistant-header p { display:none; }
+}

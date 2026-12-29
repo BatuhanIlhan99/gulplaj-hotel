@@ -1,3 +1,4 @@
+import contentModel from '../dist/content-model.js';
 import {guideDetail,guideAction} from './guide-details.mjs';
 import {albumIds,albumIndex,galleryGroups,renderAlbums} from './photo-albums.mjs';
 import {familyPlans,familyRates} from './family-plans.mjs';
@@ -128,13 +129,14 @@ export function renderStaticContent(html,data){
   return html;
 }
 
-export function faqHtml(data){return data.faq.map(item=>`<details name="guest-faq"><summary>${escapeHtml(item.question)}</summary><p>${escapeHtml(item.answer)}</p></details>`).join('');}
+export function faqHtml(data){return contentModel.guestFaq(data).map(item=>`<details name="guest-faq"><summary>${escapeHtml(item.question)}</summary><p>${escapeHtml(item.answer)}</p></details>`).join('');}
 
 export function structuredData(data,page,mapsUrl,cover){
   const pin=hotelPin(mapsUrl);
   const english=page?.slug==='en';
   if(page&&!page.label?.trim())throw Error('Missing breadcrumb name for '+page.slug);
   const amenities=english?['Air conditioning','Private bathroom','Restaurant','Wi-Fi in common areas','Free on-site parking for guests','Free beach loungers and umbrellas']:['Klima','Özel banyo','Restoran','Ortak alanlarda Wi-Fi','Tesis içinde ücretsiz misafir otoparkı','Misafirlere ücretsiz şezlong ve şemsiye'];
+  if(data.petsStayFree===true)amenities.push(english?'Pets stay free of charge':'Evcil hayvanlar için ek ücret yok');
   const photo=cover||imageFor(data,page?.photoKey||'heroPhoto');
   const url=page?absolute(page.slug+'/'):origin+'/';
   const graph=[{
@@ -147,6 +149,7 @@ export function structuredData(data,page,mapsUrl,cover){
     address:{'@type':'PostalAddress',streetAddress:data.address.split('\n')[0],addressLocality:'Erdek',addressRegion:'Balıkesir',postalCode:'10500',addressCountry:'TR'},
     image:[...new Set(['heroPhoto','roomPhoto','storyPhoto'].map(key=>absolute(imageFor(data,key).original)))],
     checkinTime:data.checkIn+':00',checkoutTime:data.checkOut+':00',hasMap:mapsUrl,
+    ...(data.petsStayFree===true?{petsAllowed:true}:{}),
     amenityFeature:amenities.map(name=>({'@type':'LocationFeatureSpecification',name,value:true}))
   },{'@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:'Gülplaj Hotel',alternateName:['Gülplaj Otel','Gulplaj Hotel'],inLanguage:['tr-TR','en'],publisher:{'@id':origin+'/#hotel'}},
   {'@type':'WebPage','@id':url+'#webpage',url,name:page?.title||homeTitle,description:page?.description||data.metaDescription,inLanguage:english?'en':'tr-TR',isPartOf:{'@id':origin+'/#website'},about:{'@id':origin+'/#hotel'},primaryImageOfPage:{'@type':'ImageObject',url:absolute(photo.original),contentUrl:absolute(photo.original),thumbnailUrl:absolute(photo.src),description:page?.photoAlt||photo.alt,width:photo.width,height:photo.height},...(page?{breadcrumb:{'@id':url+'#breadcrumb'}}:{mainEntity:{'@id':origin+'/#hotel'}})}];

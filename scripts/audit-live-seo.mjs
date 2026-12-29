@@ -1,6 +1,7 @@
 // Read-only audit of the deployed site. Run from the repository root with Node 22+.
 // An optional output filename records the result; no credentials or cookies are used.
 import fs from 'node:fs';
+import contentModel from '../dist/content-model.js';
 import {origin,phoneHref,homeTitle,escapeHtml} from './seo-core.mjs';
 
 const pages=JSON.parse(fs.readFileSync('content/seo-pages.json','utf8'));
@@ -48,6 +49,12 @@ await batch(paths,async route=>{
     if(!Array.isArray(graph))graph=undefined;
   }catch{}
   const hotel=graph?.find(item=>item['@type']==='Hotel');
+  check(route,'No reference to redirected former domain',!/hotelgulplaj\.com/i.test(html));
+  const pets=data?.petsStayFree===true;
+  const petCopy=route==='/en/'?'Pets are welcome at no extra charge.':contentModel.petFaq.answer;
+  check(route,'Pet terms match published setting, guest copy and hotel markup',
+    hotel&&hotel.petsAllowed===(pets?true:undefined)&&html.includes(petCopy)===pets&&
+    (!['/','/en/'].includes(route)||html.includes('name="pet"')===pets));
   check(route,'Hotel and page structured data resolve',hotel&&graph?.some(item=>item['@type']==='WebPage'&&item.url===origin+route));
   const webPage=graph?.find(item=>item['@type']==='WebPage');
   for(const [key,text,value] of [['title',title,webPage?.name],['description',description,webPage?.description]]){
@@ -141,6 +148,10 @@ await batch(paths,async route=>{
 });
 await batch(['/admin/','/hotelrunner-search.html','/rezervasyon/'],async route=>{
   const response=await get(origin+route);
+  if(route==='/rezervasyon/'){
+    check(route,'No reference to redirected former domain',!/hotelgulplaj\.com/i.test(response.body));
+    check(route,'Pet option reflects published policy',response.body.includes('name="pet"')===(data?.petsStayFree===true));
+  }
   check(route,'Utility page is reachable and excluded from indexing',response.status===200&&/<meta\b[^>]*name="robots"[^>]*content="[^"]*noindex/i.test(response.body));
 });
 const missing=await get(origin+'/_seo-audit-missing-page/');

@@ -47,7 +47,17 @@
       $('#'+category+'-tab .gallery-count').textContent='('+photos.length+')';
     }
     $('.gallery-note').textContent='Balkondan manzarayı seyredin, avluya uğrayın, sahilde yerinizi seçin.';
-    $('.faq-list').replaceChildren(...d.faq.map(item=>{const el=document.createElement('details'),q=document.createElement('summary'),a=document.createElement('p');el.name='guest-faq';q.textContent=item.question;a.textContent=item.answer;el.append(q,a);return el;}));
+    const checks=$('.stay-preferences .stay-checks');
+    const currentPet=checks?.querySelector('input[name="pet"]');
+    if(currentPet&&!d.petsStayFree){
+      currentPet.closest('label').remove();
+      checks.dispatchEvent(new Event('change',{bubbles:true}));
+    }else if(checks&&!currentPet&&d.petsStayFree){
+      const label=document.createElement('label'),input=document.createElement('input');
+      input.type='checkbox';input.name='pet';
+      label.append(input,window.GulplajContent.petLabel);checks.append(label);
+    }
+    $('.faq-list').replaceChildren(...window.GulplajContent.guestFaq(d).map(item=>{const el=document.createElement('details'),q=document.createElement('summary'),a=document.createElement('p');el.name='guest-faq';q.textContent=item.question;a.textContent=item.answer;el.append(q,a);return el;}));
   }
   Promise.all([fetch('./site-content.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error();return r.json();}),fetch('./photo-catalog.json').then(r=>r.json()),fetch('./photo-renditions.json?v=screen-1').then(r=>r.json())]).then(([data,photos,sizes])=>{
     renditions=sizes;

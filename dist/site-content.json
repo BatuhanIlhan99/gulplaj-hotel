@@ -18,6 +18,7 @@
   "heroPhoto": "assets/previews/general/general-sea-view-23.jpg",
   "roomPhoto": "assets/previews/rooms/room-sea-view-07.jpg",
   "bookingPhoto": "assets/previews/exterior/general-beach-jolly-15.jpg",
+  "petsStayFree": true,
   "faq": [
     {
       "question": "Giriş ve çıkış saatleri nedir?",

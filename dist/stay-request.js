@@ -27,6 +27,7 @@
 
   const planBox=get('[data-plan]'),switchPlan=get('[data-switch-plan]');
   const nearby=field('nearby');
+  const bringingPet=()=>field('pet')?.checked===true;
   function updateLayout(){
     const total=count(),n=Number(rooms.value),beds=extraBeds();
     const standard=Math.ceil(total/2),compact=Math.ceil(total/3);
@@ -125,7 +126,7 @@
 
   function refresh(){
     validateDates();syncAges();validateRooms();updateLayout();
-    const choices=[field('bedding').value,field('balcony').checked,field('cot').checked].filter(Boolean).length;
+    const choices=[field('bedding').value,field('balcony').checked,field('cot').checked,bringingPet()].filter(Boolean).length;
     get('[data-choice-count]').textContent=choices?'('+choices+')':'';
     const validDates=arrival.validity.valid&&departure.validity.valid;
     const hints=[];
@@ -133,6 +134,7 @@
     if(meal.selectedIndex===1)hints.push(t('Kahvaltı dahil','Breakfast included'));
     if(meal.selectedIndex===2)hints.push(t('Kahvaltı ve akşam yemeği dahil','Breakfast and dinner included'));
     if(meal.selectedIndex===3)hints.push(t('İki paket için ayrı fiyat istiyorsunuz','You’re requesting separate quotes for both meal plans'));
+    if(bringingPet())hints.push(t('Evcil hayvanınız için ek ücret yok','No extra charge for your pet'));
     const children=childAges(),young=youngCount(children);
     if(young>1){
       hints.push(t('0–6 yaş arası '+young+' çocuk',young+' children aged 0–6'));
@@ -166,6 +168,7 @@
       t('Yetişkin: ','Adults: ')+adults.value,
       t('Çocuk: ','Children: ')+kids.value+(child.length?t(' | Yaşlar: ',' | Ages: ')+child.join(', '):''),
       ...(needsChildQuote(child)?[t('Oda başına bir çocuk ücretsiz olduğu için diğer küçük çocukların ücretini de belirtir misiniz?','Please confirm the cost for additional young children after the one free child per room.')]:[]),
+      ...(bringingPet()?[t('Evcil hayvanımla geleceğim.','I’m bringing my pet.')]:[]),
       ...(extraBeds()?[t('Ek yatak talebi: ','Extra beds requested: ')+extraBeds()]:[]),
       ...(choices.length?[t('Müsaitse tercihlerim: ','If available, I would prefer: ')+choices.join(', ')]:[]),
       meal.selectedIndex===3

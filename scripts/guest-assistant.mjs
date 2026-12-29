@@ -1,5 +1,7 @@
+import contentModel from '../dist/content-model.js';
+
 export const guestAssistantHead = prefix =>
-  `<link rel="stylesheet" href="${prefix}guest-assistant.css?v=4"><script src="${prefix}guest-assistant.js?v=1" defer></script>`;
+  `<link rel="stylesheet" href="${prefix}guest-assistant.css?v=5"><script src="${prefix}guest-assistant.js?v=1" defer></script>`;
 
 export const childPricing = 'Her odada 0–6 yaş arası bir çocuk ücretsiz konaklar. 6 yaş dahildir. 7–12 yaş için yetişkin ücretinin %50’si, 13 yaş ve üzeri için yetişkin ücreti uygulanır.';
 
@@ -13,6 +15,7 @@ export function renderGuestAssistant(data, phoneHref, escapeHtml) {
   const topics = [
     ['Otopark', 'Otelin kendi otoparkı tesis içindedir ve misafirlerimize ücretsizdir. Araç girişini bulmak için bize yazabilirsiniz.'],
     ['Çocuk yaşı', childPricing],
+    ...(data.petsStayFree===true?[['Evcil hayvan',contentModel.petFaq.answer]]:[]),
     ['Plaj', 'Otel Erdek sahilinde denize sıfır konumdadır. Plajdaki şezlong ve şemsiyeler konaklayan misafirlerimize ücretsizdir.'],
     ['Erken giriş', `Standart giriş saati ${escapeHtml(data.checkIn.replace(':', '.'))}, en geç çıkış saati ${escapeHtml(data.checkOut.replace(':', '.'))}. Erken giriş için varış saatinizi paylaşın. Otel ekibi müsaitliğe göre teyit eder.`]
   ];
@@ -28,11 +31,11 @@ export function renderGuestAssistant(data, phoneHref, escapeHtml) {
       <button class="guest-assistant-close" type="button" aria-label="Otel bilgilerini kapat" autofocus>×</button>
     </div>
     <div class="guest-assistant-body">
-      <p>Sık sorulan dört konu. Başka bir sorunuz varsa resepsiyona ulaşın.</p>
+      <p>Merak ettiğiniz konuyu seçin veya doğrudan resepsiyona ulaşın.</p>
       ${topics.map(([title, answer]) => `<details class="guest-assistant-topic" name="guest-assistant-topics"><summary>${title}</summary><p>${answer}</p></details>`).join('\n      ')}
     </div>
     <div class="guest-assistant-contact">
-      ${whatsApp ? `<a class="guest-assistant-whatsapp" href="${whatsApp}?text=${message}" target="_blank" rel="noopener noreferrer">WhatsApp’tan otele yaz <span aria-hidden="true">↗</span></a>` : ''}
+      ${whatsApp ? `<a class="guest-assistant-whatsapp" href="${whatsApp}?text=${message}" target="_blank" rel="noopener noreferrer">WhatsApp’tan yaz <span aria-hidden="true">↗</span></a>` : ''}
       <a class="guest-assistant-call" href="${escapeHtml(phoneHref(data.phone))}">Oteli ara</a>
     </div>
   </dialog>

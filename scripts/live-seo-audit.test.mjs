@@ -27,6 +27,8 @@ function runAudit(mode){
       if(${JSON.stringify(mode)}==='weak-link'&&url.pathname==='/cugra-plaji/')body=body.replace('href="../erdek-konaklama/"','href="../"');
       if(${JSON.stringify(mode)}==='missing-city'&&url.pathname==='/erdek-hafta-sonu/')body=body.replace('href="#tekirdag"','href="#bursa"');
       if(${JSON.stringify(mode)}==='wrong-destination'&&url.pathname==='/bandirma-erdek-ulasim/')body=body.replace('api=1&amp;destination=','api=1&amp;destination=unrelated');
+      if(${JSON.stringify(mode)}==='former-domain'&&url.pathname==='/konum-ulasim/')body+='<a href="https://hotelgulplaj.com/">obsolete</a>';
+      if(${JSON.stringify(mode)}==='pet-switch'&&url.pathname==='/rezervasyon/')body=body.includes('name="pet"')?body.replace('name="pet"','name="missing"'):body+'<input name="pet">';
       return {status:missing?404:200,url:alias?canonical+'/':String(url),redirected:alias,headers:new Headers(),text:async()=>body};
     };
     await import('./scripts/audit-live-seo.mjs');
@@ -72,6 +74,14 @@ test('Live checks detect stale social covers and missing gallery destinations',(
 
 test('Live checks detect broken local routes and missing city selectors',()=>{
   for(const [mode,rule] of [['missing-city','Every city'],['wrong-destination','Distinct arrival']]){
+    const {status,report}=runAudit(mode);
+    assert.equal(status,1);
+    assert(report.failures.some(f=>f.name.startsWith(rule)));
+  }
+});
+
+test('Audit flags legacy redirects and a stale optional pet field on a quote',()=>{
+  for(const [mode,rule] of [['former-domain','No reference to redirected'],['pet-switch','Pet option reflects']]){
     const {status,report}=runAudit(mode);
     assert.equal(status,1);
     assert(report.failures.some(f=>f.name.startsWith(rule)));
