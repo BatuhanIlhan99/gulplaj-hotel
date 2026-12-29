@@ -28,6 +28,13 @@
       link.href='tel:'+(digits.startsWith('0')?'+90'+digits.slice(1):'+'+digits);
       if(!link.closest('.mobile-contact-bar'))link.textContent=phone;
     });
+    const chat=$('.local-chat');
+    if(chat){
+      const mobile=(d.phone2||'').replace(/\D/g,'').replace(/^0/,'90');
+      chat.hidden=!/^905\d{9}$/.test(mobile);
+      if(chat.hidden)chat.removeAttribute('href');
+      else chat.href='https://wa.me/'+mobile+'?text='+encodeURIComponent('Merhaba, Gülplaj Otel’de konaklama hakkında bilgi almak istiyorum.');
+    }
     const hours=document.querySelectorAll('.hotel-hours strong');hours[0].textContent=d.checkIn.replace(':','.')+'’ten itibaren';hours[1].textContent='En geç '+d.checkOut.replace(':','.');
     heading('#booking-title',d.bookingTitle,d.bookingAccent);$('.reservation-heading>p:last-child').textContent=d.bookingIntro;
     for(const [key,selector] of [['heroPhoto','.hero-image'],['roomPhoto','.room-photo img'],['bookingPhoto','.reservation-photo img'],['storyPhoto','.story-photo img'],['experiencePhoto','.experience-photo img']]){

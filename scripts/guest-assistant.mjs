@@ -1,7 +1,7 @@
 export const guestAssistantHead = prefix =>
   `<link rel="stylesheet" href="${prefix}guest-assistant.css?v=4"><script src="${prefix}guest-assistant.js?v=1" defer></script>`;
 
-export const childPricing = '0–6 yaş ücretsizdir (6 yaş dahil). 7–12 yaş için yetişkin ücretinin %50’si uygulanır. 13 yaş ve üzeri yetişkin kategorisindedir.';
+export const childPricing = 'Her odada 0–6 yaş arası bir çocuk ücretsiz konaklar. 6 yaş dahildir. 7–12 yaş için yetişkin ücretinin %50’si, 13 yaş ve üzeri için yetişkin ücreti uygulanır.';
 
 export function guestWhatsAppHref(mobile) {
   return /^\+905\d{9}$/.test(mobile) ? 'https://wa.me/' + mobile.slice(1) : '';
@@ -11,7 +11,7 @@ export function renderGuestAssistant(data, phoneHref, escapeHtml) {
   const mobile = data.phone2 ? phoneHref(data.phone2).slice(4) : '';
   const whatsApp = guestWhatsAppHref(mobile);
   const topics = [
-    ['Otopark', 'Otopark misafirlerimiz için ücretsizdir.'],
+    ['Otopark', 'Otelin kendi otoparkı tesis içindedir ve misafirlerimize ücretsizdir. Araç girişini bulmak için bize yazabilirsiniz.'],
     ['Çocuk yaşı', childPricing],
     ['Plaj', 'Otel Erdek sahilinde denize sıfır konumdadır. Plajdaki şezlong ve şemsiyeler konaklayan misafirlerimize ücretsizdir.'],
     ['Erken giriş', `Standart giriş saati ${escapeHtml(data.checkIn.replace(':', '.'))}, en geç çıkış saati ${escapeHtml(data.checkOut.replace(':', '.'))}. Erken giriş için varış saatinizi paylaşın. Otel ekibi müsaitliğe göre teyit eder.`]

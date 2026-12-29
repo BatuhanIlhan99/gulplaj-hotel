@@ -87,7 +87,11 @@
         "gülplaj otel adres",
         "gülplaj otel telefon",
         "gülplaj otel nerede",
-        "gülplaj otel ulaşım"
+        "gülplaj otel ulaşım",
+        "gülplaj otel erdek iletişim",
+        "gülplaj otel whatsapp",
+        "gülplaj otel erdek yol tarifi",
+        "gülplaj otel otopark"
       ],
       "priority": "high"
     },

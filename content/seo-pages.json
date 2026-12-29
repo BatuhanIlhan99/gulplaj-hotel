@@ -156,7 +156,7 @@
         "heading": "Çocuklarla kaç oda gerekir?",
         "paragraphs": [
           "İki yetişkin ve bir çocuk için müsaitse ek yataklı tek oda hazırlayabiliriz. İki yetişkin ve iki çocuk için en az iki oda gerekir. Ücretsiz konaklayan çocuklar da oda kapasitesine dahildir.",
-          "Çocuğunuzun giriş günündeki yaşını esas alıyoruz. 0–6 yaş ücretsiz. 7–12 yaş için yetişkin ücretinin yarısını ödersiniz. 13 yaşından itibaren yetişkin tarifesi geçerli."
+          "Çocuğunuzun giriş günündeki yaşını esas alıyoruz. Her odada 0–6 yaş arası bir çocuk ücretsiz konaklar. 7–12 yaş için yetişkin ücretinin yarısını ödersiniz. 13 yaşından itibaren yetişkin tarifesi geçerli."
         ],
         "id": "misafirler-ve-oda",
         "links": [
@@ -209,7 +209,7 @@
       {
         "heading": "Gülplaj Otel’de konaklamayı planlarken",
         "paragraphs": [
-          "Arabayla geliyorsanız otopark ücretsiz. Odanızda klima ve özel banyo, ortak alanlarda Wi-Fi var. Erken varacaksanız yola çıkmadan önce odanızın ne zaman hazır olacağını resepsiyonumuza sorun."
+          "Aracınızı otelin kendi otoparkına ücretsiz bırakabilirsiniz. Odanızda klima ve özel banyo, ortak alanlarda Wi-Fi var. Erken varacaksanız yola çıkmadan önce odanızın ne zaman hazır olacağını resepsiyonumuza sorun."
         ],
         "id": "gulplajda-konaklama",
         "links": [
@@ -366,7 +366,7 @@
         "id": "aile-teklifi",
         "heading": "Çocuklu aileler için fiyat nasıl sorulur?",
         "paragraphs": [
-          "Çocukların otele giriş günündeki yaşlarını yazın. 0–6 yaş ücretsiz, 7–12 yaş yetişkin ücretinin yarısı, 13 yaş ve üzeri yetişkin tarifesinde. Ücretsiz konaklayan çocuklar da oda kapasitesine dahil.",
+          "Her odada 0–6 yaş arası bir çocuk ücretsiz konaklar. 7–12 yaş için yetişkin ücretinin yarısını, 13 yaş ve üzeri için yetişkin ücretini ödersiniz. Giriş günündeki yaşları belirtin. Ücretsiz konaklayan çocuklar da oda kapasitesine dahil.",
           "Örneğin iki yetişkin ve 7 yaşında bir çocuk için müsaitse bir odaya ek yatak konabilir. İki yetişkin ve iki çocuk için en az iki oda gerekir. Paketleri karşılaştırırken iki teklifte de aynı oda düzenini isteyin."
         ],
         "links": [
@@ -438,7 +438,7 @@
         "heading": "Aileniz için kaç oda gerekir?",
         "paragraphs": [
           "Deniz manzaralı standart odalarımız iki kişilik. Üçüncü misafir için müsaitliğe göre ek yatak hazırlayabiliyoruz. İki yetişkin ve iki çocuk için iki oda planlayın.",
-          "0–6 yaş ücretsiz, 7–12 yaş için yarım ücret uygulanır. 13 yaş ve üzeri yetişkin sayılır. Çocukların giriş tarihindeki yaşlarını belirtin, resepsiyon oda düzenini ve toplam fiyatı teyit etsin."
+          "Her odada 0–6 yaş arası bir çocuk ücretsiz konaklar. 7–12 yaş için yetişkin ücretinin yarısı uygulanır. 13 yaş ve üzeri yetişkin sayılır. Çocukların giriş tarihindeki yaşlarını belirtin, resepsiyon oda düzenini ve toplam fiyatı teyit etsin."
         ]
       },
       {
@@ -742,17 +742,17 @@
   {
     "slug": "konum-ulasim",
     "label": "Konum & ulaşım",
-    "title": "Gülplaj Otel Erdek | Telefon, Adres ve Yol Tarifi",
-    "description": "Gülplaj Hotel’in Erdek’teki adresi ve resepsiyon telefonları. Erdek Otogarı veya limandan Çuğra sahiline yol tarifi alın, ücretsiz otopark bilgisini görün.",
-    "heading": "Gülplaj Hotel Erdek’e ulaşım",
-    "eyebrow": "GÜLPLAJ HOTEL · KONUM & ULAŞIM",
-    "intro": "Erdek’in Sahil Mahallesi’nde, Çuğra kıyısındayız. Haritada otelimizin konumunu açabilir ya da yola çıkmadan doğrudan resepsiyonu arayabilirsiniz.",
+    "title": "Gülplaj Otel Erdek | Telefon, WhatsApp ve Yol Tarifi",
+    "description": "Erdek’te Çuğra Plajı’ndaki Gülplaj Otel’e yol tarifi alın. Tesis içi otopark ücretsiz. Rezervasyon için resepsiyonu arayın veya WhatsApp’tan fiyat sorun.",
+    "heading": "Gülplaj Otel’e ulaşın",
+    "eyebrow": "ERDEK · ÇUĞRA PLAJI",
+    "intro": "Erdek’in Çuğra sahilindeyiz. Aracınızı tesis içindeki otoparka ücretsiz bırakabilirsiniz.",
     "photoKey": "storyPhoto",
     "sections": [
       {
-        "heading": "Araçla gelenler",
+        "heading": "Arabayı nereye park edebilirim?",
         "paragraphs": [
-          "Navigasyonda Şehit Mehmet Sokak’taki Gülplaj Hotel’i seçin. Sahil yürüyüş yolu yerine araçla giriş için kullanacağınız noktayı resepsiyondan öğrenebilirsiniz. Misafirlerimiz için otopark ücretsiz."
+          "Şehit Mehmet Sokak’a geldiğinizde sarmaşıklı cephedeki Gülplaj tabelasını arayın. Navigasyon sizi sahildeki yürüyüş yoluna yönlendirirse bizi arayın, araç girişini tarif edelim."
         ],
         "id": "haritayla-ulasim",
         "links": [
@@ -796,7 +796,7 @@
       {
         "heading": "Erken varış ve özel ihtiyaçlar",
         "paragraphs": [
-          "Odaya giriş 14.00’ten itibaren. Daha erken gelecekseniz veya basamaksız giriş gibi bir ihtiyacınız varsa yola çıkmadan resepsiyonu arayın."
+          "Odanıza giriş saatinden önce gelecekseniz veya basamaksız bir güzergâha ihtiyacınız varsa yola çıkmadan önce bize haber verin. Varış saatinize göre seçenekleri birlikte değerlendirelim."
         ],
         "id": "varis-plani",
         "links": [

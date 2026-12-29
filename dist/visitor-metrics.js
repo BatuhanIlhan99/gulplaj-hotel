@@ -36,6 +36,9 @@
   });
   read();page();
   // Keep both choices accessible without covering dates, guests or the submit action.
+  const contact=document.getElementById('contact');
+  // Leave directions and both reservation channels visible before any consent choice.
+  if(contact?.classList.contains('local-contact')&&!banner.hidden)contact.after(banner);
   const form=document.getElementById('stay-request');
   if(form && !banner.hidden){
     const narrow=window.matchMedia('(max-width:1024px), (max-height:500px)');

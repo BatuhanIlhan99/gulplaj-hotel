@@ -9,4 +9,4 @@ export function familyPlans(prefix){
  ).join('')+'</div><div class="family-foot"><small>Ek yatak ve birbirine yakın odalar müsaitliğe bağlıdır.</small><a href="'+(prefix==='./'?'#tarih-planla':'../rezervasyon/')+'">Kişi sayısını kendim seçeyim →</a></div></div>';
 }
 
-export const familyRates='<dl class="family-rates"><div><dt>0–6 yaş</dt><dd>Ücretsiz</dd></div><div><dt>7–12 yaş</dt><dd>%50 indirim</dd></div><div><dt>13 yaş ve üzeri</dt><dd>Yetişkin ücreti</dd></div></dl>';
+export const familyRates='<dl class="family-rates"><div><dt>0–6 yaş</dt><dd>Ücretsiz<small>Odada 1 çocuk</small></dd></div><div><dt>7–12 yaş</dt><dd>%50 indirim</dd></div><div><dt>13 yaş ve üzeri</dt><dd>Yetişkin ücreti</dd></div></dl>';

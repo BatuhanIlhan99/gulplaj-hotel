@@ -14,7 +14,7 @@ export function stayRequest(data,phoneHref,lang='tr',terms='./rezervasyon/#kosul
       <label>${t('Çocuk','Children')}<select name="children">${opt(0,11,0)}</select></label>
     </div>
     <p class="stay-warning" id="stay-date-error" role="alert" hidden></p>
-    <p class="stay-note age-note" data-age-note hidden>${t('Çocukların giriş günündeki yaşlarını girin. 1 yaşından küçük bebekler için 0 yazın.','Enter each child’s age at check-in. Use 0 for babies under one year old.')}</p>
+    <p class="stay-note age-note" data-age-note hidden>${t('Giriş günündeki yaşları yazın. 1 yaşından küçükler için 0 girin. Oda başına 0–6 yaş arası bir çocuk ücretsiz.','Enter ages at check-in. Use 0 for babies under one year old. One child aged 0–6 per room stays free.')}</p>
     <div class="stay-fields" data-ages></div>
     <div class="stay-fields stay-options" data-nosnippet>
       <label>${t('Oda sayısı','Rooms')}<select name="rooms" aria-describedby="stay-room-error">${opt(1,10,1)}</select></label>

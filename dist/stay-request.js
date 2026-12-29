@@ -22,6 +22,8 @@
   const count=()=>Number(adults.value)+Number(kids.value);
   const extraBeds=()=>Math.max(0,count()-2*Number(rooms.value));
   const childAges=()=>Array.from(ages.querySelectorAll('input'),x=>x.valueAsNumber);
+  const youngCount=ages=>ages.filter(age=>Number.isInteger(age)&&age>=0&&age<=6).length;
+  const needsChildQuote=ages=>youngCount(ages)>Number(rooms.value);
 
   const planBox=get('[data-plan]'),switchPlan=get('[data-switch-plan]');
   const nearby=field('nearby');
@@ -131,14 +133,20 @@
     if(meal.selectedIndex===1)hints.push(t('Kahvaltı dahil','Breakfast included'));
     if(meal.selectedIndex===2)hints.push(t('Kahvaltı ve akşam yemeği dahil','Breakfast and dinner included'));
     if(meal.selectedIndex===3)hints.push(t('İki paket için ayrı fiyat istiyorsunuz','You’re requesting separate quotes for both meal plans'));
-    const children=childAges();
+    const children=childAges(),young=youngCount(children);
+    if(young>1){
+      hints.push(t('0–6 yaş arası '+young+' çocuk',young+' children aged 0–6'));
+      hints.push(needsChildQuote(children)
+        ?t('Odada bir çocuk ücretsiz. Diğer çocukların ücretini otel teyit eder.','One child per room stays free. The hotel will confirm charges for additional children.')
+        :t('Her odada 0–6 yaş arası bir çocuk ücretsiz. Oda dağılımını otelle teyit edin.','One child aged 0–6 per room stays free. Confirm the room arrangement with the hotel.'));
+    }
     for(const age of children){
-      if(!Number.isInteger(age)||age<0||age>17)continue;
+      if(!Number.isInteger(age)||age<0||age>17||(young>1&&age<=6))continue;
       const tariff=age<=6?t('ücretsiz','free'):age<=12?t('%50 indirimli','50% off'):t('yetişkin tarifesi','adult rate');
       hints.push(age+t(' yaş ',' yrs ')+tariff);
     }
     get('[data-details]').textContent=hints.join(' · ');
-    displayPrice(validDates&&rooms.validity.valid&&[...ages.querySelectorAll('input')].every(x=>x.validity.valid),children);
+    displayPrice(validDates&&!needsChildQuote(children)&&rooms.validity.valid&&[...ages.querySelectorAll('input')].every(x=>x.validity.valid),children);
   }
 
   function reset(){
@@ -157,13 +165,14 @@
       t('Oda: ','Rooms: ')+rooms.value,
       t('Yetişkin: ','Adults: ')+adults.value,
       t('Çocuk: ','Children: ')+kids.value+(child.length?t(' | Yaşlar: ',' | Ages: ')+child.join(', '):''),
+      ...(needsChildQuote(child)?[t('Oda başına bir çocuk ücretsiz olduğu için diğer küçük çocukların ücretini de belirtir misiniz?','Please confirm the cost for additional young children after the one free child per room.')]:[]),
       ...(extraBeds()?[t('Ek yatak talebi: ','Extra beds requested: ')+extraBeds()]:[]),
       ...(choices.length?[t('Müsaitse tercihlerim: ','If available, I would prefer: ')+choices.join(', ')]:[]),
       meal.selectedIndex===3
         ? t('Oda kahvaltı ve yarım pansiyon için ayrı ayrı toplam fiyatı paylaşabilir misiniz?','Please quote bed & breakfast and half board separately for the same stay.')
         : t('Paket: ','Meal plan: ')+meal.selectedOptions[0].textContent,
       t('Pakete dahil öğünleri, gecelik fiyatı, indirimler dahil toplam tutarı, ödeme ve iptal koşullarını paylaşır mısınız?','Please include meals, nightly rates, the total after discounts, and payment and cancellation terms.'),
-      t('Kaynak: Gülplaj Hotel web sitesi','Source: Gülplaj Hotel website')
+      t('Kaynak: Gülplaj Hotel web sitesi','Source: Gülplaj Hotel website')+sourceNote
     ].join('\n');
   }
 
@@ -224,6 +233,10 @@
     });
   }
   const query=new URLSearchParams(location.search);
+  // Use only the two public entry points. Never echo arbitrary query text into messages.
+  const entryLabel=code=>code==='resepsiyon'?t(' · Resepsiyon kartı',' · Reception card'):
+    code==='iletisim'?t(' · Konum ve iletişim',' · Location and contact'):'';
+  let sourceNote=entryLabel(query.get('kaynak'));
   const family=applyFamily(query.get('aile'));
   const plan=query.get('paket');
   function selectMeal(code){
@@ -234,11 +247,13 @@
   }
   selectMeal(plan);
   if(!family&&(arrival.value||meal.selectedIndex)){
-    notice.textContent=t('Seçimlerinizi aşağıdan değiştirebilirsiniz.','You can adjust your selections below.');
+    notice.textContent=plan==='ikisi'
+      ?t('İki paket için de fiyat isteyeceksiniz. Dilerseniz tek paket seçebilirsiniz.','You’re requesting both meal plans. You can also select just one below.')
+      :t('Seçimlerinizi aşağıdan değiştirebilirsiniz.','You can adjust your selections below.');
     notice.hidden=false;
   }
   refresh();form.hidden=false;
-  if(family&&location.hash==='#stay-request')requestAnimationFrame(()=>form.scrollIntoView({block:'start'}));
+  if((family||plan||sourceNote)&&location.hash==='#stay-request')requestAnimationFrame(()=>form.scrollIntoView({block:'start'}));
   // Keep the floating help button clear of the form on narrow screens.
   if('IntersectionObserver' in window){
     const visibility=new IntersectionObserver(([entry])=>{
@@ -250,8 +265,9 @@
     form.addEventListener('focusin',()=>window.dispatchEvent(new CustomEvent('gulplaj:booking-open')),{once:true});
     document.querySelectorAll('.guest-home a[href*="?paket="]').forEach(link=>link.addEventListener('click',event=>{
       if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-      const plan=new URL(link.href).searchParams.get('paket');
-      if(!selectMeal(plan))return;
+      const options=new URL(link.href).searchParams;
+      if(!selectMeal(options.get('paket')))return;
+      sourceNote=entryLabel(options.get('kaynak'));
       event.preventDefault();
       reset();document.getElementById('tarih-planla').scrollIntoView({block:'start'});
       arrival.focus({preventScroll:true});

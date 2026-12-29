@@ -3,7 +3,7 @@
   "heroTitle": "Erdek’te",
   "heroAccent": "denize uyanın.",
   "heroDescription": "Denize sıfır aile otelimizden Çuğra Plajı’na birkaç adımda inin.",
-  "metaDescription": "Erdek Çuğra Plajı’nda tüm odalar deniz manzaralı. 0–6 yaş ücretsiz. Oda kahvaltı ve yarım pansiyon için toplam fiyatı doğrudan Gülplaj Hotel’den alın.",
+  "metaDescription": "Erdek Çuğra Plajı’nda deniz manzaralı odalar, ücretsiz otopark ve şezlong. Oda kahvaltı ve yarım pansiyon fiyatlarını doğrudan Gülplaj Otel’den alın.",
   "aboutText": "Gülplaj’ın ilk yıllarında, Erdek sahilinde akşam olunca otelden caz sesleri yükselirdi. O günlerden bize kalan en güzel köşelerden biri de avlumuz.",
   "aboutSecond": "Odalarla restoran arasındaki bu gölgeli yolu bugün de çok seviyoruz. Denizden dönünce burada biraz soluklanın. Belki de gelecek yaz size “Yine hoş geldiniz!” diyeceğimiz yer tam burasıdır.",
   "roomTitle": "Deniz manzaralı standart oda",
@@ -45,7 +45,7 @@
     },
     {
       "question": "Çocukla konaklama için hangi bilgileri paylaşmalıyım?",
-      "answer": "Çocukların giriş günündeki yaşlarını belirtin. 0–6 yaş ücretsiz, 7–12 yaş yetişkin ücretinin yarısı, 13 yaş ve üzeri yetişkin tarifesindedir. Ücretsiz konaklayan çocuklar da oda kapasitesine dahildir."
+      "answer": "Her odada 0–6 yaş arası bir çocuk ücretsiz konaklar. 6 yaş bu kapsama dahildir. 7–12 yaş için yetişkin ücretinin yarısı, 13 yaş ve üzeri için yetişkin ücreti uygulanır. Çocukların giriş günündeki yaşlarını yazın. Aynı odada birden fazla küçük çocuk kalacaksa toplam fiyatı otelimizden teyit edin. Tüm çocuklar oda kapasitesine dahildir."
     },
     {
       "question": "Oda müsaitliğini ve fiyatı nasıl öğrenebilirim?",
@@ -57,7 +57,7 @@
     },
     {
       "question": "Gülplaj Hotel’de otopark ücretli mi?",
-      "answer": "Konaklayan misafirlerimiz için otopark ücretsiz. Araçla giriş için yola çıkmadan resepsiyonumuzu arayabilirsiniz."
+      "answer": "Otelin kendi sınırları içindeki otopark misafirlerimiz için ücretsiz. Araç girişini bulmak için resepsiyonu arayabilir veya WhatsApp’tan yol tarifi isteyebilirsiniz."
     },
     {
       "question": "Odadan Çuğra Plajı’na nasıl ulaşırım?",

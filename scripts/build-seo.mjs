@@ -9,7 +9,7 @@ import {musicHead,musicPlayer,musicCredit} from './site-music.mjs';
 import {renderPrivacyPage} from './privacy-page.mjs';
 import {prepareReportConfig,reportConnect,metricsHead} from './report-config.mjs';
 import {createRequire} from 'node:module';
-import {origin,phoneHref,policy,escapeHtml as e,absolute,applyMetadata,renderStaticContent,renderDetailPage,validateSeoPages,guestAssistantHead,guestAssistant,directionsUrl,hotelEmailLink} from './seo-core.mjs';
+import {origin,phoneHref,policy,escapeHtml as e,absolute,applyMetadata,renderStaticContent,renderDetailPage,validateSeoPages,guestAssistantHead,guestAssistant,homeContact,hotelEmailLink} from './seo-core.mjs';
 const require=createRequire(import.meta.url);
 const model=require('../dist/content-model.js');
 const read=file=>JSON.parse(fs.readFileSync(file,'utf8'));
@@ -25,7 +25,9 @@ for(const [name,markup] of [['FAMILY',familyRates+familyPlans('./')],['DATE-STRI
   if(!marker.test(html))throw Error('Missing guest planning marker: '+name);
   html=html.replace(marker,()=>'<!-- '+name+':START -->'+markup+'<!-- '+name+':END -->');
 }
-html=html.replace(/(<a[^>]*data-hotel-directions href=")[^"]*"/,(_all,start)=>start+e(directionsUrl(data,mapsUrl))+'"');
+const homeLocation=/<section id="konum"[^>]*>[\s\S]*?<\/section>/;
+if(!homeLocation.test(html))throw Error('Missing home contact section');
+html=html.replace(homeLocation,()=>homeContact(data,mapsUrl));
 html=html.replace(/<a class="hotel-email"[^>]*>[^<]*<\/a>/g,hotelEmailLink);
 html=html.replace(/\s*<!-- METRICS:START -->[\s\S]*?<!-- METRICS:END -->/g,'');
 html=html.replace(/<!-- ASSISTANT:(?:HEAD|BODY) -->[\s\S]*?<!-- ASSISTANT:END -->\n?/g,'');

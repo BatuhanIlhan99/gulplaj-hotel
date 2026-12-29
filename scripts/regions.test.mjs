@@ -17,7 +17,7 @@ test('Province guide covers both coasts and sends families directly to the two-p
   const html=page(bal);
   assert.match(html,/<dt>Marmara<\/dt>.*Erdek ve Kapıdağ/);
   assert.match(html,/<dt>Ege<\/dt>.*Ayvalık ve Edremit/);
-  assert(html.includes('7–12 yaş')&&html.includes('0–6 yaş ücretsiz'));
+  assert(html.includes('7–12 yaş')&&html.includes('Her odada 0–6 yaş arası bir çocuk ücretsiz konaklar.'));
   assert(html.includes('id="aileyle-deniz-tatili"'));
   for(const query of ['','aile=2-1&amp;','aile=2-2&amp;'])
     assert(html.includes('href="../rezervasyon/?'+query+'paket=ikisi#stay-request"'));
