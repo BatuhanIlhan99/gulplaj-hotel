@@ -57,9 +57,32 @@ Featured images and gallery thumbnails now use responsive srcset candidates from
 
 [Google Maps listing for Gülplaj Otel, Erdek](https://www.google.com/maps/place/G%C3%BClplaj+Otel/@40.4036239,27.7881534,17z/data=!4m11!3m10!1s0x14b42ee395e39181:0xa2b85e5f35809c47!5m2!4m1!1i2!8m2!3d40.4036239!4d27.7881534!9m1!1b1!16s%2Fg%2F11fy1dcvkp) displayed an average of 4.1/5 across 442 ratings. Each link below opened an individual Google Maps review for the same hotel (place identifier ending in 0xa2b85e5f35809c47). The displayed name, five-star rating and exact contiguous excerpt were checked on that review's own page.
 
-- [AYÇA KOÇ YAMAN](https://maps.app.goo.gl/xmzERMg15K88pCVS6)
-- [Feyza Nur Polat](https://maps.app.goo.gl/Yi6aU5xD1aGctWDR7)
-- [Mustafa Aksoy](https://maps.app.goo.gl/zmMoxQLPB4cpUaxFA)
-- [Ysm Tptk](https://maps.app.goo.gl/Ui6ShkVFGptYQ9RG9)
+Page 1
 
-The four excerpts retain original spelling, punctuation and emoji. The selection is dated and curated. The photographs are from the hotel's existing catalog. The overall rating includes all ratings, and guest reviews are excluded from the hotel's structured data.
+- [AYÇA KOÇ YAMAN](https://maps.app.goo.gl/xmzERMg15K88pCVS6)
+- [Derya Ocak](https://maps.app.goo.gl/CYcWQ8xxjf1Xod557)
+- [Selçuk AKKUŞ](https://maps.app.goo.gl/s3qXDit8dWBYPpNk6)
+- [firat altunyurt](https://maps.app.goo.gl/CaDMyMPtc7fuiBXG8)
+
+Page 2
+
+- [Feyza Nur Polat](https://maps.app.goo.gl/Yi6aU5xD1aGctWDR7)
+- [Dilşad Demirdöven](https://maps.app.goo.gl/WBtiMTxRrVdtgXBE8)
+- [Selsl Guncan](https://maps.app.goo.gl/yAFdUJbJY1hpqf2o9)
+- [özkan gedikli](https://maps.app.goo.gl/Jyiwgme7CLKJcJvU9)
+
+Page 3
+
+- [Mustafa Aksoy](https://maps.app.goo.gl/zmMoxQLPB4cpUaxFA)
+- [Yağmur Torgut](https://maps.app.goo.gl/TahawD31d6vg9Q598)
+- [didem şahin](https://maps.app.goo.gl/xKFGgutNxMfgHw2c8)
+- [Ayşe Işık](https://maps.app.goo.gl/ckHXDxHwhdJo4Fne6)
+
+Page 4
+
+- [Ysm Tptk](https://maps.app.goo.gl/Ui6ShkVFGptYQ9RG9)
+- [Hüseyin Yalı](https://maps.app.goo.gl/8jgZS2E6G5joWe1A6)
+- [Yeliz Kaya](https://maps.app.goo.gl/sbMgxG1cS2FfEjnY6)
+- [Figen Bilgin](https://maps.app.goo.gl/CAD8KBgYyzRKrUFNA)
+
+The sixteen excerpts retain original spelling, punctuation and emoji. The selection is dated and curated. The photographs are from the hotel's existing catalog. The overall rating includes all ratings, and guest reviews are excluded from the hotel's structured data.

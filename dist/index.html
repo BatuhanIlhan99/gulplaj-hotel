@@ -19,8 +19,8 @@
   <script src="./navigation.js" defer></script>
   <script src="./content-model.js?v=policy-2" defer></script>
   <script src="./content-renderer.js?v=policy-2" defer></script>
-  <link rel="stylesheet" href="./guest-reviews.css?v=5">
-  <script src="./guest-reviews.js?v=5" defer></script>
+  <link rel="stylesheet" href="./guest-reviews.css?v=6">
+  <script src="./guest-reviews.js?v=6" defer></script>
   <link rel="stylesheet" href="./seo-pages.css?v=11">
 <link rel="stylesheet" href="./balkon.css?v=5">
   <script src="./balkon.js?v=5" defer></script>
@@ -180,73 +180,208 @@
           <strong>4,1<small>/5</small></strong><span class="rating-context">442 değerlendirmenin ortalaması<small><time datetime="2027-01-01">1 Ocak 2027</time> tarihinde kontrol edildi</small></span><span aria-hidden="true">↗</span>
         </a>
       </div>
-      <p class="review-disclosure">5 yıldızlı Google yorumlarından birebir alıntılar.</p>
       <div class="review-carousel" role="group" aria-label="Seçilmiş Google yorumları">
-        <div class="review-controls" hidden>
-          <button type="button" id="review-prev" aria-label="Önceki yorum" aria-controls="reviews-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
-          <button type="button" class="review-page" aria-label="1. yorum, AYÇA KOÇ YAMAN" aria-controls="yorum-1" aria-current="true">1</button>
-          <button type="button" class="review-page" aria-label="2. yorum, Feyza Nur Polat" aria-controls="yorum-2">2</button>
-          <button type="button" class="review-page" aria-label="3. yorum, Mustafa Aksoy" aria-controls="yorum-3">3</button>
-          <button type="button" class="review-page" aria-label="4. yorum, Ysm Tptk" aria-controls="yorum-4">4</button>
-          <button type="button" id="review-next" aria-label="Sonraki yorum" aria-controls="reviews-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button>
-          <button type="button" id="review-pause" aria-label="Otomatik geçişi durdur" aria-controls="reviews-track">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="review-stop-icon" d="M8 5v14M16 5v14"/><path class="review-play-icon" d="M7 4v16l12-8z"/></svg>
-          </button>
-          <span id="review-position" aria-live="off" aria-atomic="true">1 / 4</span>
+        <div class="review-nav">
+          <p class="review-disclosure">16 misafirin 5 yıldızlı Google yorumlarından birebir alıntılar.</p>
+          <div class="review-controls" hidden>
+            <button type="button" id="review-prev" aria-label="Önceki yorum sayfası" aria-controls="reviews-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
+            <button type="button" class="review-page" aria-label="1. yorum sayfası" aria-controls="yorum-sayfasi-1" aria-current="true">1</button>
+            <button type="button" class="review-page" aria-label="2. yorum sayfası" aria-controls="yorum-sayfasi-2">2</button>
+            <button type="button" class="review-page" aria-label="3. yorum sayfası" aria-controls="yorum-sayfasi-3">3</button>
+            <button type="button" class="review-page" aria-label="4. yorum sayfası" aria-controls="yorum-sayfasi-4">4</button>
+            <button type="button" id="review-next" aria-label="Sonraki yorum sayfası" aria-controls="reviews-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button>
+            <button type="button" id="review-pause" aria-label="Otomatik geçişi durdur" aria-controls="reviews-track">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="review-stop-icon" d="M8 5v14M16 5v14"/><path class="review-play-icon" d="M7 4v16l12-8z"/></svg>
+            </button>
+            <span id="review-position" aria-live="off" aria-atomic="true">1 / 4</span>
+          </div>
         </div>
         <div class="reviews-track" id="reviews-track" tabindex="0" role="group" aria-label="Misafir yorumları">
-        <article class="guest-review" id="yorum-1" aria-label="1 / 4 · AYÇA KOÇ YAMAN">
-          <div class="review-photo"><img src="./assets/previews/general/general-sea-view-23.jpg" width="960" height="640" alt="" loading="lazy" decoding="async" draggable="false"></div>
-          <div class="review-copy">
-            <div class="review-card-top"><span class="review-stars" aria-hidden="true">★★★★★</span><span>5/5 · Google</span></div>
-            <blockquote cite="https://maps.app.goo.gl/xmzERMg15K88pCVS6">“Otelin konumu harika, denize yakınlığı ve plajın temizliği tatil keyfimi katladı. Odalar oldukça temiz ve düzenliydi, her şey özenle hazırlanmıştı.”</blockquote>
-            <div class="review-person">
-              <span class="review-avatar" aria-hidden="true">AK</span>
-              <div><strong>AYÇA KOÇ YAMAN</strong>
-                <a href="https://maps.app.goo.gl/xmzERMg15K88pCVS6" target="_blank" rel="noopener noreferrer" aria-label="AYÇA KOÇ YAMAN tarafından yazılan yorumun tamamını Google’da oku">Yorumun tamamını oku <span aria-hidden="true">↗</span></a>
-              </div>
+          <div class="reviews-sheet" id="yorum-sayfasi-1" role="group" aria-label="1. yorum sayfası, 1–4 / 16">
+            <div class="review-photo"><img src="./assets/previews/general/general-sea-view-23.jpg" width="960" height="640" alt="" loading="lazy" decoding="async" draggable="false"></div>
+            <div class="review-grid">
+              <article class="guest-review" id="yorum-1" aria-label="1 / 16 · AYÇA KOÇ YAMAN">
+                <div class="review-person">
+                  <span class="review-avatar" aria-hidden="true">AK</span>
+                  <div><strong>AYÇA KOÇ YAMAN</strong>
+                    <span class="review-score"><span class="review-stars" aria-hidden="true">★★★★★</span>5/5</span>
+                  </div>
+                  <a href="https://maps.app.goo.gl/xmzERMg15K88pCVS6" target="_blank" rel="noopener noreferrer" aria-label="AYÇA KOÇ YAMAN tarafından yazılan yorumun tamamını Google’da oku">Google <span aria-hidden="true">↗</span></a>
+                </div>
+                <blockquote cite="https://maps.app.goo.gl/xmzERMg15K88pCVS6">“Otelin konumu harika, denize yakınlığı ve plajın temizliği tatil keyfimi katladı. Odalar oldukça temiz ve düzenliydi, her şey özenle hazırlanmıştı.”</blockquote>
+              </article>
+              <article class="guest-review" id="yorum-2" aria-label="2 / 16 · Derya Ocak">
+                <div class="review-person">
+                  <span class="review-avatar" aria-hidden="true">DO</span>
+                  <div><strong>Derya Ocak</strong>
+                    <span class="review-score"><span class="review-stars" aria-hidden="true">★★★★★</span>5/5</span>
+                  </div>
+                  <a href="https://maps.app.goo.gl/CYcWQ8xxjf1Xod557" target="_blank" rel="noopener noreferrer" aria-label="Derya Ocak tarafından yazılan yorumun tamamını Google’da oku">Google <span aria-hidden="true">↗</span></a>
+                </div>
+                <blockquote cite="https://maps.app.goo.gl/CYcWQ8xxjf1Xod557">“Otelin nostaljik havası, dekoru ve çiçekleri beni benden aldı.”</blockquote>
+              </article>
+              <article class="guest-review" id="yorum-3" aria-label="3 / 16 · Selçuk AKKUŞ">
+                <div class="review-person">
+                  <span class="review-avatar" aria-hidden="true">SA</span>
+                  <div><strong>Selçuk AKKUŞ</strong>
+                    <span class="review-score"><span class="review-stars" aria-hidden="true">★★★★★</span>5/5</span>
+                  </div>
+                  <a href="https://maps.app.goo.gl/s3qXDit8dWBYPpNk6" target="_blank" rel="noopener noreferrer" aria-label="Selçuk AKKUŞ tarafından yazılan yorumun tamamını Google’da oku">Google <span aria-hidden="true">↗</span></a>
+                </div>
+                <blockquote cite="https://maps.app.goo.gl/s3qXDit8dWBYPpNk6">“Otelden çıkmadan sabahın erken saatlerinde bize çay ikram edip güzel de bir sohbet eden Kaan beye teşekkürler.”</blockquote>
+              </article>
+              <article class="guest-review" id="yorum-4" aria-label="4 / 16 · firat altunyurt">
+                <div class="review-person">
+                  <span class="review-avatar" aria-hidden="true">FA</span>
+                  <div><strong>firat altunyurt</strong>
+                    <span class="review-score"><span class="review-stars" aria-hidden="true">★★★★★</span>5/5</span>
+                  </div>
+                  <a href="https://maps.app.goo.gl/CaDMyMPtc7fuiBXG8" target="_blank" rel="noopener noreferrer" aria-label="firat altunyurt tarafından yazılan yorumun tamamını Google’da oku">Google <span aria-hidden="true">↗</span></a>
+                </div>
+                <blockquote cite="https://maps.app.goo.gl/CaDMyMPtc7fuiBXG8">“Yemeklerin lezzeti inanılmaz. Akşam yemeklerinde yapılan çorba için bile gidilebilir.”</blockquote>
+              </article>
             </div>
           </div>
-        </article>
-        <article class="guest-review" id="yorum-2" aria-label="2 / 4 · Feyza Nur Polat">
-          <div class="review-photo"><img src="./assets/previews/general/general-restaurant-jolly-21.jpg" width="960" height="720" alt="" loading="lazy" decoding="async" draggable="false"></div>
-          <div class="review-copy">
-            <div class="review-card-top"><span class="review-stars" aria-hidden="true">★★★★★</span><span>5/5 · Google</span></div>
-            <blockquote cite="https://maps.app.goo.gl/Yi6aU5xD1aGctWDR7">“Gerek hizmetleri olsun gerek yemekleri olsun herşey harikaydı. Akşam yemeğinizi gün batımına denk getirmelisiniz kesinlikle😍”</blockquote>
-            <div class="review-person">
-              <span class="review-avatar" aria-hidden="true">FN</span>
-              <div><strong>Feyza Nur Polat</strong>
-                <a href="https://maps.app.goo.gl/Yi6aU5xD1aGctWDR7" target="_blank" rel="noopener noreferrer" aria-label="Feyza Nur Polat tarafından yazılan yorumun tamamını Google’da oku">Yorumun tamamını oku <span aria-hidden="true">↗</span></a>
-              </div>
+          <div class="reviews-sheet" id="yorum-sayfasi-2" role="group" aria-label="2. yorum sayfası, 5–8 / 16">
+            <div class="review-photo"><img src="./assets/previews/general/general-restaurant-jolly-21.jpg" width="960" height="720" alt="" loading="lazy" decoding="async" draggable="false"></div>
+            <div class="review-grid">
+              <article class="guest-review" id="yorum-5" aria-label="5 / 16 · Feyza Nur Polat">
+                <div class="review-person">
+                  <span class="review-avatar" aria-hidden="true">FN</span>
+                  <div><strong>Feyza Nur Polat</strong>
+                    <span class="review-score"><span class="review-stars" aria-hidden="true">★★★★★</span>5/5</span>
+                  </div>
+                  <a href="https://maps.app.goo.gl/Yi6aU5xD1aGctWDR7" target="_blank" rel="noopener noreferrer" aria-label="Feyza Nur Polat tarafından yazılan yorumun tamamını Google’da oku">Google <span aria-hidden="true">↗</span></a>
+                </div>
+                <blockquote cite="https://maps.app.goo.gl/Yi6aU5xD1aGctWDR7">“Gerek hizmetleri olsun gerek yemekleri olsun herşey harikaydı. Akşam yemeğinizi gün batımına denk getirmelisiniz kesinlikle😍”</blockquote>
+              </article>
+              <article class="guest-review" id="yorum-6" aria-label="6 / 16 · Dilşad Demirdöven">
+                <div class="review-person">
+                  <span class="review-avatar" aria-hidden="true">DD</span>
+                  <div><strong>Dilşad Demirdöven</strong>
+                    <span class="review-score"><span class="review-stars" aria-hidden="true">★★★★★</span>5/5</span>
+                  </div>
+                  <a href="https://maps.app.goo.gl/WBtiMTxRrVdtgXBE8" target="_blank" rel="noopener noreferrer" aria-label="Dilşad Demirdöven tarafından yazılan yorumun tamamını Google’da oku">Google <span aria-hidden="true">↗</span></a>
+                </div>
+                <blockquote cite="https://maps.app.goo.gl/WBtiMTxRrVdtgXBE8">“Kendi plajının olması muhteşem, bina ile plaj arasından trafiğe kapalı olan bir yaya yolu geçiyor.”</blockquote>
+              </article>
+              <article class="guest-review" id="yorum-7" aria-label="7 / 16 · Selsl Guncan">
+                <div class="review-person">
+                  <span class="review-avatar" aria-hidden="true">SG</span>
+                  <div><strong>Selsl Guncan</strong>
+                    <span class="review-score"><span class="review-stars" aria-hidden="true">★★★★★</span>5/5</span>
+                  </div>
+                  <a href="https://maps.app.goo.gl/yAFdUJbJY1hpqf2o9" target="_blank" rel="noopener noreferrer" aria-label="Selsl Guncan tarafından yazılan yorumun tamamını Google’da oku">Google <span aria-hidden="true">↗</span></a>
+                </div>
+                <blockquote cite="https://maps.app.goo.gl/yAFdUJbJY1hpqf2o9">“Ailecek tatile geldiğimiz güzel anılar geçirdiğimiz bir zaman dilimi oldu. Resepsiyonda Seher Hanım bizimle çok güzel ilgilendi.”</blockquote>
+              </article>
+              <article class="guest-review" id="yorum-8" aria-label="8 / 16 · özkan gedikli">
+                <div class="review-person">
+                  <span class="review-avatar" aria-hidden="true">ÖG</span>
+                  <div><strong>özkan gedikli</strong>
+                    <span class="review-score"><span class="review-stars" aria-hidden="true">★★★★★</span>5/5</span>
+                  </div>
+                  <a href="https://maps.app.goo.gl/Jyiwgme7CLKJcJvU9" target="_blank" rel="noopener noreferrer" aria-label="özkan gedikli tarafından yazılan yorumun tamamını Google’da oku">Google <span aria-hidden="true">↗</span></a>
+                </div>
+                <blockquote cite="https://maps.app.goo.gl/Jyiwgme7CLKJcJvU9">“3 yıldır bir çok arkadaşımı da gönderdim hepsi her yıl aileleri ile ziyaret ediyor ve hepsi çok beğendi.”</blockquote>
+              </article>
             </div>
           </div>
-        </article>
-        <article class="guest-review" id="yorum-3" aria-label="3 / 4 · Mustafa Aksoy">
-          <div class="review-photo"><img src="./assets/previews/general/general-courtyard-jolly-13.jpg" width="960" height="720" alt="" loading="lazy" decoding="async" draggable="false"></div>
-          <div class="review-copy">
-            <div class="review-card-top"><span class="review-stars" aria-hidden="true">★★★★★</span><span>5/5 · Google</span></div>
-            <blockquote cite="https://maps.app.goo.gl/zmMoxQLPB4cpUaxFA">“Otelin sıcak ve samimi atmosferinde gerçekten güzel birkaç gün geçirdim. Personelin ilgisi, güler yüzü ve misafirperverliği insanı çok mutlu ediyor.”</blockquote>
-            <div class="review-person">
-              <span class="review-avatar" aria-hidden="true">MA</span>
-              <div><strong>Mustafa Aksoy</strong>
-                <a href="https://maps.app.goo.gl/zmMoxQLPB4cpUaxFA" target="_blank" rel="noopener noreferrer" aria-label="Mustafa Aksoy tarafından yazılan yorumun tamamını Google’da oku">Yorumun tamamını oku <span aria-hidden="true">↗</span></a>
-              </div>
+          <div class="reviews-sheet" id="yorum-sayfasi-3" role="group" aria-label="3. yorum sayfası, 9–12 / 16">
+            <div class="review-photo"><img src="./assets/previews/general/general-courtyard-jolly-13.jpg" width="960" height="720" alt="" loading="lazy" decoding="async" draggable="false"></div>
+            <div class="review-grid">
+              <article class="guest-review" id="yorum-9" aria-label="9 / 16 · Mustafa Aksoy">
+                <div class="review-person">
+                  <span class="review-avatar" aria-hidden="true">MA</span>
+                  <div><strong>Mustafa Aksoy</strong>
+                    <span class="review-score"><span class="review-stars" aria-hidden="true">★★★★★</span>5/5</span>
+                  </div>
+                  <a href="https://maps.app.goo.gl/zmMoxQLPB4cpUaxFA" target="_blank" rel="noopener noreferrer" aria-label="Mustafa Aksoy tarafından yazılan yorumun tamamını Google’da oku">Google <span aria-hidden="true">↗</span></a>
+                </div>
+                <blockquote cite="https://maps.app.goo.gl/zmMoxQLPB4cpUaxFA">“Otelin sıcak ve samimi atmosferinde gerçekten güzel birkaç gün geçirdim. Personelin ilgisi, güler yüzü ve misafirperverliği insanı çok mutlu ediyor.”</blockquote>
+              </article>
+              <article class="guest-review" id="yorum-10" aria-label="10 / 16 · Yağmur Torgut">
+                <div class="review-person">
+                  <span class="review-avatar" aria-hidden="true">YT</span>
+                  <div><strong>Yağmur Torgut</strong>
+                    <span class="review-score"><span class="review-stars" aria-hidden="true">★★★★★</span>5/5</span>
+                  </div>
+                  <a href="https://maps.app.goo.gl/TahawD31d6vg9Q598" target="_blank" rel="noopener noreferrer" aria-label="Yağmur Torgut tarafından yazılan yorumun tamamını Google’da oku">Google <span aria-hidden="true">↗</span></a>
+                </div>
+                <blockquote cite="https://maps.app.goo.gl/TahawD31d6vg9Q598">“Otelin kendine has bir havası var akşamları balkonda mutlaka günbatımı izlemelisiniz.”</blockquote>
+              </article>
+              <article class="guest-review" id="yorum-11" aria-label="11 / 16 · didem şahin">
+                <div class="review-person">
+                  <span class="review-avatar" aria-hidden="true">DŞ</span>
+                  <div><strong>didem şahin</strong>
+                    <span class="review-score"><span class="review-stars" aria-hidden="true">★★★★★</span>5/5</span>
+                  </div>
+                  <a href="https://maps.app.goo.gl/xKFGgutNxMfgHw2c8" target="_blank" rel="noopener noreferrer" aria-label="didem şahin tarafından yazılan yorumun tamamını Google’da oku">Google <span aria-hidden="true">↗</span></a>
+                </div>
+                <blockquote cite="https://maps.app.goo.gl/xKFGgutNxMfgHw2c8">“1 gece konakladık oda temizdi. Kahvaltısı da çeşitli ve güzeldi.”</blockquote>
+              </article>
+              <article class="guest-review" id="yorum-12" aria-label="12 / 16 · Ayşe Işık">
+                <div class="review-person">
+                  <span class="review-avatar" aria-hidden="true">AI</span>
+                  <div><strong>Ayşe Işık</strong>
+                    <span class="review-score"><span class="review-stars" aria-hidden="true">★★★★★</span>5/5</span>
+                  </div>
+                  <a href="https://maps.app.goo.gl/ckHXDxHwhdJo4Fne6" target="_blank" rel="noopener noreferrer" aria-label="Ayşe Işık tarafından yazılan yorumun tamamını Google’da oku">Google <span aria-hidden="true">↗</span></a>
+                </div>
+                <blockquote cite="https://maps.app.goo.gl/ckHXDxHwhdJo4Fne6">“Konumu harika , tam kafa dinlemelik aile tatili için uygun bir otel , yemekler lezzetli ve yeterli.”</blockquote>
+              </article>
             </div>
           </div>
-        </article>
-        <article class="guest-review" id="yorum-4" aria-label="4 / 4 · Ysm Tptk">
-          <div class="review-photo"><img src="./assets/previews/rooms/room-balcony-09.jpg" width="960" height="720" alt="" loading="lazy" decoding="async" draggable="false"></div>
-          <div class="review-copy">
-            <div class="review-card-top"><span class="review-stars" aria-hidden="true">★★★★★</span><span>5/5 · Google</span></div>
-            <blockquote cite="https://maps.app.goo.gl/Ui6ShkVFGptYQ9RG9">“Eşim ve muhabbet kuşumuz Çiko ile yaklaşık 4 yıldır geldiğimiz bir otel ve çokta memnunuz, ailemizden biri gibi oldu hepsi.”</blockquote>
-            <div class="review-person">
-              <span class="review-avatar" aria-hidden="true">YT</span>
-              <div><strong>Ysm Tptk</strong>
-                <a href="https://maps.app.goo.gl/Ui6ShkVFGptYQ9RG9" target="_blank" rel="noopener noreferrer" aria-label="Ysm Tptk tarafından yazılan yorumun tamamını Google’da oku">Yorumun tamamını oku <span aria-hidden="true">↗</span></a>
-              </div>
+          <div class="reviews-sheet" id="yorum-sayfasi-4" role="group" aria-label="4. yorum sayfası, 13–16 / 16">
+            <div class="review-photo"><img src="./assets/previews/rooms/room-balcony-09.jpg" width="960" height="720" alt="" loading="lazy" decoding="async" draggable="false"></div>
+            <div class="review-grid">
+              <article class="guest-review" id="yorum-13" aria-label="13 / 16 · Ysm Tptk">
+                <div class="review-person">
+                  <span class="review-avatar" aria-hidden="true">YT</span>
+                  <div><strong>Ysm Tptk</strong>
+                    <span class="review-score"><span class="review-stars" aria-hidden="true">★★★★★</span>5/5</span>
+                  </div>
+                  <a href="https://maps.app.goo.gl/Ui6ShkVFGptYQ9RG9" target="_blank" rel="noopener noreferrer" aria-label="Ysm Tptk tarafından yazılan yorumun tamamını Google’da oku">Google <span aria-hidden="true">↗</span></a>
+                </div>
+                <blockquote cite="https://maps.app.goo.gl/Ui6ShkVFGptYQ9RG9">“Eşim ve muhabbet kuşumuz Çiko ile yaklaşık 4 yıldır geldiğimiz bir otel ve çokta memnunuz, ailemizden biri gibi oldu hepsi.”</blockquote>
+              </article>
+              <article class="guest-review" id="yorum-14" aria-label="14 / 16 · Hüseyin Yalı">
+                <div class="review-person">
+                  <span class="review-avatar" aria-hidden="true">HY</span>
+                  <div><strong>Hüseyin Yalı</strong>
+                    <span class="review-score"><span class="review-stars" aria-hidden="true">★★★★★</span>5/5</span>
+                  </div>
+                  <a href="https://maps.app.goo.gl/8jgZS2E6G5joWe1A6" target="_blank" rel="noopener noreferrer" aria-label="Hüseyin Yalı tarafından yazılan yorumun tamamını Google’da oku">Google <span aria-hidden="true">↗</span></a>
+                </div>
+                <blockquote cite="https://maps.app.goo.gl/8jgZS2E6G5joWe1A6">“Yemeklerin lezzeti ise tek kelimeyle muazzamdı, özellikle o ev yapımı tatlılar ve baklava tam anlamıyla şahaneydi!”</blockquote>
+              </article>
+              <article class="guest-review" id="yorum-15" aria-label="15 / 16 · Yeliz Kaya">
+                <div class="review-person">
+                  <span class="review-avatar" aria-hidden="true">YK</span>
+                  <div><strong>Yeliz Kaya</strong>
+                    <span class="review-score"><span class="review-stars" aria-hidden="true">★★★★★</span>5/5</span>
+                  </div>
+                  <a href="https://maps.app.goo.gl/sbMgxG1cS2FfEjnY6" target="_blank" rel="noopener noreferrer" aria-label="Yeliz Kaya tarafından yazılan yorumun tamamını Google’da oku">Google <span aria-hidden="true">↗</span></a>
+                </div>
+                <blockquote cite="https://maps.app.goo.gl/sbMgxG1cS2FfEjnY6">“Kendinizi evinizde hissedeceğiniz bir işletme,çalışanlar güler yüzlü ve isteğinizi, arzunuzu hemen hallediyorlar.”</blockquote>
+              </article>
+              <article class="guest-review" id="yorum-16" aria-label="16 / 16 · Figen Bilgin">
+                <div class="review-person">
+                  <span class="review-avatar" aria-hidden="true">FB</span>
+                  <div><strong>Figen Bilgin</strong>
+                    <span class="review-score"><span class="review-stars" aria-hidden="true">★★★★★</span>5/5</span>
+                  </div>
+                  <a href="https://maps.app.goo.gl/CAD8KBgYyzRKrUFNA" target="_blank" rel="noopener noreferrer" aria-label="Figen Bilgin tarafından yazılan yorumun tamamını Google’da oku">Google <span aria-hidden="true">↗</span></a>
+                </div>
+                <blockquote cite="https://maps.app.goo.gl/CAD8KBgYyzRKrUFNA">“Arabaya kadar bize eşlik eden otelin Nihal annesine de ilgisinden dolayı ayrıca teşekkür ederiz.”</blockquote>
+              </article>
             </div>
           </div>
-        </article>
+        </div>
+        <div class="review-mobile-nav" hidden>
+          <button type="button" id="review-back" aria-controls="reviews-track"><span aria-hidden="true">←</span> Önceki</button>
+          <span id="review-range">1–4 / 16</span>
+          <button type="button" id="review-forward" aria-controls="reviews-track">Sonraki <span aria-hidden="true">→</span></button>
         </div>
       </div>
       <div class="reviews-bottom">

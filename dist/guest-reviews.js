@@ -8,7 +8,10 @@
   const pages = [...controls.querySelectorAll('.review-page')];
   const pause = controls.querySelector('#review-pause');
   const position = controls.querySelector('#review-position');
+  const mobileNav = carousel.querySelector('.review-mobile-nav');
+  const range = mobileNav.querySelector('#review-range');
   if (slides.length < 2 || pages.length !== slides.length) return;
+  const perPage = slides[0].querySelectorAll('.guest-review').length;
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let index = 0, stopped = reduced.matches, visible = false, hovering = false;
@@ -17,7 +20,7 @@
   function schedule() {
     clearTimeout(timer);
     if (stopped || !visible || document.hidden || hovering) return;
-    timer = setTimeout(() => select(index + 1), 10000);
+    timer = setTimeout(() => select(index + 1), 24000);
   }
 
   function setStopped(value) {
@@ -44,8 +47,8 @@
       if (i === index) pages[i].setAttribute('aria-current', 'true');
       else pages[i].removeAttribute('aria-current');
     });
-    position.textContent = (index + 1) + ' / ' + slides.length + ' · ' +
-      slides[index].querySelector('.review-person strong').textContent;
+    position.textContent = (index + 1) + '. yorum sayfası, toplam ' + slides.length + ' sayfa';
+    range.textContent = (index * perPage + 1) + '–' + ((index + 1) * perPage) + ' / ' + (slides.length * perPage);
     schedule();
   }
 
@@ -56,6 +59,14 @@
 
   controls.querySelector('#review-prev').addEventListener('click', () => navigate(index - 1));
   controls.querySelector('#review-next').addEventListener('click', () => navigate(index + 1));
+  // After the fourth card on a narrow screen, start at the next group's first card.
+  function turnFromBottom(direction) {
+    navigate(index + direction);
+    track.focus({preventScroll: true});
+    track.scrollIntoView({block: 'start', behavior: reduced.matches ? 'instant' : 'smooth'});
+  }
+  mobileNav.querySelector('#review-back').addEventListener('click', () => turnFromBottom(-1));
+  mobileNav.querySelector('#review-forward').addEventListener('click', () => turnFromBottom(1));
   pages.forEach((page, i) => page.addEventListener('click', () => navigate(i)));
   pause.addEventListener('click', () => setStopped(!stopped));
   carousel.addEventListener('focusin', event => {
@@ -94,16 +105,17 @@
     if (event.pointerType === 'mouse') { hovering = false; schedule(); }
   });
 
-  // Without JS the four articles stay available in a native horizontal scroller.
+  // Without JS the four groups stay available in a native horizontal scroller.
   select(0);
   track.classList.add('is-ready');
   controls.hidden = false;
+  mobileNav.hidden = false;
   setStopped(stopped);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting && entry.intersectionRatio >= .55;
+      visible = entry.isIntersecting && entry.intersectionRatio >= .45;
       schedule();
-    }, {threshold: [0, .55]}).observe(track);
+    }, {threshold: [0, .45]}).observe(track);
   } else {
     visible = true;
     setStopped(true);

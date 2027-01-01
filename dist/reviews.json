@@ -3,39 +3,125 @@
   "sourceUrl": "https://www.google.com/maps/place/G%C3%BClplaj+Otel/@40.4036239,27.7881534,17z/data=!4m11!3m10!1s0x14b42ee395e39181:0xa2b85e5f35809c47!5m2!4m1!1i2!8m2!3d40.4036239!4d27.7881534!9m1!1b1!16s%2Fg%2F11fy1dcvkp",
   "rating": 4.1,
   "reviewCount": 442,
-  "selection": "5 yıldızlı Google yorumlarından birebir alıntılar.",
+  "selection": "16 misafirin 5 yıldızlı Google yorumlarından birebir alıntılar.",
+  "pagePhotos": [
+    "assets/previews/general/general-sea-view-23.jpg",
+    "assets/previews/general/general-restaurant-jolly-21.jpg",
+    "assets/previews/general/general-courtyard-jolly-13.jpg",
+    "assets/previews/rooms/room-balcony-09.jpg"
+  ],
   "reviews": [
     {
       "author": "AYÇA KOÇ YAMAN",
       "rating": 5,
       "excerpt": "Otelin konumu harika, denize yakınlığı ve plajın temizliği tatil keyfimi katladı. Odalar oldukça temiz ve düzenliydi, her şey özenle hazırlanmıştı.",
       "sourceUrl": "https://maps.app.goo.gl/xmzERMg15K88pCVS6",
-      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2kwNE1FTjJOMUJwUTE4eFpHZHJiblpIZEZCbFdWRRAB",
-      "photo": "assets/previews/general/general-sea-view-23.jpg"
+      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2kwNE1FTjJOMUJwUTE4eFpHZHJiblpIZEZCbFdWRRAB"
+    },
+    {
+      "author": "Derya Ocak",
+      "rating": 5,
+      "excerpt": "Otelin nostaljik havası, dekoru ve çiçekleri beni benden aldı.",
+      "sourceUrl": "https://maps.app.goo.gl/CYcWQ8xxjf1Xod557",
+      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2kxc2RXOW9kREpIY0dRd1RtMHpNbWhVVlZsRVJFRRAB"
+    },
+    {
+      "author": "Selçuk AKKUŞ",
+      "rating": 5,
+      "excerpt": "Otelden çıkmadan sabahın erken saatlerinde bize çay ikram edip güzel de bir sohbet eden Kaan beye teşekkürler.",
+      "sourceUrl": "https://maps.app.goo.gl/s3qXDit8dWBYPpNk6",
+      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2twU1IxTmtUSFJ0U3pWVlZFSmpTa0l6WjJJelEyYxAB"
+    },
+    {
+      "author": "firat altunyurt",
+      "rating": 5,
+      "excerpt": "Yemeklerin lezzeti inanılmaz. Akşam yemeklerinde yapılan çorba için bile gidilebilir.",
+      "sourceUrl": "https://maps.app.goo.gl/CaDMyMPtc7fuiBXG8",
+      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT25OUVZYSlhjelJwYmtwa2NHMW5UMDlaVVZsRmFWRRAB"
     },
     {
       "author": "Feyza Nur Polat",
       "rating": 5,
       "excerpt": "Gerek hizmetleri olsun gerek yemekleri olsun herşey harikaydı. Akşam yemeğinizi gün batımına denk getirmelisiniz kesinlikle😍",
       "sourceUrl": "https://maps.app.goo.gl/Yi6aU5xD1aGctWDR7",
-      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2xVMWRFUTBUR3M1V2tvNFVGVXlOMGRFVFVkbFMxRRAB",
-      "photo": "assets/previews/general/general-restaurant-jolly-21.jpg"
+      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2xVMWRFUTBUR3M1V2tvNFVGVXlOMGRFVFVkbFMxRRAB"
+    },
+    {
+      "author": "Dilşad Demirdöven",
+      "rating": 5,
+      "excerpt": "Kendi plajının olması muhteşem, bina ile plaj arasından trafiğe kapalı olan bir yaya yolu geçiyor.",
+      "sourceUrl": "https://maps.app.goo.gl/WBtiMTxRrVdtgXBE8",
+      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2xKRVdsYzJjVFIwYlcxZlgyTlRSMTluUW5KbFNtYxAB"
+    },
+    {
+      "author": "Selsl Guncan",
+      "rating": 5,
+      "excerpt": "Ailecek tatile geldiğimiz güzel anılar geçirdiğimiz bir zaman dilimi oldu. Resepsiyonda Seher Hanım bizimle çok güzel ilgilendi.",
+      "sourceUrl": "https://maps.app.goo.gl/yAFdUJbJY1hpqf2o9",
+      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2tsWVIxUlBaa3ByWDBwSE9GVXRlV1JNYnpORGJXYxAB"
+    },
+    {
+      "author": "özkan gedikli",
+      "rating": 5,
+      "excerpt": "3 yıldır bir çok arkadaşımı da gönderdim hepsi her yıl aileleri ile ziyaret ediyor ve hepsi çok beğendi.",
+      "sourceUrl": "https://maps.app.goo.gl/Jyiwgme7CLKJcJvU9",
+      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2pWdFVtNXJhbE5uVFZsU2RDMWxOWGxrTmpkdVYxRRAB"
     },
     {
       "author": "Mustafa Aksoy",
       "rating": 5,
       "excerpt": "Otelin sıcak ve samimi atmosferinde gerçekten güzel birkaç gün geçirdim. Personelin ilgisi, güler yüzü ve misafirperverliği insanı çok mutlu ediyor.",
       "sourceUrl": "https://maps.app.goo.gl/zmMoxQLPB4cpUaxFA",
-      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2tKbU5qRTJZMVJDYWsxVE1YRjBVbEl3Wlc5VFFYYxAB",
-      "photo": "assets/previews/general/general-courtyard-jolly-13.jpg"
+      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2tKbU5qRTJZMVJDYWsxVE1YRjBVbEl3Wlc5VFFYYxAB"
+    },
+    {
+      "author": "Yağmur Torgut",
+      "rating": 5,
+      "excerpt": "Otelin kendine has bir havası var akşamları balkonda mutlaka günbatımı izlemelisiniz.",
+      "sourceUrl": "https://maps.app.goo.gl/TahawD31d6vg9Q598",
+      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT21STGJuWTVZVTF4YjFscVVVZDRUWFl4UTFkZmEzYxAB"
+    },
+    {
+      "author": "didem şahin",
+      "rating": 5,
+      "excerpt": "1 gece konakladık oda temizdi. Kahvaltısı da çeşitli ve güzeldi.",
+      "sourceUrl": "https://maps.app.goo.gl/xKFGgutNxMfgHw2c8",
+      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2tsclZ6VmZjR2QwV25WRE9GUnRTamc1UldsT1JVRRAB"
+    },
+    {
+      "author": "Ayşe Işık",
+      "rating": 5,
+      "excerpt": "Konumu harika , tam kafa dinlemelik aile tatili için uygun bir otel , yemekler lezzetli ve yeterli.",
+      "sourceUrl": "https://maps.app.goo.gl/ckHXDxHwhdJo4Fne6",
+      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2pRMVFURnNVbDlzYWpNeE9YSk1WR2RwTkhOdFFWRRAB"
     },
     {
       "author": "Ysm Tptk",
       "rating": 5,
       "excerpt": "Eşim ve muhabbet kuşumuz Çiko ile yaklaşık 4 yıldır geldiğimiz bir otel ve çokta memnunuz, ailemizden biri gibi oldu hepsi.",
       "sourceUrl": "https://maps.app.goo.gl/Ui6ShkVFGptYQ9RG9",
-      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT25NelJrRjFSRGN0TVhwcVdqQTBjMEZTYXpKMlRHYxAB",
-      "photo": "assets/previews/rooms/room-balcony-09.jpg"
+      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT25NelJrRjFSRGN0TVhwcVdqQTBjMEZTYXpKMlRHYxAB"
+    },
+    {
+      "author": "Hüseyin Yalı",
+      "rating": 5,
+      "excerpt": "Yemeklerin lezzeti ise tek kelimeyle muazzamdı, özellikle o ev yapımı tatlılar ve baklava tam anlamıyla şahaneydi!",
+      "sourceUrl": "https://maps.app.goo.gl/8jgZS2E6G5joWe1A6",
+      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2tSdVNIQlpVWFpxZVhGbFlVUkxXRWxEVUhoblpFRRAB"
+    },
+    {
+      "author": "Yeliz Kaya",
+      "rating": 5,
+      "excerpt": "Kendinizi evinizde hissedeceğiniz bir işletme,çalışanlar güler yüzlü ve isteğinizi, arzunuzu hemen hallediyorlar.",
+      "sourceUrl": "https://maps.app.goo.gl/sbMgxG1cS2FfEjnY6",
+      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT25CT2JWQjRNRXR4ZEhoS2N6bGtZMkV6VTNZNFVWRRAB"
+    },
+    {
+      "author": "Figen Bilgin",
+      "rating": 5,
+      "excerpt": "Arabaya kadar bize eşlik eden otelin Nihal annesine de ilgisinden dolayı ayrıca teşekkür ederiz.",
+      "sourceUrl": "https://maps.app.goo.gl/CAD8KBgYyzRKrUFNA",
+      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT200NVpHdzRUR1JtY1VkR01EaDFaRlpNWjI5S1FWRRAB"
     }
   ],
   "reviewRequestUrl": "https://g.page/r/CUecgDVfXriiEBM/review",

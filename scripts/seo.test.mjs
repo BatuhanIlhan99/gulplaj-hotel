@@ -435,19 +435,28 @@ test('Room gallery avoids duplicate hero and prioritises available balcony photo
   if(balcony)assert(html.includes(balcony.original));
 });
 
-test('Exactly four first-person Google quotations keep their individual links and the overall score',()=>{
+test('Four pages each contain four distinct Google quotes, with the original links and overall score',()=>{
   const data=read('dist/reviews.json'),home=fs.readFileSync('dist/index.html','utf8');
   const section=home.split('<!-- guest-reviews:start -->')[1].split('<!-- guest-reviews:end -->')[0];
   const cards=section.match(/<article class="guest-review"[^]*?<\/article>/g);
-  assert.equal(cards.length,4);
+  assert.equal(cards.length,16);
   assert.equal(cards.length,data.reviews.length);
-  assert.equal(new Set(data.reviews.map(r=>r.reviewId)).size,4);
-  assert.equal(new Set(data.reviews.map(r=>r.sourceUrl)).size,4);
-  assert.equal(new Set(data.reviews.map(r=>r.author)).size,4);
+  for(const field of ['author','reviewId','sourceUrl','excerpt']){
+    assert.equal(new Set(data.reviews.map(r=>r[field])).size,16,field);
+  }
+  const sheets=section.split('<div class="reviews-sheet"').slice(1);
+  assert.equal(sheets.length,4);
+  sheets.forEach((sheet,i)=>{
+    assert(sheet.startsWith(' id="yorum-sayfasi-'+(i+1)+'"'));
+    assert(section.includes('aria-controls="yorum-sayfasi-'+(i+1)+'"'));
+    assert(sheet.includes('src="./'+data.pagePhotos[i]+'"')&&sheet.includes('loading="lazy"'));
+    assert.equal((sheet.match(/<article class="guest-review"/g)||[]).length,4);
+    for(const card of cards.slice(i*4,i*4+4)) assert(sheet.includes(card));
+  });
   assert.doesNotMatch(section,/özet|review-topic|review-summary/i);
   assert(section.includes(escapeHtml(data.selection)));
   assert.equal((section.match(/class="review-page"/g)||[]).length,4);
-  for (const id of ['review-prev','review-next','review-pause','review-position']) assert(section.includes('id="'+id+'"'));
+  for (const id of ['review-prev','review-next','review-pause','review-position','review-back','review-forward','review-range']) assert(section.includes('id="'+id+'"'));
   cards.forEach((card,i)=>{
     const review=data.reviews[i];
     assert.equal(review.rating,5);
@@ -456,8 +465,8 @@ test('Exactly four first-person Google quotations keep their individual links an
     assert(card.includes('<strong>'+escapeHtml(review.author)+'</strong>'));
     assert(card.includes('<blockquote cite="'+review.sourceUrl+'">“'+escapeHtml(review.excerpt)+'”</blockquote>'));
     assert(card.includes('href="'+review.sourceUrl+'" target="_blank" rel="noopener noreferrer"'));
-    assert(card.includes('src="./'+review.photo+'"')&&card.includes('loading="lazy"'));
-    assert(card.includes('id="yorum-'+(i+1)+'"')&&section.includes('aria-controls="yorum-'+(i+1)+'"'));
+    assert(card.includes('★★★★★</span>5/5'));
+    assert(card.includes('id="yorum-'+(i+1)+'"'));
   });
   assert(section.includes('<time datetime="'+data.checkedAt+'">'));
   assert(section.includes('href="'+escapeHtml(data.sourceUrl)+'"'));
