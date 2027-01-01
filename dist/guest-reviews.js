@@ -1,58 +1,113 @@
 (() => {
   'use strict';
-  const track=document.getElementById('reviews-track');
-  if(!track)return;
-  const cards=Array.from(track.children);
-  if(cards.length<2)return;
-  const controls=document.querySelector('.review-controls');
-  const pause=document.getElementById('review-pause');
-  const position=document.getElementById('review-position');
-  const mobile=matchMedia('(max-width:640px)');
-  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
-  let index=0,paused=reduced.matches,visible=false,timer;
-  function x(i){return cards[i].offsetLeft-cards[0].offsetLeft}
-  function sync(){
-    index=cards.reduce((best,card,i)=>Math.abs(x(i)-track.scrollLeft)<Math.abs(x(best)-track.scrollLeft)?i:best,0);
-    position.textContent=(index+1)+' / '+cards.length;
+  const carousel = document.querySelector('.review-carousel');
+  if (!carousel) return;
+  const track = carousel.querySelector('#reviews-track');
+  const slides = [...track.children];
+  const controls = carousel.querySelector('.review-controls');
+  const pages = [...controls.querySelectorAll('.review-page')];
+  const pause = controls.querySelector('#review-pause');
+  const position = controls.querySelector('#review-position');
+  if (slides.length < 2 || pages.length !== slides.length) return;
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let index = 0, stopped = reduced.matches, visible = false, hovering = false;
+  let timer, gesture;
+
+  function schedule() {
+    clearTimeout(timer);
+    if (stopped || !visible || document.hidden || hovering) return;
+    timer = setTimeout(() => select(index + 1), 10000);
   }
-  function move(step){
-    index=(index+step+cards.length)%cards.length;
-    track.scrollTo({left:x(index),behavior:reduced.matches?'instant':'smooth'});
+
+  function setStopped(value) {
+    stopped = value;
+    const label = stopped ? 'Otomatik geçişi başlat' : 'Otomatik geçişi durdur';
+    pause.setAttribute('aria-label', label);
+    pause.title = label;
+    pause.classList.toggle('is-stopped', stopped);
+    position.setAttribute('aria-live', stopped ? 'polite' : 'off');
+    schedule();
   }
-  function schedule(){
-    clearInterval(timer);
-    if(mobile.matches&&!paused&&visible&&!document.hidden){
-      timer=setInterval(()=>move(1),9000);
+
+  function select(n) {
+    const next = (n + slides.length) % slides.length;
+    // Never hide a focused review link when a keyboard user turns the page.
+    if (index !== next && slides[index].contains(document.activeElement)) {
+      track.focus({preventScroll: true});
     }
+    if (next !== index) track.classList.add('has-changed');
+    index = next;
+    slides.forEach((slide, i) => {
+      slide.inert = i !== index;
+      slide.setAttribute('aria-hidden', String(i !== index));
+      if (i === index) pages[i].setAttribute('aria-current', 'true');
+      else pages[i].removeAttribute('aria-current');
+    });
+    position.textContent = (index + 1) + ' / ' + slides.length + ' · ' +
+      slides[index].querySelector('.review-person strong').textContent;
+    schedule();
   }
-  function update(){
-    controls.hidden=!mobile.matches;
-    track.tabIndex=mobile.matches?0:-1;
-    pause.textContent=paused?'Oynat':'Durdur';
-    pause.setAttribute('aria-label',paused?'Otomatik geçişi başlat':'Otomatik geçişi durdur');
-    position.setAttribute('aria-live',paused?'polite':'off');
-    sync();schedule();
+
+  function navigate(n) {
+    setStopped(true);
+    select(n);
   }
-  function stop(){if(!paused){paused=true;update()}}
-  document.getElementById('review-prev').addEventListener('click',()=>{stop();move(-1)});
-  document.getElementById('review-next').addEventListener('click',()=>{stop();move(1)});
-  pause.addEventListener('click',()=>{paused=!paused;update()});
-  track.addEventListener('scroll',sync,{passive:true});
-  track.addEventListener('pointerdown',stop,{passive:true});
-  track.addEventListener('focusin',stop);
-  track.addEventListener('keydown',ev=>{
-    if(mobile.matches&&['ArrowRight','ArrowLeft'].includes(ev.key)){
-      ev.preventDefault();stop();move(ev.key==='ArrowRight'?1:-1);
+
+  controls.querySelector('#review-prev').addEventListener('click', () => navigate(index - 1));
+  controls.querySelector('#review-next').addEventListener('click', () => navigate(index + 1));
+  pages.forEach((page, i) => page.addEventListener('click', () => navigate(i)));
+  pause.addEventListener('click', () => setStopped(!stopped));
+  carousel.addEventListener('focusin', event => {
+    if (event.target !== pause || pause.matches(':focus-visible')) setStopped(true);
+  });
+  carousel.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const targets = {ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: slides.length - 1};
+    if (!Object.hasOwn(targets, event.key)) return;
+    event.preventDefault();
+    navigate(targets[event.key]);
+    if (pages.includes(event.target)) pages[index].focus({preventScroll:true});
+  });
+
+  // A vertical drag should keep scrolling the page. Keep taps on the source link intact.
+  track.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) { gesture = null; return; }
+    setStopped(true);
+    if (event.pointerType === 'mouse' || event.target.closest('a')) return;
+    gesture = {id: event.pointerId, x: event.clientX, y: event.clientY};
+    track.setPointerCapture(event.pointerId);
+  });
+  track.addEventListener('pointerup', event => {
+    if (gesture?.id !== event.pointerId) return;
+    const dx = event.clientX - gesture.x, dy = event.clientY - gesture.y;
+    gesture = null;
+    if (Math.abs(dx) >= 38 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+      navigate(index + (dx < 0 ? 1 : -1));
     }
   });
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(([entry])=>{
-      visible=entry.isIntersecting&&entry.intersectionRatio>=.6;
+  track.addEventListener('pointercancel', () => { gesture = null; });
+  track.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') { hovering = true; schedule(); }
+  });
+  track.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse') { hovering = false; schedule(); }
+  });
+
+  // Without JS the four articles stay available in a native horizontal scroller.
+  select(0);
+  track.classList.add('is-ready');
+  controls.hidden = false;
+  setStopped(stopped);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= .55;
       schedule();
-    },{threshold:[0,.6]}).observe(track);
-  }else paused=true;
-  document.addEventListener('visibilitychange',schedule);
-  mobile.addEventListener('change',update);
-  reduced.addEventListener('change',()=>{if(reduced.matches)stop()});
-  update();
+    }, {threshold: [0, .55]}).observe(track);
+  } else {
+    visible = true;
+    setStopped(true);
+  }
+  document.addEventListener('visibilitychange', schedule);
+  reduced.addEventListener('change', () => { if (reduced.matches) setStopped(true); });
 })();

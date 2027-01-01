@@ -37,7 +37,12 @@ for(const [,set] of html.matchAll(/\bsrcset="([^"]+)"/g)){
 const reviews=JSON.parse(fs.readFileSync(path.join(root,'reviews.json'),'utf8'));
 assert(html.includes('id="yorumlar"'));
 assert.equal((html.match(/class="guest-review"/g)||[]).length,reviews.reviews.length);
-assert(html.includes('Google yorumlarından seçilmiş alıntılar ve özetler.'),'Review selection disclosure missing');
+assert.equal(reviews.reviews.length,4);
+assert(html.includes(reviews.selection)&&!html.includes('Yorumun özeti'),'Show the original review selection only');
+for (const review of reviews.reviews) {
+  assert(review.excerpt && !('summary' in review), 'Every slide needs a direct quote');
+  assert(html.includes('cite="'+review.sourceUrl+'"') && html.includes('href="'+review.sourceUrl+'"'), 'Missing original review link');
+}
 assert(html.includes('<time datetime="'+reviews.checkedAt+'">')&&html.includes('tarihinde kontrol edildi'),'Review date disclosure missing');
 const require = createRequire(import.meta.url);
 const contentModel = require('../dist/content-model.js');

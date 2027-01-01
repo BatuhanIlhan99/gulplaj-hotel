@@ -9,48 +9,71 @@ assert(/^\d{4}-\d{2}-\d{2}$/.test(data.checkedAt));
 assert.equal(new Date(data.checkedAt).toISOString().slice(0,10),data.checkedAt);
 assert(Number.isFinite(data.rating)&&data.rating>=1&&data.rating<=5);
 assert(Number.isInteger(data.reviewCount)&&data.reviewCount>0);
-assert(data.reviews.length>=2&&data.reviews.length<=8);
-let words=0;
-const authors=new Set();
-for(const review of data.reviews){
-  assert(review.author&&review.author.length<100&&!authors.has(review.author));
-  authors.add(review.author);
-  assert(review.topic&&review.topic.length<80&&(review.reviewId||review.sourceUrl===data.sourceUrl));
-  assert(Number.isInteger(review.rating)&&review.rating>=1&&review.rating<=5);
-  assert(Boolean(review.excerpt)!==Boolean(review.summary),'Each review must be either a quote or a summary');
-  const text=review.excerpt||review.summary;
-  assert(typeof text==='string'&&text.trim()&&text.length<400);
-  if(review.excerpt)words+=text.trim().split(/\s+/).length;
+
+const photos=JSON.parse(fs.readFileSync('dist/photo-catalog.json','utf8'));
+const renditions=JSON.parse(fs.readFileSync('dist/photo-renditions.json','utf8'));
+assert.equal(data.reviews.length,4,'Show four different Google reviews');
+assert(data.selection.includes('birebir alıntılar')&&!/özet/i.test(data.selection));
+for(const field of ['author','sourceUrl','reviewId']){
+  assert.equal(new Set(data.reviews.map(r=>r[field])).size,data.reviews.length,'Duplicate '+field);
 }
-assert(words<=25,'Keep the combined verbatim excerpts within the source quotation limit.');
+for(const review of data.reviews){
+  assert(typeof review.author==='string'&&review.author.trim()&&review.author.length<100);
+  assert.equal(review.rating,5,'This selection is labelled as five-star reviews');
+  assert(!('summary' in review)&&!('topic' in review),'Use the guest’s own words only');
+  assert(typeof review.excerpt==='string'&&review.excerpt.trim()&&review.excerpt.length<400);
+  assert(/^https:\/\/maps\.app\.goo\.gl\/[A-Za-z0-9]+$/.test(review.sourceUrl),'Provide the individual Maps share link');
+  assert(/^C[A-Za-z0-9_-]{25,}$/.test(review.reviewId),'Retain the original Google review ID');
+  assert(review.excerpt.trim().split(/\s+/).length<=25,'Keep each quotation short and tied to its own review');
+  assert(photos.some(p=>p.src===review.photo)&&renditions[review.photo],'Use a catalog photograph');
+}
+
 const escape=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const date=new Intl.DateTimeFormat('tr-TR',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(data.checkedAt));
 const rating=String(data.rating).replace('.',',');
 const time=`<time datetime="${data.checkedAt}">${date}</time>`;
-const cards=data.reviews.map(r=>`<article class="guest-review" aria-label="${escape(r.author)}, ${r.rating}/5 Google yorumu">
-        <div class="review-card-top"><span class="review-stars" aria-hidden="true">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span><span>${r.rating}/5 · Google</span></div>
-        <h3 class="review-topic">${escape(r.topic)}</h3>
-        ${r.excerpt?`<blockquote>“${escape(r.excerpt)}”</blockquote>`:`<p class="review-summary">${escape(r.summary)}</p>`}
-        <div class="review-person"><span class="review-avatar" aria-hidden="true">${escape(r.author.trim().split(/\s+/).map(n=>n[0]).slice(0,2).join('').toLocaleUpperCase('tr-TR'))}</span><div><strong>${escape(r.author)}</strong><span>${r.excerpt?'Yorumdan alıntı':'Yorumun özeti'}</span></div></div>
-      </article>`).join('\n      ');
+const cards=data.reviews.map((r,i)=>{
+  const {previewWidth,previewHeight}=renditions[r.photo];
+  const author=escape(r.author);
+  const initials=escape(r.author.trim().split(/\s+/).map(n=>n[0]).slice(0,2).join('').toLocaleUpperCase('tr-TR'));
+  return `<article class="guest-review" id="yorum-${i+1}" aria-label="${i+1} / ${data.reviews.length} · ${author}">
+          <div class="review-photo"><img src="./${escape(r.photo)}" width="${previewWidth}" height="${previewHeight}" alt="" loading="lazy" decoding="async" draggable="false"></div>
+          <div class="review-copy">
+            <div class="review-card-top"><span class="review-stars" aria-hidden="true">${'★'.repeat(r.rating)}</span><span>${r.rating}/5 · Google</span></div>
+            <blockquote cite="${escape(r.sourceUrl)}">“${escape(r.excerpt)}”</blockquote>
+            <div class="review-person">
+              <span class="review-avatar" aria-hidden="true">${initials}</span>
+              <div><strong>${author}</strong>
+                <a href="${escape(r.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${author} tarafından yazılan yorumun tamamını Google’da oku">Yorumun tamamını oku <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </div>
+        </article>`;
+}).join('\n        ');
+const pages=data.reviews.map((r,i)=>`<button type="button" class="review-page" aria-label="${i+1}. yorum, ${escape(r.author)}" aria-controls="yorum-${i+1}"${i===0?' aria-current="true"':''}>${i+1}</button>`).join('\n          ');
 const proof=`<!-- REVIEW-LINK:START --><a href="#yorumlar" class="review-link"><span aria-hidden="true">★</span> Google ${rating}/5 · ${data.reviewCount} değerlendirme <span aria-hidden="true">↓</span></a><!-- REVIEW-LINK:END -->`;
 const section=`<!-- guest-reviews:start -->
     <section id="yorumlar" class="guest-reviews section-pad" aria-labelledby="reviews-title">
       <div class="reviews-heading">
-        <div><p class="eyebrow">GOOGLE YORUMLARI</p><h2 id="reviews-title">Gülplaj’ı <em>misafirlerimizden dinleyin.</em></h2></div>
+        <div><p class="eyebrow">GOOGLE YORUMLARI</p><h2 id="reviews-title">Misafirlerimiz <em>anlatıyor.</em></h2></div>
         <a class="google-rating" href="${escape(data.sourceUrl)}" target="_blank" rel="noopener noreferrer">
-          <strong>${rating}<small>/5</small></strong><span class="rating-context">Google’da ${data.reviewCount} değerlendirme<small>${time} tarihinde kontrol edildi</small></span><span aria-hidden="true">↗</span>
+          <strong>${rating}<small>/5</small></strong><span class="rating-context">${data.reviewCount} değerlendirmenin ortalaması<small>${time} tarihinde kontrol edildi</small></span><span aria-hidden="true">↗</span>
         </a>
       </div>
-      <p class="review-disclosure">Google yorumlarından seçilmiş alıntılar ve özetler. Üstteki puan Google’daki genel ortalamadır.</p>
-      <div class="reviews-track" id="reviews-track" tabindex="0" role="region" aria-label="Seçilmiş misafir yorumları">
-      ${cards}
-      </div>
-      <div class="review-controls" hidden>
-        <button type="button" id="review-prev" aria-label="Önceki yorum" aria-controls="reviews-track">←</button>
-        <span id="review-position" aria-live="off">1 / ${data.reviews.length}</span>
-        <button type="button" id="review-next" aria-label="Sonraki yorum" aria-controls="reviews-track">→</button>
-        <button type="button" id="review-pause" aria-controls="reviews-track">Durdur</button>
+      <p class="review-disclosure">${escape(data.selection)}</p>
+      <div class="review-carousel" role="group" aria-label="Seçilmiş Google yorumları">
+        <div class="review-controls" hidden>
+          <button type="button" id="review-prev" aria-label="Önceki yorum" aria-controls="reviews-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
+          ${pages}
+          <button type="button" id="review-next" aria-label="Sonraki yorum" aria-controls="reviews-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button>
+          <button type="button" id="review-pause" aria-label="Otomatik geçişi durdur" aria-controls="reviews-track">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="review-stop-icon" d="M8 5v14M16 5v14"/><path class="review-play-icon" d="M7 4v16l12-8z"/></svg>
+          </button>
+          <span id="review-position" aria-live="off" aria-atomic="true">1 / ${data.reviews.length}</span>
+        </div>
+        <div class="reviews-track" id="reviews-track" tabindex="0" role="group" aria-label="Misafir yorumları">
+        ${cards}
+        </div>
       </div>
       <div class="reviews-bottom">
         <a class="button" href="${escape(data.sourceUrl)}" target="_blank" rel="noopener noreferrer">Google’daki tüm yorumlar ↗</a>
@@ -64,4 +87,4 @@ for(const [pattern,markup] of [[/<!-- guest-reviews:start -->[\s\S]*?<!-- guest-
   html=html.replace(pattern,()=>markup);
 }
 fs.writeFileSync('dist/index.html',html);
-console.log(`Rendered ${data.reviews.length} Google guest reviews (${words} quoted words).`);
+console.log(`Rendered ${data.reviews.length} individually sourced Google reviews.`);

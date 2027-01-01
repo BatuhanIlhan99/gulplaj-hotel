@@ -435,17 +435,29 @@ test('Room gallery avoids duplicate hero and prioritises available balcony photo
   if(balcony)assert(html.includes(balcony.original));
 });
 
-test('Reviews separate quotations and summaries and show the dated overall score',()=>{
+test('Exactly four first-person Google quotations keep their individual links and the overall score',()=>{
   const data=read('dist/reviews.json'),home=fs.readFileSync('dist/index.html','utf8');
   const section=home.split('<!-- guest-reviews:start -->')[1].split('<!-- guest-reviews:end -->')[0];
   const cards=section.match(/<article class="guest-review"[^]*?<\/article>/g);
+  assert.equal(cards.length,4);
   assert.equal(cards.length,data.reviews.length);
+  assert.equal(new Set(data.reviews.map(r=>r.reviewId)).size,4);
+  assert.equal(new Set(data.reviews.map(r=>r.sourceUrl)).size,4);
+  assert.equal(new Set(data.reviews.map(r=>r.author)).size,4);
+  assert.doesNotMatch(section,/özet|review-topic|review-summary/i);
+  assert(section.includes(escapeHtml(data.selection)));
+  assert.equal((section.match(/class="review-page"/g)||[]).length,4);
+  for (const id of ['review-prev','review-next','review-pause','review-position']) assert(section.includes('id="'+id+'"'));
   cards.forEach((card,i)=>{
     const review=data.reviews[i];
-    assert(card.includes(escapeHtml(review.author)));
-    assert(card.includes(escapeHtml(review.summary||review.excerpt)));
-    assert.equal(card.includes('<blockquote>'),Boolean(review.excerpt));
-    assert(card.includes(review.summary?'Yorumun özeti':'Yorumdan alıntı'));
+    assert.equal(review.rating,5);
+    assert.match(review.sourceUrl,/^https:\/\/maps\.app\.goo\.gl\/[A-Za-z0-9]+$/);
+    assert(!('summary' in review));
+    assert(card.includes('<strong>'+escapeHtml(review.author)+'</strong>'));
+    assert(card.includes('<blockquote cite="'+review.sourceUrl+'">“'+escapeHtml(review.excerpt)+'”</blockquote>'));
+    assert(card.includes('href="'+review.sourceUrl+'" target="_blank" rel="noopener noreferrer"'));
+    assert(card.includes('src="./'+review.photo+'"')&&card.includes('loading="lazy"'));
+    assert(card.includes('id="yorum-'+(i+1)+'"')&&section.includes('aria-controls="yorum-'+(i+1)+'"'));
   });
   assert(section.includes('<time datetime="'+data.checkedAt+'">'));
   assert(section.includes('href="'+escapeHtml(data.sourceUrl)+'"'));

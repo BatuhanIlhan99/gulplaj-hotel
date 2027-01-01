@@ -1,37 +1,41 @@
 {
-  "checkedAt": "2026-12-29",
+  "checkedAt": "2027-01-01",
   "sourceUrl": "https://www.google.com/maps/place/G%C3%BClplaj+Otel/@40.4036239,27.7881534,17z/data=!4m11!3m10!1s0x14b42ee395e39181:0xa2b85e5f35809c47!5m2!4m1!1i2!8m2!3d40.4036239!4d27.7881534!9m1!1b1!16s%2Fg%2F11fy1dcvkp",
   "rating": 4.1,
   "reviewCount": 442,
-  "selection": "Google yorumlarından seçilmiş alıntılar ve özetler",
+  "selection": "5 yıldızlı Google yorumlarından birebir alıntılar.",
   "reviews": [
     {
-      "author": "Furkan Baskinci",
-      "rating": 4,
-      "topic": "Sahildeki konum",
-      "excerpt": "Otelin Erdek merkez sahildeki konumu gerçekten çok güzel.",
-      "sourceUrl": "https://www.google.com/maps/place/G%C3%BClplaj+Otel/@40.4036239,27.7881534,17z/data=!4m11!3m10!1s0x14b42ee395e39181:0xa2b85e5f35809c47!5m2!4m1!1i2!8m2!3d40.4036239!4d27.7881534!9m1!1b1!16s%2Fg%2F11fy1dcvkp"
-    },
-    {
-      "author": "Yağmur Torgut",
+      "author": "AYÇA KOÇ YAMAN",
       "rating": 5,
-      "topic": "Ekibimizin ilgisi",
-      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT21STGJuWTVZVTF4YjFscVVVZDRUWFl4UTFkZmEzYxAB",
-      "summary": "Yağmur, konaklaması boyunca resepsiyon, büfe ve restoran çalışanlarının kendisini rahat ettirmek için gösterdiği özeni anlatıyor."
+      "excerpt": "Otelin konumu harika, denize yakınlığı ve plajın temizliği tatil keyfimi katladı. Odalar oldukça temiz ve düzenliydi, her şey özenle hazırlanmıştı.",
+      "sourceUrl": "https://maps.app.goo.gl/xmzERMg15K88pCVS6",
+      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2kwNE1FTjJOMUJwUTE4eFpHZHJiblpIZEZCbFdWRRAB",
+      "photo": "assets/previews/general/general-sea-view-23.jpg"
     },
     {
-      "author": "özkan gedikli",
+      "author": "Feyza Nur Polat",
       "rating": 5,
-      "topic": "Sofra ve misafirlik",
-      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2pWdFVtNXJhbE5uVFZsU2RDMWxOWGxrTmpkdVYxRRAB",
-      "summary": "Özkan, yemekleri lezzetli bulduğunu ve kendini bir aile evinde gibi hissettiğini anlatıyor."
+      "excerpt": "Gerek hizmetleri olsun gerek yemekleri olsun herşey harikaydı. Akşam yemeğinizi gün batımına denk getirmelisiniz kesinlikle😍",
+      "sourceUrl": "https://maps.app.goo.gl/Yi6aU5xD1aGctWDR7",
+      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2xVMWRFUTBUR3M1V2tvNFVGVXlOMGRFVFVkbFMxRRAB",
+      "photo": "assets/previews/general/general-restaurant-jolly-21.jpg"
     },
     {
-      "author": "Reha Anlar",
-      "rating": 4,
-      "topic": "Erdek’te nostalji",
-      "excerpt": "Bizim için güzel bir nostalji oldu.",
-      "sourceUrl": "https://www.google.com/maps/place/G%C3%BClplaj+Otel/@40.4036239,27.7881534,17z/data=!4m11!3m10!1s0x14b42ee395e39181:0xa2b85e5f35809c47!5m2!4m1!1i2!8m2!3d40.4036239!4d27.7881534!9m1!1b1!16s%2Fg%2F11fy1dcvkp"
+      "author": "Mustafa Aksoy",
+      "rating": 5,
+      "excerpt": "Otelin sıcak ve samimi atmosferinde gerçekten güzel birkaç gün geçirdim. Personelin ilgisi, güler yüzü ve misafirperverliği insanı çok mutlu ediyor.",
+      "sourceUrl": "https://maps.app.goo.gl/zmMoxQLPB4cpUaxFA",
+      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT2tKbU5qRTJZMVJDYWsxVE1YRjBVbEl3Wlc5VFFYYxAB",
+      "photo": "assets/previews/general/general-courtyard-jolly-13.jpg"
+    },
+    {
+      "author": "Ysm Tptk",
+      "rating": 5,
+      "excerpt": "Eşim ve muhabbet kuşumuz Çiko ile yaklaşık 4 yıldır geldiğimiz bir otel ve çokta memnunuz, ailemizden biri gibi oldu hepsi.",
+      "sourceUrl": "https://maps.app.goo.gl/Ui6ShkVFGptYQ9RG9",
+      "reviewId": "Ci9DQUlRQUNvZENodHljRjlvT25NelJrRjFSRGN0TVhwcVdqQTBjMEZTYXpKMlRHYxAB",
+      "photo": "assets/previews/rooms/room-balcony-09.jpg"
     }
   ],
   "reviewRequestUrl": "https://g.page/r/CUecgDVfXriiEBM/review",

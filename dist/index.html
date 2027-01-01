@@ -19,8 +19,8 @@
   <script src="./navigation.js" defer></script>
   <script src="./content-model.js?v=policy-2" defer></script>
   <script src="./content-renderer.js?v=policy-2" defer></script>
-  <link rel="stylesheet" href="./guest-reviews.css?v=4">
-  <script src="./guest-reviews.js?v=4" defer></script>
+  <link rel="stylesheet" href="./guest-reviews.css?v=5">
+  <script src="./guest-reviews.js?v=5" defer></script>
   <link rel="stylesheet" href="./seo-pages.css?v=11">
 <link rel="stylesheet" href="./balkon.css?v=5">
   <script src="./balkon.js?v=5" defer></script>
@@ -175,43 +175,79 @@
     <!-- guest-reviews:start -->
     <section id="yorumlar" class="guest-reviews section-pad" aria-labelledby="reviews-title">
       <div class="reviews-heading">
-        <div><p class="eyebrow">GOOGLE YORUMLARI</p><h2 id="reviews-title">Gülplaj’ı <em>misafirlerimizden dinleyin.</em></h2></div>
+        <div><p class="eyebrow">GOOGLE YORUMLARI</p><h2 id="reviews-title">Misafirlerimiz <em>anlatıyor.</em></h2></div>
         <a class="google-rating" href="https://www.google.com/maps/place/G%C3%BClplaj+Otel/@40.4036239,27.7881534,17z/data=!4m11!3m10!1s0x14b42ee395e39181:0xa2b85e5f35809c47!5m2!4m1!1i2!8m2!3d40.4036239!4d27.7881534!9m1!1b1!16s%2Fg%2F11fy1dcvkp" target="_blank" rel="noopener noreferrer">
-          <strong>4,1<small>/5</small></strong><span class="rating-context">Google’da 442 değerlendirme<small><time datetime="2026-12-29">29 Aralık 2026</time> tarihinde kontrol edildi</small></span><span aria-hidden="true">↗</span>
+          <strong>4,1<small>/5</small></strong><span class="rating-context">442 değerlendirmenin ortalaması<small><time datetime="2027-01-01">1 Ocak 2027</time> tarihinde kontrol edildi</small></span><span aria-hidden="true">↗</span>
         </a>
       </div>
-      <p class="review-disclosure">Google yorumlarından seçilmiş alıntılar ve özetler. Üstteki puan Google’daki genel ortalamadır.</p>
-      <div class="reviews-track" id="reviews-track" tabindex="0" role="region" aria-label="Seçilmiş misafir yorumları">
-      <article class="guest-review" aria-label="Furkan Baskinci, 4/5 Google yorumu">
-        <div class="review-card-top"><span class="review-stars" aria-hidden="true">★★★★☆</span><span>4/5 · Google</span></div>
-        <h3 class="review-topic">Sahildeki konum</h3>
-        <blockquote>“Otelin Erdek merkez sahildeki konumu gerçekten çok güzel.”</blockquote>
-        <div class="review-person"><span class="review-avatar" aria-hidden="true">FB</span><div><strong>Furkan Baskinci</strong><span>Yorumdan alıntı</span></div></div>
-      </article>
-      <article class="guest-review" aria-label="Yağmur Torgut, 5/5 Google yorumu">
-        <div class="review-card-top"><span class="review-stars" aria-hidden="true">★★★★★</span><span>5/5 · Google</span></div>
-        <h3 class="review-topic">Ekibimizin ilgisi</h3>
-        <p class="review-summary">Yağmur, konaklaması boyunca resepsiyon, büfe ve restoran çalışanlarının kendisini rahat ettirmek için gösterdiği özeni anlatıyor.</p>
-        <div class="review-person"><span class="review-avatar" aria-hidden="true">YT</span><div><strong>Yağmur Torgut</strong><span>Yorumun özeti</span></div></div>
-      </article>
-      <article class="guest-review" aria-label="özkan gedikli, 5/5 Google yorumu">
-        <div class="review-card-top"><span class="review-stars" aria-hidden="true">★★★★★</span><span>5/5 · Google</span></div>
-        <h3 class="review-topic">Sofra ve misafirlik</h3>
-        <p class="review-summary">Özkan, yemekleri lezzetli bulduğunu ve kendini bir aile evinde gibi hissettiğini anlatıyor.</p>
-        <div class="review-person"><span class="review-avatar" aria-hidden="true">ÖG</span><div><strong>özkan gedikli</strong><span>Yorumun özeti</span></div></div>
-      </article>
-      <article class="guest-review" aria-label="Reha Anlar, 4/5 Google yorumu">
-        <div class="review-card-top"><span class="review-stars" aria-hidden="true">★★★★☆</span><span>4/5 · Google</span></div>
-        <h3 class="review-topic">Erdek’te nostalji</h3>
-        <blockquote>“Bizim için güzel bir nostalji oldu.”</blockquote>
-        <div class="review-person"><span class="review-avatar" aria-hidden="true">RA</span><div><strong>Reha Anlar</strong><span>Yorumdan alıntı</span></div></div>
-      </article>
-      </div>
-      <div class="review-controls" hidden>
-        <button type="button" id="review-prev" aria-label="Önceki yorum" aria-controls="reviews-track">←</button>
-        <span id="review-position" aria-live="off">1 / 4</span>
-        <button type="button" id="review-next" aria-label="Sonraki yorum" aria-controls="reviews-track">→</button>
-        <button type="button" id="review-pause" aria-controls="reviews-track">Durdur</button>
+      <p class="review-disclosure">5 yıldızlı Google yorumlarından birebir alıntılar.</p>
+      <div class="review-carousel" role="group" aria-label="Seçilmiş Google yorumları">
+        <div class="review-controls" hidden>
+          <button type="button" id="review-prev" aria-label="Önceki yorum" aria-controls="reviews-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
+          <button type="button" class="review-page" aria-label="1. yorum, AYÇA KOÇ YAMAN" aria-controls="yorum-1" aria-current="true">1</button>
+          <button type="button" class="review-page" aria-label="2. yorum, Feyza Nur Polat" aria-controls="yorum-2">2</button>
+          <button type="button" class="review-page" aria-label="3. yorum, Mustafa Aksoy" aria-controls="yorum-3">3</button>
+          <button type="button" class="review-page" aria-label="4. yorum, Ysm Tptk" aria-controls="yorum-4">4</button>
+          <button type="button" id="review-next" aria-label="Sonraki yorum" aria-controls="reviews-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button>
+          <button type="button" id="review-pause" aria-label="Otomatik geçişi durdur" aria-controls="reviews-track">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="review-stop-icon" d="M8 5v14M16 5v14"/><path class="review-play-icon" d="M7 4v16l12-8z"/></svg>
+          </button>
+          <span id="review-position" aria-live="off" aria-atomic="true">1 / 4</span>
+        </div>
+        <div class="reviews-track" id="reviews-track" tabindex="0" role="group" aria-label="Misafir yorumları">
+        <article class="guest-review" id="yorum-1" aria-label="1 / 4 · AYÇA KOÇ YAMAN">
+          <div class="review-photo"><img src="./assets/previews/general/general-sea-view-23.jpg" width="960" height="640" alt="" loading="lazy" decoding="async" draggable="false"></div>
+          <div class="review-copy">
+            <div class="review-card-top"><span class="review-stars" aria-hidden="true">★★★★★</span><span>5/5 · Google</span></div>
+            <blockquote cite="https://maps.app.goo.gl/xmzERMg15K88pCVS6">“Otelin konumu harika, denize yakınlığı ve plajın temizliği tatil keyfimi katladı. Odalar oldukça temiz ve düzenliydi, her şey özenle hazırlanmıştı.”</blockquote>
+            <div class="review-person">
+              <span class="review-avatar" aria-hidden="true">AK</span>
+              <div><strong>AYÇA KOÇ YAMAN</strong>
+                <a href="https://maps.app.goo.gl/xmzERMg15K88pCVS6" target="_blank" rel="noopener noreferrer" aria-label="AYÇA KOÇ YAMAN tarafından yazılan yorumun tamamını Google’da oku">Yorumun tamamını oku <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="guest-review" id="yorum-2" aria-label="2 / 4 · Feyza Nur Polat">
+          <div class="review-photo"><img src="./assets/previews/general/general-restaurant-jolly-21.jpg" width="960" height="720" alt="" loading="lazy" decoding="async" draggable="false"></div>
+          <div class="review-copy">
+            <div class="review-card-top"><span class="review-stars" aria-hidden="true">★★★★★</span><span>5/5 · Google</span></div>
+            <blockquote cite="https://maps.app.goo.gl/Yi6aU5xD1aGctWDR7">“Gerek hizmetleri olsun gerek yemekleri olsun herşey harikaydı. Akşam yemeğinizi gün batımına denk getirmelisiniz kesinlikle😍”</blockquote>
+            <div class="review-person">
+              <span class="review-avatar" aria-hidden="true">FN</span>
+              <div><strong>Feyza Nur Polat</strong>
+                <a href="https://maps.app.goo.gl/Yi6aU5xD1aGctWDR7" target="_blank" rel="noopener noreferrer" aria-label="Feyza Nur Polat tarafından yazılan yorumun tamamını Google’da oku">Yorumun tamamını oku <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="guest-review" id="yorum-3" aria-label="3 / 4 · Mustafa Aksoy">
+          <div class="review-photo"><img src="./assets/previews/general/general-courtyard-jolly-13.jpg" width="960" height="720" alt="" loading="lazy" decoding="async" draggable="false"></div>
+          <div class="review-copy">
+            <div class="review-card-top"><span class="review-stars" aria-hidden="true">★★★★★</span><span>5/5 · Google</span></div>
+            <blockquote cite="https://maps.app.goo.gl/zmMoxQLPB4cpUaxFA">“Otelin sıcak ve samimi atmosferinde gerçekten güzel birkaç gün geçirdim. Personelin ilgisi, güler yüzü ve misafirperverliği insanı çok mutlu ediyor.”</blockquote>
+            <div class="review-person">
+              <span class="review-avatar" aria-hidden="true">MA</span>
+              <div><strong>Mustafa Aksoy</strong>
+                <a href="https://maps.app.goo.gl/zmMoxQLPB4cpUaxFA" target="_blank" rel="noopener noreferrer" aria-label="Mustafa Aksoy tarafından yazılan yorumun tamamını Google’da oku">Yorumun tamamını oku <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="guest-review" id="yorum-4" aria-label="4 / 4 · Ysm Tptk">
+          <div class="review-photo"><img src="./assets/previews/rooms/room-balcony-09.jpg" width="960" height="720" alt="" loading="lazy" decoding="async" draggable="false"></div>
+          <div class="review-copy">
+            <div class="review-card-top"><span class="review-stars" aria-hidden="true">★★★★★</span><span>5/5 · Google</span></div>
+            <blockquote cite="https://maps.app.goo.gl/Ui6ShkVFGptYQ9RG9">“Eşim ve muhabbet kuşumuz Çiko ile yaklaşık 4 yıldır geldiğimiz bir otel ve çokta memnunuz, ailemizden biri gibi oldu hepsi.”</blockquote>
+            <div class="review-person">
+              <span class="review-avatar" aria-hidden="true">YT</span>
+              <div><strong>Ysm Tptk</strong>
+                <a href="https://maps.app.goo.gl/Ui6ShkVFGptYQ9RG9" target="_blank" rel="noopener noreferrer" aria-label="Ysm Tptk tarafından yazılan yorumun tamamını Google’da oku">Yorumun tamamını oku <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
+        </div>
       </div>
       <div class="reviews-bottom">
         <a class="button" href="https://www.google.com/maps/place/G%C3%BClplaj+Otel/@40.4036239,27.7881534,17z/data=!4m11!3m10!1s0x14b42ee395e39181:0xa2b85e5f35809c47!5m2!4m1!1i2!8m2!3d40.4036239!4d27.7881534!9m1!1b1!16s%2Fg%2F11fy1dcvkp" target="_blank" rel="noopener noreferrer">Google’daki tüm yorumlar ↗</a>

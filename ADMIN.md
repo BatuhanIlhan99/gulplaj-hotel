@@ -45,4 +45,6 @@ GitHub API kaynakları:
 
 Yeni admin arayüzü harici script çalıştırmaz. Taslak önizlemesinde üçüncü taraf rezervasyon scripti yüklenmez. Kullanıcı içeriği HTML olarak enjekte edilmez; metin düğümleri ile işlenir. Fotoğraf yolları arşiv listesiyle doğrulanır. İşlem doğrulama testlerinde kullanılan anahtar yalnızca `test-only` sahte değeridir.
 
-Misafir yorumları dist/reviews.json içindeki Google’da kontrol edilmiş, tarihli seçkiden üretilir. Bu içerik, paneldeki metin veya galeri değişiklikleriyle silinmez. Mobilde 8 saniyelik durdurulabilir geçiş bulunur; masaüstünde yorumlar yan yana gösterilir. Google’dan kendiliğinden yeni yorum çekilmez.
+Ana sayfa, `dist/reviews.json` içindeki dört farklı 5 yıldızlı Google yorumundan alıntılar gösterir. Her alıntının metnini, yazarın görünen adını ve noktalamasını Google’daki haliyle koruyun. Tekil paylaşım bağlantısını ve yorum kimliğini kaydedin. Genel puanı ve değerlendirme sayısını yalnızca kontrol tarihiyle birlikte değiştirin. `node scripts/materialize-reviews.mjs` komutu bu seçkiyi ana sayfaya işler. Yeni yorumlar otomatik çekilmez.
+
+Yorumlar bilgisayarda ve telefonda görünürken 10 saniyede bir değişir. Oklar, sayfa numaraları, klavye ve dokunarak kaydırma ile geçiş yapılabilir. Elle seçim otomatik geçişi durdurur. Azaltılmış hareket tercihinde geçişler duraklatılmış olarak başlar.

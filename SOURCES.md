@@ -53,9 +53,13 @@ The date fields now open a Turkish in-page native modal dialog via full-field bu
 
 Featured images and gallery thumbnails now use responsive srcset candidates from original files and measured preview dimensions in dist/photo-renditions.json. No photograph content was synthesized, enlarged or retouched. Original source bytes remain intact. The courtyard feature now uses general-courtyard-24.jpg, the property's existing green courtyard corridor photograph. New admin uploads target 2400 pixels at quality 92/88/84; if needed they fall back to 1920 pixels at quality 88, rather than the former low-quality fallback.
 
-## Selected Google review excerpts — 13 November 2026
+## Guest review selection · 1 January 2027
 
-Source observed directly in Google Maps, Gülplaj Otel, Sahil / Şht. Mehmet Sk., Erdek; matching telephone 0266 835 23 07.
-https://www.google.com/maps/place/G%C3%BClplaj+Otel/@40.4036239,27.7881534,17z/data=!4m11!3m10!1s0x14b42ee395e39181:0xa2b85e5f35809c47!5m2!4m1!1i2!8m2!3d40.4036239!4d27.7881534!9m1!1b1!16s%2Fg%2F11fy1dcvkp
+[Google Maps listing for Gülplaj Otel, Erdek](https://www.google.com/maps/place/G%C3%BClplaj+Otel/@40.4036239,27.7881534,17z/data=!4m11!3m10!1s0x14b42ee395e39181:0xa2b85e5f35809c47!5m2!4m1!1i2!8m2!3d40.4036239!4d27.7881534!9m1!1b1!16s%2Fg%2F11fy1dcvkp) displayed an average of 4.1/5 across 442 ratings. Each link below opened an individual Google Maps review for the same hotel (place identifier ending in 0xa2b85e5f35809c47). The displayed name, five-star rating and exact contiguous excerpt were checked on that review's own page.
 
-Google displayed 4.1/5 from 442 reviews on the check date. Selected short excerpts: Yağmur Torgut (5/5, displayed as 2 months ago), özkan gedikli (5/5, displayed as 3 months ago). Text, author names, individual review IDs and check date are retained in dist/reviews.json. No precise publication dates were inferred. The excerpts total 21 words, remain close to their authors' text, and link to the source review list. They are labelled as a curated selection, with the complete reviews accessible on Google. This is a dated selection, not a live Google API feed; no guest identities or reviews were fabricated.
+- [AYÇA KOÇ YAMAN](https://maps.app.goo.gl/xmzERMg15K88pCVS6)
+- [Feyza Nur Polat](https://maps.app.goo.gl/Yi6aU5xD1aGctWDR7)
+- [Mustafa Aksoy](https://maps.app.goo.gl/zmMoxQLPB4cpUaxFA)
+- [Ysm Tptk](https://maps.app.goo.gl/Ui6ShkVFGptYQ9RG9)
+
+The four excerpts retain original spelling, punctuation and emoji. The selection is dated and curated. The photographs are from the hotel's existing catalog. The overall rating includes all ratings, and guest reviews are excluded from the hotel's structured data.
